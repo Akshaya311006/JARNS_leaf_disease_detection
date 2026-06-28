@@ -1,0 +1,171 @@
+{
+  "disease_name": "Bacterial Spot",
+  "causal_agent": "Xanthomonas campestris pv. vesicatoria",
+  "crop": "tomato",
+  "severity": "moderate",
+  "sections": {
+    "ETL / trigger for action": "Initiate control when 1\u20132% of foliage shows small water-soaked lesions or 2\u20133 plants per m\u00b2 exhibit spotting under humid conditions.",
+    "Cultural management": "Use certified disease-free seed and resistant cultivars. Avoid overhead irrigation and work in fields when foliage is wet. Practice crop rotation (2\u20133 years) with non-solanaceous crops. Remove crop debris and volunteer tomato plants after harvest.",
+    "Biological control": "Apply copper-tolerant Bacillus-based bioformulations or Pseudomonas fluorescens foliar sprays to reduce infection intensity. Seed treatment with Trichoderma harzianum @ 10 g/kg or Pseudomonas fluorescens @ 10 g/kg can suppress seed-borne inoculum.",
+    "Chemical control": "Use copper-based bactericides such as Copper oxychloride 50% WP @ 3 g/L or fixed copper formulations. Combine with mancozeb to delay resistance. Avoid excessive use of antibiotics like streptomycin to prevent resistance.",
+    "Environmental / Trigger / Stress Conditions": "High humidity (>85%), frequent rains, and warm temperatures (25\u201332\u00b0C) promote disease development. Wind-driven rain aids bacterial spread. Injury from wind or sandblasting increases vulnerability.",
+    "Symptoms": "Small, dark brown to black spots with yellow halos appear on lower leaves. Lesions enlarge, causing leaf blight and defoliation. Fruit spots are raised, brown, and may crack under humid conditions. Severe infection reduces fruit quality and marketability.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_pattern": "frequent rainfall and high humidity favor rapid spread",
+      "wind_speed_mps": {
+        "max": 3.0,
+        "note": "wind-driven rain enhances dispersal"
+      },
+      "soil_moisture_pct": {
+        "optimum": "60\u201370%"
+      },
+      "solar_radiation_wm2": {
+        "max": 400,
+        "note": "cloudy weather favors disease"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "NDVI_index": {
+        "threshold": "<0.6",
+        "note": "low NDVI signals canopy stress"
+      },
+      "LST_C": {
+        "range": {
+          "min": 25,
+          "max": 33
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3.0",
+        "note": "low ET prolongs leaf wetness"
+      }
+    },
+    "Crop_Stage_Affected": "All growth stages; most severe at flowering to fruit development.",
+    "Regional_Applicability": "Common in humid tropical and subtropical tomato-growing regions \u2014 notably Southern and Eastern India, and Southeast Asia.",
+    "yield_impact": {
+      "untreated_loss_pct": "10\u201350",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Severe infections during fruiting can cause up to 50% marketable yield loss."
+    },
+    "yield_recovery_strategies": [
+      "Apply copper-based sprays immediately after detection.",
+      "Use foliar micronutrient sprays (Zn, B) to restore foliage health.",
+      "Maintain optimal irrigation and avoid leaf wetness post-treatment."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: seed treatment with bioagents and crop rotation.",
+      "Mid-season: monitor humidity, rainfall, and early symptoms weekly.",
+      "Post-harvest: remove infected debris and sanitize equipment."
+    ],
+    "weather_advisory_summary": "If humidity exceeds 85% and rainfall >20 mm over 3 days, increase scouting frequency to every 2 days and prepare copper spray mixture.",
+    "resistant_varieties": [
+      "Arka Rakshak (tolerant)",
+      "US-618 (moderate resistance)",
+      "Pusa Rohini (partially tolerant)"
+    ],
+    "environmental_risk_notes": "Avoid continuous copper application to prevent soil accumulation and phytotoxicity.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "NDVI_index",
+      "rainfall_last3d",
+      "soil_moisture_pct"
+    ],
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "approx": 8
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 25 AND 32 AND RH >= 85 AND rainfall_next48h >= 10 AND dew_point_diff <= 2 AND wind_speed_mps <= 3 THEN risk = 'HIGH'",
+      "solar_radiation_wm2": {
+        "max": 400
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 3.0
+      },
+      "soil_moisture_pct": {
+        "optimum": "60\u201370%"
+      }
+    },
+    "microclimate_conditions_logic": {
+      "description": "Defines weather thresholds triggering bacterial spot risk.",
+      "rules": [
+        "IF avg_temp BETWEEN 25 AND 32\u00b0C AND RH >= 85% THEN environment = 'favorable'",
+        "IF rainfall_last3d >= 15mm AND wind_speed_mps <= 3 THEN infection_trigger = TRUE",
+        "FINAL_LOGIC: IF (environment == 'favorable' AND infection_trigger == TRUE) THEN disease_risk = 'HIGH'"
+      ]
+    },
+    "decision_logic": {
+      "description": "Integrates ETL and microclimate triggers for timely intervention.",
+      "conditions": [
+        "IF lesions_per_leaf >= 3 AND infected_plants_per_m2 >= 2 AND disease_risk == 'HIGH' THEN start_copper_spray = TRUE",
+        "IF rainfall_forecast_next7d > 20mm AND humidity_forecast_avg >= 85 THEN increase_monitoring = 'every 2 days'"
+      ]
+    },
+    "example_output_logic": {
+      "input_example": {
+        "avg_temp": 30,
+        "RH": 88,
+        "rainfall_last3d": 20,
+        "lesions_per_leaf": 4
+      },
+      "expected_output": {
+        "disease_risk": "HIGH",
+        "action_recommended": "Apply copper oxychloride spray within 48 hours",
+        "next_monitoring": "After 2 days"
+      }
+    },
+    "Farmer Decision Summary": {
+      "Natural-Language Rule Output": "If humidity exceeds 85% and temperatures remain between 25\u201332\u00b0C for 3 days, and leaf lesions exceed 2 per leaf, apply copper-based spray immediately.",
+      "Monitoring & Scouting Frequency": "Inspect fields twice a week; increase to every 2 days during rainy spells.",
+      "Irrigation & Soil Management Integration": "Avoid overhead irrigation; use drip systems to minimize leaf wetness.",
+      "ROI and Economic Advice": "Two copper sprays cost about \u20b9450\u2013\u20b9600/acre; prevents up to 40% loss, giving a 4\u20135\u00d7 ROI.",
+      "Dynamic Weather Response Tips": "Delay spray if rainfall >10 mm is forecast in next 24h; resume after leaf drying."
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control",
+      "Chemical control",
+      "weather_advisory_summary",
+      "resistant_varieties",
+      "environmental_risk_notes",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic.rules",
+      "decision_logic.conditions",
+      "Farmer Decision Summary.Natural-Language Rule Output",
+      "Farmer Decision Summary.Monitoring & Scouting Frequency",
+      "Farmer Decision Summary.Irrigation & Soil Management Integration",
+      "Farmer Decision Summary.ROI and Economic Advice",
+      "Farmer Decision Summary.Dynamic Weather Response Tips"
+    ],
+    "sources": [
+      "NIPHM AESA-based IPM for Tomato (Govt. of India)",
+      "ICAR-IIHR Tomato Disease Management Bulletin",
+      "TNAU Agritech Portal \u2013 Bacterial Spot of Tomato",
+      "University of Florida IFAS Extension \u2013 Tomato Bacterial Spot"
+    ]
+  }
+}

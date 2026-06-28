@@ -1,0 +1,225 @@
+{
+  "disease_name": "Leaf Spot",
+  "causal_agent": "Septoria lycopersici (and related foliar pathogens)",
+  "crop": "tomato",
+  "severity": "moderate",
+  "sections": {
+    "ETL / trigger for action": "Early detection: 3–5 lesions per 100 plants or initial appearance on terminal/upper canopy during humid spells → consider intervention.",
+    "Cultural management": "Use certified disease-free seed/seedlings; maintain plant spacing for airflow; remove lower leaves and infected debris; rotate with non-host crops; avoid excessive nitrogen; use resistant/tolerant varieties where available.",
+    "Biological control": "Foliar applications of Bacillus subtilis or Pseudomonas fluorescens formulations; Trichoderma spp. drench in nursery soils; botanical extracts (neem, karanja) as preventive measure.",
+    "Chemical control": "Use protectant fungicides (Mancozeb 2.5 kg/ha or Copper oxychloride 0.3%) and rotate with systemic triazoles (Tebuconazole, Propiconazole) or strobilurins as per label. Follow dose, re-entry interval, and PHI on labels.",
+    "Added Biological Control / Biocontrol Data": "Recent trials show Bacillus subtilis strains reduced lesion expansion by ~60% in greenhouse trials; Trichoderma soil amendments lowered seedling incidence in nursery settings.",
+    "Environmental / Trigger / Stress Conditions": "High relative humidity (>85%), frequent dew or light rain, poor ventilation, dense canopy and overhead irrigation increase disease onset and spread.",
+    "spray_timing": "Begin protectant sprays when prolonged wetness conditions occur or when first lesions appear on lower canopy; time systemic sprays when upper canopy infection is observed.",
+    "spray_frequency": "Repeat protective sprays at 7–10 day intervals under continuous humid/rainy conditions; systemic sprays as per label and resistance management guidelines.",
+    "application_method": "Apply sprays to ensure thorough lower-canopy coverage using knapsack or tractor-mounted boom sprayers; prefer hollow-cone nozzles for foliar coverage.",
+    "mixing_compatibility": "Copper and Mancozeb generally compatible with many insecticides but check label; avoid mixing strong alkaline materials; tank-mix compatibility test recommended.",
+    "safety_and_waiting_period": "Use PPE (gloves, mask, boots). Avoid spraying during high wind. Follow pre-harvest interval (PHI) from product labels—typically 3–7 days depending on fungicide.",
+    "environmental_condition": "Favoured by cool to warm humid conditions, prolonged leaf wetness and poor airflow; excessive nitrogen can exacerbate severity.",
+    "Symptoms": "Small circular to angular spots on lower leaves; lesions often grey to tan with dark margins; severe infection causes defoliation, reduced fruit set and smaller fruits.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 28
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_pattern": "Frequent light rains or heavy dew; intermittent wetting followed by high RH",
+      "soil_fertility": "Excess N increases lush canopy and susceptibility",
+      "canopy_density": "Dense canopy increases leaf wetness and disease intensity",
+      "solar_radiation_wm2": {
+        "max": 400,
+        "note": "Low solar radiation and cloudy weather promote disease"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2°C of air temperature"
+      },
+      "wind_speed_mps": {
+        "max": 3,
+        "note": "Low wind speed prolongs leaf wetness"
+      },
+      "leaf_wetness_hours": {
+        "critical": 6
+      },
+      "NDVI_index": {
+        "threshold": "<0.55",
+        "note": "Low NDVI may indicate stress"
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 30
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<2.5",
+        "note": "Low ET means prolonged wetness"
+      }
+    },
+    "Crop_Stage_Affected": "All stages; early vegetative infections reduce canopy, whereas infections during flowering/fruit set reduce yield and quality.",
+    "Regional_Applicability": "Widespread in tropical and subtropical tomato-growing regions; common in greenhouse and open-field operations in India and similar climates.",
+    "Approx_Cost_Per_Acre": "Estimated ₹800–₹1500 per acre for integrated management (seedling hygiene, fungicide sprays, labor), varies with crop method and inputs.",
+    "Organic_or_Low_Cost_Alternatives": "Hot-water seed treatment, Bacillus-based biocontrols, neem and karanja extracts, improved sanitation, pruning and mulching to improve drainage.",
+    "Farmer_Tip": "Inspect lower canopy weekly, prune to improve airflow, avoid overhead irrigation late in the day, and remove infected debris promptly.",
+    "yield_impact": {
+      "untreated_loss_pct": "20–45",
+      "treated_loss_pct": "5–12",
+      "notes": "Loss depends on timing of infection and canopy involvement; early-season epidemics cause higher loss."
+    },
+    "yield_recovery_strategies": [
+      "Immediate fungicidal protection and follow-up protective sprays.",
+      "Balanced fertilizer application avoiding excess nitrogen; foliar nutrients (K, Ca) to support fruit set.",
+      "Remove severely infected plants and encourage new leaf flush via pruning and irrigation management."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-transplant: Use pathogen-free seedlings and disinfect nursery trays.",
+      "Vegetative: Maintain spacing and prune lower foliage; apply biological seedling treatments.",
+      "Fruiting: Begin protective sprays if humid conditions persist; alternate MoA groups.",
+      "Post-harvest: Remove residues and sanitize greenhouse/trellises."
+    ],
+    "weather_advisory_summary": "If RH >85% and cloudy weather continues for 3+ days, scout every 2 days; prepare spray mix and prioritize lower canopy coverage after the next dry period.",
+    "resistant_varieties": [
+      "Pusa Ruby (moderately tolerant)",
+      "Arka Rakshak (tolerant hybrids)",
+      "CLN series tolerant lines (region-specific)"
+    ],
+    "environmental_risk_notes": "Avoid canopy-dense planting; greenhouse humidity control and ventilation critical. Excessive late-season N applications increase risk.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 28
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "soil_moisture_pattern": "prolonged wetness or frequent wet–dry cycles increase infection risk",
+      "leaf_wetness_hours": {
+        "approx": 6
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 15 AND 28 AND RH >=85 AND leaf_wetness_hours >=6 AND rainfall_next48h >= 5 THEN risk = 'HIGH'",
+      "solar_radiation_wm2": {
+        "max": 400
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 3
+      },
+      "soil_moisture_pct": {
+        "fluctuation": "high variation increases risk"
+      },
+      "NDVI_index": {
+        "threshold": "<0.55"
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 30
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<2.5"
+      }
+    },
+    "microclimate_conditions_logic": {
+      "description": "Defines rules that signal increased leaf spot risk.",
+      "rules": [
+        "IF avg_temp BETWEEN 15 AND 28°C AND RH >= 85% THEN moisture_condition = 'favorable'",
+        "IF leaf_wetness_hours >=6 AND rainfall_next48h >= 5mm THEN pathogen_reactivation = TRUE",
+        "IF excessive_N == TRUE OR dense_canopy == TRUE THEN host_vulnerability = 'high'",
+        "FINAL_LOGIC: IF (moisture_condition == 'favorable' AND pathogen_reactivation == TRUE AND host_vulnerability == 'high') THEN disease_risk = 'HIGH'"
+      ]
+    },
+    "decision_logic": {
+      "description": "Integrates ETL and environmental triggers for management decisions.",
+      "conditions": [
+        "IF lesions_per_leaf >= 2 AND infected_plants_per_m2 >= 2 AND disease_risk == 'HIGH' THEN initiate_fungicide_spray = TRUE",
+        "IF soil_fertility_index < 0.5 OR excessive_N == TRUE THEN recommend_soil_amendment = TRUE",
+        "IF rainfall_forecast_next7d > 20mm AND humidity_forecast_avg >= 85 THEN increase_monitoring_frequency = 'every 2 days'"
+      ]
+    },
+    "action_types": {
+      "preventive": [
+        "Use disease-free seedlings and seed treatment with Trichoderma or Bacillus",
+        "Maintain spacing and prune lower foliage",
+        "Apply protectant fungicides prior to prolonged wet spells"
+      ],
+      "curative": [
+        "Spray Mancozeb 75% WP @ 2.5 kg/ha or Copper oxychloride 0.3%",
+        "Follow with systemic triazole if upper canopy infected"
+      ],
+      "integrated": [
+        "Combine cultural (spacing, sanitation) + biological (Bacillus) + chemical (protectant + systemic)",
+        "Rotate fungicide modes of action to prevent resistance"
+      ]
+    },
+    "example_output_logic": {
+      "input_example": {
+        "avg_temp": 24,
+        "RH": 90,
+        "leaf_wetness_hours": 8,
+        "rainfall_next48h": 12,
+        "lesions_per_leaf": 3,
+        "excessive_N": true
+      },
+      "expected_output": {
+        "disease_risk": "HIGH",
+        "action_recommended": "Apply Mancozeb protective spray now; prune lower foliage; correct N application; re-spray after 7–10 days if wet conditions persist",
+        "next_monitoring": "2 days after rain event"
+      }
+    },
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "rainfall_next48h",
+      "NDVI_index",
+      "soil_moisture_pct"
+    ],
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control",
+      "Chemical control",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "Approx_Cost_Per_Acre",
+      "yield_impact",
+      "yield_recovery_strategies",
+      "seasonal_prevention_plan",
+      "weather_advisory_summary",
+      "resistant_varieties",
+      "environmental_risk_notes",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic.description",
+      "microclimate_conditions_logic.rules",
+      "decision_logic.description",
+      "decision_logic.conditions",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.integrated",
+      "example_output_logic.input_example",
+      "example_output_logic.expected_output",
+      "sources",
+      "environmental_condition"
+    ],
+    "sources": [
+      "NIPHM AESA – Tomato IPM PDF (uploaded)",
+      "ICAR and TNAU tomato disease extension bulletins",
+      "UF/IFAS and UC IPM leaf spot resources",
+      "Recent greenhouse Bacillus biocontrol trials (2023–2025 summaries)"
+    ]
+  }
+}

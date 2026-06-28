@@ -1,0 +1,279 @@
+{
+  "disease_name": "Leaf Blast (Foliar Blast)",
+  "causal_agent": "Pyricularia oryzae (Magnaporthe oryzae)",
+  "crop": "rice",
+  "severity": "high (epidemic potential under favorable weather)",
+  "sections": {
+    "ETL / trigger for action": "Foliar blast: 3\u20135 lesions per leaf is the threshold to consider control.",
+    "Cultural management": "Select resistant varieties (list given in IPM package). Avoid excessive nitrogen, ensure good drainage, and avoid dense planting. Maintain healthy seedlings and follow timely planting to reduce risk.",
+    "Biological control": "Conserve natural enemies and use seed treatments with Trichoderma, Pseudomonas, or Bacillus species to improve seedling vigor and reduce initial inoculum. These are standard IPM biocontrol measures.",
+    "Chemical control": "Nursery and vegetative stages: Carbendazim 50% WP @ 250\u2013500 g/ha or Tricyclazole 75% WP @ 300\u2013400 g/ha, or Tricyclazole 70% WG @ 300 g/ha. Panicle initiation to booting: Carbendazim 50% WP @ 250\u2013500 g/ha or Tricyclazole 75% WP @ 300\u2013400 g/ha. Flowering: Ediphenphos 50% EC @ 500\u2013600 ml/ha, Isoprothiolane 40% EC @ 750 ml/ha, or Tricyclazole 75% WP @ 300\u2013400 g/ha. Tricyclazole is a rice-specific blast fungicide \u2014 ensure it is registered and permitted in the region and observe label withdrawal periods.",
+    "Added Biological Control / Biocontrol Data": "The bio-IPM review lists Trichoderma, Bacillus, and Pseudomonas species as commonly tested biocontrol agents for rice diseases including blast. Endophytic bacteria and mycorrhizae are also being investigated for integrated suppression of blast in combination with resistant varieties and cultural practices.",
+    "Environmental / Trigger / Stress Conditions": "Leaf blast epidemics are promoted by high humidity, frequent dew, intermittent rains, and mild temperatures (25\u201330\u00b0C). Dense canopy and excessive nitrogen fertilization, especially in later growth splits, significantly increase susceptibility and disease severity.",
+    "spray_timing": "Apply first spray at nursery or early vegetative stage when 3\u20135 lesions appear per leaf (ETL). Second spray at panicle initiation to booting stage, and third at flowering if needed.",
+    "spray_frequency": "Two to three sprays depending on disease pressure, spaced at 10\u201312 day intervals.",
+    "application_method": "Spray Tricyclazole 75% WP @ 300\u2013400 g/ha or Isoprothiolane 40% EC @ 750 ml/ha. Use motorized knapsack sprayer or mist blower at 35\u201340 psi with hollow cone nozzle. Ensure fine droplet coverage over the foliage.",
+    "mixing_compatibility": "Avoid mixing tricyclazole or isoprothiolane with copper or sulfur fungicides. Apply separately from insecticides if possible.",
+    "safety_and_waiting_period": "Avoid windy weather. Maintain 7-day PHI. Use gloves, goggles, and mask. Clean sprayers with mild detergent and dry after use.",
+    "environmental_condition": "Favoured by high humidity, frequent drizzles, and night temperature around 20\u201328\u00b0C. Excess nitrogen aggravates infection.",
+    "Symptoms": "Typical leaf blast lesions are spindle- or diamond-shaped, with gray or whitish centers and brown or reddish-brown margins. Lesions may coalesce, causing drying of leaf tips. Neck blast occurs at panicle base, resulting in white heads or sterile panicles. Node and collar infections also occur under heavy pressure.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 17,
+        "max": 28
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "leaf_wetness_hours": {
+        "critical": 8
+      },
+      "rainfall_mm_24h": {
+        "trigger": 5
+      },
+      "wind_speed_m_s": {
+        "preferred": "low to moderate"
+      },
+      "agronomic_drivers": "dense canopy, high nitrogen application, susceptible varieties, cloudy weather",
+      "solar_radiation_wm2": {
+        "max": 300,
+        "note": "low solar radiation promotes dew persistence"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201350"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "dense canopy favors humidity and infection"
+      },
+      "LST_C": {
+        "range": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "low ET means leaves remain wet longer"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70",
+        "note": "cloudy skies sustain high RH and wetness"
+      }
+    },
+    "Crop_Stage_Affected": "All aboveground parts can be affected \u2014 seedlings (leaf blast), vegetative leaves, panicle necks (neck blast), and nodes (node blast). Economic loss is highest when neck blast occurs during heading or flowering.",
+    "Regional_Applicability": "Prevalent in humid tropical and subtropical rice-growing regions worldwide \u2014 major outbreaks reported in Eastern India, coastal Andhra, Odisha, Tamil Nadu, and Southeast Asia under monsoon conditions.",
+    "Approx_Cost_Per_Acre": "Average control cost ranges between \u20b9400\u2013\u20b9600 per acre for two to three fungicide sprays (Tricyclazole/Isoprothiolane) plus labor, depending on local market prices and spray intervals.",
+    "Organic_or_Low_Cost_Alternatives": "Use resistant or tolerant varieties; apply Trichoderma-based seed treatment; apply neem seed kernel extract (NSKE 5%) or cow dung extract foliar spray as prophylactic measure; maintain balanced NPK with silica or ash amendments to strengthen tissues.",
+    "Farmer_Tip": "Avoid applying nitrogen during cloudy or humid weather; irrigate early in the day to allow leaves to dry before nightfall; inspect leaves after drizzles \u2014 early lesions look like tiny whitish specks; apply preventive spray before panicle initiation if disease appears in nursery or lower leaves.",
+    "microclimate_conditions_logic": {
+      "logic_description": "Defines microclimatic thresholds that lead to blast risk escalation.",
+      "conditions": [
+        "IF RH_24h_avg >= 90 AND temp_avg BETWEEN 17 AND 28 AND leaf_wetness_hours_last24 >= 8 AND rainfall_mm_24h >= 5 THEN risk_level = 'HIGH'",
+        "IF RH_24h_avg BETWEEN 80 AND 90 AND temp_avg BETWEEN 20 AND 30 AND leaf_wetness_hours_last24 BETWEEN 5 AND 8 THEN risk_level = 'MODERATE'",
+        "IF RH_24h_avg < 80 OR leaf_wetness_hours_last24 < 5 THEN risk_level = 'LOW'"
+      ]
+    },
+    "decision_logic": {
+      "logic_description": "Combines transformer model blast detection with microclimate-derived risk assessment to determine field action.",
+      "rules": [
+        "IF model_confidence >= 0.85 AND risk_level == 'HIGH' THEN action = 'IMMEDIATE_CHEMICAL_CONTROL'",
+        "IF model_confidence BETWEEN 0.6 AND 0.85 AND risk_level == 'HIGH' THEN action = 'MONITOR_AND_PREVENTIVE_SPRAY'",
+        "IF model_confidence >= 0.6 AND risk_level == 'MODERATE' THEN action = 'ENHANCED_SCOUTING_AND_BIOCONTROL'",
+        "IF model_confidence < 0.6 AND risk_level == 'LOW' THEN action = 'NO_ACTION_BUT_MONITOR'"
+      ]
+    },
+    "action_types": {
+      "IMMEDIATE_CHEMICAL_CONTROL": "Spray Tricyclazole 75% WP @ 300\u2013400 g/ha or Isoprothiolane 40% EC @ 750 ml/ha within 48 hours. Maintain 7-day PHI and protective measures.",
+      "MONITOR_AND_PREVENTIVE_SPRAY": "Apply Trichoderma/Pseudomonas bio-fungicide or neem-based botanical spray as preventive; avoid further nitrogen application.",
+      "ENHANCED_SCOUTING_AND_BIOCONTROL": "Increase field inspection frequency; apply seed or foliar biocontrols; maintain proper drainage and spacing.",
+      "NO_ACTION_BUT_MONITOR": "Continue observation; re-evaluate after 3\u20135 days or after rainfall; maintain balanced nutrition."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "average_temp": 26,
+          "RH": 92,
+          "leaf_wetness_hours": 10,
+          "rainfall_mm_24h": 7,
+          "model_confidence": 0.9
+        },
+        "derived_risk_level": "HIGH",
+        "output_action": "IMMEDIATE_CHEMICAL_CONTROL"
+      },
+      "example_2": {
+        "inputs": {
+          "average_temp": 28,
+          "RH": 84,
+          "leaf_wetness_hours": 6,
+          "rainfall_mm_24h": 4,
+          "model_confidence": 0.7
+        },
+        "derived_risk_level": "MODERATE",
+        "output_action": "ENHANCED_SCOUTING_AND_BIOCONTROL"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions_logic.logic_description",
+      "microclimate_conditions_logic.conditions",
+      "decision_logic.logic_description",
+      "decision_logic.rules",
+      "action_types.IMMEDIATE_CHEMICAL_CONTROL",
+      "action_types.MONITOR_AND_PREVENTIVE_SPRAY",
+      "action_types.ENHANCED_SCOUTING_AND_BIOCONTROL",
+      "action_types.NO_ACTION_BUT_MONITOR",
+      "example_output_logic.example_1",
+      "example_output_logic.example_2",
+      "environmental_condition",
+      "sources"
+    ],
+    "sources": [
+      "Rice IPM (uploaded PDF)",
+      "IRRI Rice Knowledge Bank \u2013 Rice Blast Fact Sheet",
+      "UC IPM \u2013 Rice Blast (California Pest Management Guidelines)",
+      "NIPHM & ICAR-NRRI extension notes (Rice Blast management)",
+      "Plantwise and TNAU extension literature"
+    ],
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 17,
+        "max": 28
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "leaf_wetness_hours": {
+        "critical": 8
+      },
+      "rainfall_mm_24h": {
+        "trigger": 5
+      },
+      "solar_radiation_wm2": {
+        "max": 300
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201350"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70"
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 17 AND 28 AND RH >= 90 AND leaf_wetness_hours >= 8 AND rainfall_mm_24h >= 5 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 300 AND cloud_cover_pct > 70 THEN risk = 'HIGH'"
+    },
+    "yield_impact": {
+      "untreated_loss_pct": "15\u201350",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Losses depend on stage of infection; highest when neck blast occurs during heading."
+    },
+    "yield_recovery_strategies": [
+      "Apply balanced NPK with silica amendments immediately after fungicide control.",
+      "Avoid further nitrogen application until disease pressure decreases.",
+      "Promote recovery through micronutrient foliar sprays (Zn, Si, Fe)."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: use certified seed and apply Trichoderma-based treatment.",
+      "Vegetative: avoid excess nitrogen and maintain field aeration.",
+      "Reproductive: apply preventive fungicide if early blast detected in lower canopy.",
+      "Post-harvest: destroy residues and rotate with non-host crops."
+    ],
+    "weather_advisory_summary": "If RH > 90% and cloudy weather persists for 3+ days, scout every 2 days and prepare for preventive spray at early lesion appearance.",
+    "resistant_varieties": [
+      "Tetep (blast-resistant donor)",
+      "Swarna-Sub1 (moderately resistant)",
+      "Improved Samba Mahsuri (moderately resistant)",
+      "IR64 (partially tolerant)"
+    ],
+    "environmental_risk_notes": "High N input, dense canopy, and cloudy humid weather raise risk. Avoid late planting and maintain balanced fertilization.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "rainfall_mm_24h",
+      "NDVI_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified rule-based output to guide farmers under blast risk conditions.",
+      "example_output": "Current conditions (26\u00b0C, 92% RH, leaf wetness 10h) indicate HIGH risk. Apply Tricyclazole spray within 48 hours. Avoid nitrogen top-dressing until risk decreases."
+    },
+    "monitoring_schedule": {
+      "description": "Defines scouting frequency under different risk scenarios.",
+      "rules": [
+        "IF RH >= 90% AND cloudy_days >= 3 THEN scout_every = '2 days'",
+        "IF risk_level == 'MODERATE' THEN scout_every = '5 days'",
+        "IF risk_level == 'LOW' THEN scout_every = '7 days'"
+      ]
+    },
+    "irrigation_guideline": {
+      "description": "Integrates irrigation and field management to minimize blast incidence.",
+      "recommendations": [
+        "Maintain shallow irrigation during vegetative stage; avoid prolonged leaf wetness.",
+        "Drain excess water during continuous cloudy days.",
+        "Irrigate early in the day to allow drying before nightfall."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Approximate return on investment for integrated blast control.",
+      "parameters": {
+        "cost_per_acre_inr": 500,
+        "average_yield_loss_without_control_pct": 30,
+        "average_yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 2.8
+      },
+      "summary": "Proper timing of fungicide and cultural controls can save 20\u201325% yield, giving ~2.8\u00d7 ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic advisories adapting to forecast and real-time weather.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 20mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 90 AND cloudy_days >= 3 THEN prepare_spray_mixture_in_advance = TRUE",
+        "IF temperature > 32\u00b0C AND RH < 70 THEN disease_risk = 'LOW'; focus on irrigation and nutrition"
+      ],
+      "tips": [
+        "Use local agromet advisory for scheduling sprays.",
+        "Increase monitoring after prolonged cloudy or rainy periods."
+      ]
+    }
+  },
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://icar-crri.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

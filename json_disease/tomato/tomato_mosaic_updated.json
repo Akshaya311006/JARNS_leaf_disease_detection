@@ -1,0 +1,174 @@
+{
+  "disease_name": "Tomato Mosaic (Mosaic virus)",
+  "causal_agent": "Tomato mosaic virus (ToMV) / Tobacco mosaic virus group (Tobamovirus)",
+  "crop": "Tomato",
+  "severity": "common viral disease; can reduce vigour and yield depending on timing of infection",
+  "sections": {
+    "ETL / trigger for action": "Mottling/mosaic patterns and leaf distortion on young plants, or sudden wilting/deformation → suspect virus and confirm via lab test before drastic measures.",
+    "Cultural management": "Use virus-free seed and healthy seedlings; sanitize tools and hands; rogue and destroy infected plants; avoid planting near infected solanaceous crops; seed sanitation (heat treatment) where appropriate.",
+    "Biological control / non-chemical": "No direct biological cure; focus on prevention: sanitation, exclusion, seed treatment (thermotherapy for seed where recommended), vector control if relevant.",
+    "Chemical control (practical spray guidance)": "No chemical cure for systemic viruses; manage secondary problems (vectors) if present, and use cultural measures.",
+    "Added Biological Control / Biocontrol Data": "Not applicable — biologicals do not cure systemic viral infections; improve plant vigor using biofertilizers to reduce impact.",
+    "Environmental / Trigger / Stress Conditions": "Spread mainly via contact (hands, tools, workers), contaminated seed/seedlings, and occasionally mechanical transmission; high plant-stress can exacerbate symptoms.",
+    "spray_timing": "Not applicable for virus control; for vector-borne viruses manage vector populations preventively.",
+    "spray_frequency": "N/A for viral pathogen itself; follow vector control schedules if needed.",
+    "application_method": "Sanitation and exclusion rather than sprays; if vectors present use standard insecticide/biopesticide methods per label.",
+    "mixing_compatibility": "N/A for virus; follow pesticide labels when controlling vectors.",
+    "safety_and_waiting_period": "Follow label for any insecticides used to control vectors.",
+    "regulatory_status": "Use certified virus-free seed/seedlings as per seed certification standards; follow lab-testing guidelines for virus confirmation.",
+    "Symptoms": "Light and dark green mottling, leaf distortion, puckering, smaller leaflets, 'fern-leaf' symptoms sometimes; stunting and reduced vigor; spread via contact and contaminated seed/implements.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "qualitative": "variable; virus persists independently of narrow temp range"
+      },
+      "relative_humidity_pct": {
+        "qualitative": "not a primary driver"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "not critical"
+      },
+      "agronomic_drivers": "mechanical transmission, contaminated seed/seedlings, worker contact"
+    },
+    "Crop_Stage_Affected": "Infection at early stages causes severe stunting and yield loss; later infection reduces yield/quality.",
+    "Regional_Applicability": "Reported widely; specific ToMV strains reported in various Indian states and globally.",
+    "Approx_Cost_Per_Acre": "Costs mainly in lost yield + sanitation and replacement seedling costs; variable.",
+    "Organic_or_Low_Cost_Alternatives": "Use certified virus-free seed and strict sanitation; thermotherapy/dry-heat seed treatment where validated; remove infected plants promptly.",
+    "Farmer_Tip": "Wash hands and disinfect tools between fields; source certified seed; remove infected seedlings in nurseries immediately.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "qualitative": "varies"
+      },
+      "relative_humidity_pct": {
+        "qualitative": "not primary"
+      },
+      "soil_drainage": "not primary",
+      "trigger_logic": "IF symptomatic_plants_found AND confirmed_by_lab THEN rogue and destroy, use certified seed"
+    },
+    "microclimate_conditions_logic": "Decisions rely on detection and confirmation; risk modeling is based on seed/plant movement and contact events rather than microclimate alone.",
+    "decision_logic": {
+      "IF": [
+        "Field_test == 'ToMV_positive'"
+      ],
+      "THEN": "Destroy infected plants; sanitize nursery; replace with certified virus-free seedlings.",
+      "ELSE_IF": [
+        "High_risk_seed_source == true"
+      ],
+      "THEN2": "Use seed disinfection/thermotherapy and inspect seedlings before transplanting.",
+      "ELSE": "Monitor and maintain sanitation."
+    },
+    "action_types": {
+      "preventive": "Certified seed, sanitation, nursery hygiene, seed treatment (heat) where validated.",
+      "curative": "No chemical cure — rogue infected plants and replace.",
+      "biological": "Not applicable as curative; focus on plant vigor enhancement.",
+      "regulatory": "Follow seed certification and phytosanitary rules; lab confirmation protocols."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "symptom": true,
+        "lab_confirmed": false,
+        "seed_source_certified": false,
+        "worker_contact": "high"
+      },
+      "Output": {
+        "recommendation": "Send samples for lab confirmation; isolate/rogue suspicious plants; use certified seedlings next planting"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "action_types.preventive",
+      "action_types.curative",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "UF/IFAS: Tomato Mosaic Virus management and general virus control guidance.",
+      "Ephytia / seed treatment references for ToMV seed therapy."
+    ],
+    "yield_impact": {
+      "description": "Estimated yield and quality loss due to Tomato Mosaic Virus (ToMV) infection.",
+      "untreated_loss_pct": "10–35",
+      "treated_loss_pct": "5–10",
+      "notes": "Yield reduction depends on infection stage; early infection can reduce marketable yield by up to 30% due to mottled and distorted fruits."
+    },
+    "yield_recovery_strategies": [
+      "Remove and destroy infected plants to limit virus spread.",
+      "Maintain high nutrient balance, especially calcium and potassium, to support healthy foliage regrowth.",
+      "Apply seaweed extract or silicon-based foliar sprays to boost stress tolerance after infection control."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-transplant: Use certified virus-free seed or seedlings and disinfect tools and trays.",
+      "Vegetative stage: Control aphids, thrips, and mechanical transmission by regular sanitization and use of reflective mulch.",
+      "Fruiting stage: Avoid handling plants when wet; rotate with non-solanaceous crops to break the infection cycle.",
+      "Post-harvest: Deep bury or compost residues and disinfect greenhouse structures before next planting."
+    ],
+    "weather_advisory_summary": "ToMV spread is enhanced under warm, dry weather (24–30°C) when mechanical contact and handling frequency are high. Avoid pruning during heat stress and maintain tool hygiene.",
+    "resistant_varieties": [
+      "Arka Vikas (moderately resistant)",
+      "Arka Rakshak (resistant hybrid)",
+      "Pusa Rohini (resistant under open field)",
+      "US-440 and Nunhems series hybrids with ToMV resistance genes (Tm-2²)"
+    ],
+    "environmental_risk_notes": "High manual handling, contaminated tools, and infected nursery material are major risk factors. Avoid continuous tomato cropping and sanitize pruning knives between plants.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "wind_speed_mps",
+      "tool_disinfection_status",
+      "NDVI_index",
+      "aphid_activity_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified advisory logic for farmers to manage ToMV under current conditions.",
+      "example_output": "Detected ToMV infection in 3% plants. Remove infected vines immediately, disinfect tools, and spray silicon-based bio-stimulant to reduce further spread."
+    },
+    "monitoring_schedule": {
+      "description": "Monitoring plan for early detection and control of Tomato Mosaic Virus.",
+      "rules": [
+        "IF avg_temp BETWEEN 24 AND 30 THEN inspect_every = '3 days'",
+        "IF infection_incidence > 2% THEN scout_daily = TRUE",
+        "IF greenhouse_conditions == TRUE THEN sanitize_tools_daily = TRUE"
+      ],
+      "notes": "Inspect nursery and main field regularly for mottled, distorted, or fern-like leaves."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation management practices for limiting mechanical spread of ToMV.",
+      "recommendations": [
+        "Use drip irrigation instead of overhead irrigation to avoid leaf contact.",
+        "Avoid worker movement or pruning immediately after irrigation.",
+        "Ensure water source is clean and free from plant debris or contamination."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Estimated cost-benefit ratio for Tomato Mosaic Virus prevention and control.",
+      "parameters": {
+        "cost_per_acre_inr": 700,
+        "yield_loss_without_control_pct": 25,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 2.7
+      },
+      "summary": "Use of resistant hybrids and strict hygiene practices reduce yield loss by 15–20%, offering ~2.7× ROI over management cost."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic response rules for ToMV management under varying field and weather conditions.",
+      "rules": [
+        "IF temp > 30°C AND RH < 60 THEN minimize_pruning_operations = TRUE",
+        "IF handling_frequency_high == TRUE THEN enforce_tool_disinfection_every_2h = TRUE",
+        "IF aphid_activity_index > 0.7 THEN integrate_aphid_control_measures = TRUE"
+      ],
+      "tips": [
+        "During hot-dry periods, avoid manual staking and pruning on the same day across multiple plots.",
+        "Regularly disinfect pruning shears, gloves, and trellis wires with 10% bleach or ethanol solution."
+      ]
+    }
+  }
+}

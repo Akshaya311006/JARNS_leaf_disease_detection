@@ -1,0 +1,164 @@
+{
+  "disease_name": "Late blight",
+  "causal_agent": "Phytophthora infestans (Mont.) de Bary",
+  "crop": "Tomato",
+  "severity": "potentially severe and rapidly destructive under cool, wet weather; can cause large yield loss",
+  "sections": {
+    "ETL / trigger for action": "Water-soaked lesions on leaves or stems with white sporulation under humid conditions (dusk/dawn) → immediate action required.",
+    "Cultural management": "Field sanitation (destroy infected debris), avoid overhead irrigation, ensure good drainage, remove volunteer hosts, and rotate crops.",
+    "Biological control / non-chemical": "Sanitation and cultural measures; use resistant cultivars where available; avoid dense canopies to reduce humidity.",
+    "Chemical control (practical spray guidance)": "Use protectant (mancozeb, cymoxanil+mancozeb) and systemic fungicides as per label; start sprays when conditions are conducive and follow label intervals.",
+    "Added Biological Control / Biocontrol Data": "Limited effective biologicals for late blight; focus is on cultural and chemical integrated management.",
+    "Environmental / Trigger / Stress Conditions": "Cool, wet weather; prolonged leaf wetness and frequent rainfall favor disease and sporangia dispersal.",
+    "spray_timing": "Begin at first sign or when weather forecast predicts rain; apply protectant fungicides before wet periods.",
+    "spray_frequency": "Often 7–10 day intervals under conducive weather; follow label and local recommendations.",
+    "application_method": "Complete foliage coverage with appropriate sprayer; avoid drift; apply late in day/evening to reduce UV breakdown for some products.",
+    "mixing_compatibility": "Follow label; rotate MoAs to avoid resistance.",
+    "safety_and_waiting_period": "Follow product label for PPE and PHI.",
+    "regulatory_status": "Fungicides for Phytophthora must be used per label and registration; follow ICAR/State recommendations.",
+    "Symptoms": "Water-soaked black lesions on leaves/stems, rapid expansion, white sporulation on the underside of leaves, dark lesions on fruit sometimes with concentric appearance; rapid blighting under wet conditions.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 10,
+        "max": 22
+      },
+      "relative_humidity_pct": {
+        "qualitative": "high"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "continuous or prolonged"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "agronomic_drivers": "poor air circulation, overhead irrigation"
+    },
+    "Crop_Stage_Affected": "All stages; severe especially during vegetative and early fruiting stages when humid.",
+    "Regional_Applicability": "Reported across states; more severe in cooler, rainy areas (Orissa, Himachal Pradesh, Jammu & Kashmir, etc.).",
+    "Approx_Cost_Per_Acre": "Variable: fungicide program cost typically ₹600–₹1500/acre depending on product and frequency.",
+    "Organic_or_Low_Cost_Alternatives": "Resistant varieties, sanitation, copper fungicides (where permitted), avoid overhead irrigation.",
+    "Farmer_Tip": "Monitor weather; remove infected plants immediately; keep good drainage and airflow.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 10,
+        "max": 22
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "ensure good drainage; avoid waterlogging",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 10 AND 22 AND RH >= 90 AND rainfall_mm_48h >= 10 THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "If cool (10–22°C), RH ≥90%, and recent rain ≥10 mm → HIGH risk; otherwise MODERATE/LOW depending on factors.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'late_blight' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Immediate protective/systemic fungicide application + sanitation.",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'late_blight' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Cultural measures + targeted sprays.",
+      "ELSE": "Monitor."
+    },
+    "action_types": {
+      "preventive": "Sanitation, drainage, resistant varieties.",
+      "curative": "Apply fungicide program (mancozeb, cymoxanil combos, systemic fungicides as recommended).",
+      "biological": "Limited; focus on integrated cultural+chemical measures.",
+      "regulatory": "Use registered fungicides per label/ICAR guidance."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 15,
+        "RH": 92,
+        "rain_mm_last48h": 25,
+        "drainage": "poor",
+        "model_detected": "late_blight"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Immediate fungicide program + remove infected debris"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "TNAU Agritech: Late blight (Phytophthora infestans)."
+    ],
+    "yield_impact": {
+      "untreated_loss_pct": "50–90",
+      "treated_loss_pct": "10–25",
+      "notes": "Severe outbreaks under cool, humid weather can destroy entire tomato crops within days if unmanaged."
+    },
+    "yield_recovery_strategies": [
+      "Apply systemic fungicides (metalaxyl, cymoxanil) early upon detection.",
+      "Improve field drainage and ventilation immediately after rain.",
+      "Support plant recovery with foliar nutrient sprays containing calcium and magnesium."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Select disease-free seedlings; avoid potato fields as rotation crop.",
+      "Vegetative stage: Maintain 7–10 day fungicide protection during cool, wet periods.",
+      "Fruiting stage: Alternate protectant (mancozeb) and systemic fungicides to prevent resistance.",
+      "Post-harvest: Destroy infected debris; avoid tomato/potato residues to reduce soil inoculum."
+    ],
+    "weather_advisory_summary": "High risk under cool (10–22°C), humid (>90% RH) weather with ≥10 mm rainfall in 48 hours. Increase spray frequency and monitor daily under such conditions.",
+    "resistant_varieties": [
+      "Arka Rakshak (tolerant hybrid)",
+      "Arka Meghali (moderately resistant)",
+      "Pusa Rohini (partially resistant)"
+    ],
+    "environmental_risk_notes": "Cool, rainy, and cloudy conditions favor sporangia survival and dispersal. Poor air circulation and waterlogged soils significantly increase disease severity.",
+    "realtime_inputs_required": [
+      "temperature_C",
+      "relative_humidity_pct",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "soil_drainage_index",
+      "canopy_density"
+    ],
+    "Farmer Decision Summary": {
+      "Natural-Language Rule Output": "If RH > 90%, temperature between 10–22°C, and rain forecast >10 mm, spray protectant fungicide (mancozeb 0.25%) immediately.",
+      "Monitoring & Scouting Frequency": "Inspect crops every 2–3 days during cool, wet spells; daily when blight signs appear.",
+      "Irrigation & Soil Management Integration": "Avoid overhead irrigation and ensure furrow drainage; maintain proper spacing to reduce canopy moisture.",
+      "ROI and Economic Advice": "Preventive fungicide use (~₹700–₹1200/acre) avoids losses up to ₹30,000/acre; integrated control yields ROI ~3×.",
+      "Dynamic Weather Response Tips": "After heavy rainfall, spray systemic fungicide within 24 hours; delay irrigation for 2–3 days during prolonged humidity."
+    }
+  }
+}

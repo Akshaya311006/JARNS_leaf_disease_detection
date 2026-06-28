@@ -1,0 +1,175 @@
+{
+  "disease_name": "Target spot",
+  "causal_agent": "Corynespora cassiicola",
+  "crop": "Tomato",
+  "severity": "can be economically important under moderate temperatures with high canopy humidity; causes fruit and foliar lesions",
+  "sections": {
+    "ETL / trigger for action": "Small necrotic lesions with light-brown centers and dark margins appearing deep in canopy or on fruit → start monitoring and cultural changes; consider fungicide when lesions increase.",
+    "Cultural management": "Improve airflow (wider spacing, pruning), avoid excessive nitrogen (lush canopy), avoid planting near old infested plantings, inspect and reject symptomatic seedlings.",
+    "Biological control / non-chemical": "Sanitation and avoiding sandblasting/potential mechanical damage to fruit (which predisposes to infection).",
+    "Chemical control (practical spray guidance)": "Fungicide options and timing per local label (protectants and systemic fungicides where registered); follow IPM practices and rotate MoAs.",
+    "Added Biological Control / Biocontrol Data": "Limited direct biological control; integrated cultural measures and canopy management are critical.",
+    "Environmental / Trigger / Stress Conditions": "Favored by moderate temperatures (≈21–26°C / 70–80°F) and high humidity; fruit sandblasting/wind-blown debris pre-disposes fruit to infection.",
+    "spray_timing": "Start protectant sprays when symptoms appear or when weather conditions favor disease; ensure fungicide reaches inner canopy and fruit surfaces.",
+    "spray_frequency": "Per label based on disease pressure; typical intervals 7–14 days under conducive conditions.",
+    "application_method": "Good spray penetration to canopy center and fruit surfaces; avoid off-target drift.",
+    "mixing_compatibility": "Follow label and avoid incompatible mixes.",
+    "safety_and_waiting_period": "Follow product PPE and PHI directives.",
+    "regulatory_status": "Use only registered fungicides per label and local guidelines.",
+    "Symptoms": "Small necrotic lesions on leaves with light-brown centers and dark margins; on fruit small brown slightly sunken flecks that may enlarge into pitted areas; often begins in inner canopy.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "qualitative": "high"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged/ frequent wetting"
+      },
+      "agronomic_drivers": "sandblasting, fruit contact with debris, dense canopy"
+    },
+    "Crop_Stage_Affected": "Leaves (often inner canopy) and fruit; fruit infection reduces marketability.",
+    "Regional_Applicability": "Reported where conditions are moderate and humid; C. cassiicola has broad host range and can persist where alternative hosts occur.",
+    "Approx_Cost_Per_Acre": "Variable — fungicide program + labor to prune/maintain canopy: approx ₹500–₹1500/acre.",
+    "Organic_or_Low_Cost_Alternatives": "Canopy management, sanitation, reduce nitrogen for less lush canopy, avoid planting near old infected fields.",
+    "Farmer_Tip": "Inspect inner canopy regularly; avoid sandblasting from wind/splash; prune lower foliage to improve airflow.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "extended"
+      },
+      "soil_drainage": "well-drained reduces ambient moisture",
+      "trigger_logic": "IF temp_avg BETWEEN 20 AND 27 AND canopy_dense == true AND recent_rain_mm_48h >= 10 THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "Moderate temperatures (20–27°C) with high humidity and dense canopy raise risk to HIGH; otherwise MODERATE/LOW.",
+    "decision_logic": {
+      "IF": [
+        "visual_inner_canopy_lesions == true AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Improve airflow + fungicide application + remove infected material.",
+      "ELSE_IF": [
+        "microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Cultural measures and close monitoring.",
+      "ELSE": "Monitor."
+    },
+    "action_types": {
+      "preventive": "Good spacing, pruning, rotate crops, avoid excess N.",
+      "curative": "Targeted fungicide applications as per label and sanitation.",
+      "biological": "Not primary; focus on cultural management.",
+      "regulatory": "Follow local fungicide registration and usage rules."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 24,
+        "RH": 88,
+        "canopy_density": "high",
+        "model_detected": "target_spot"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Prune canopy + fungicide and sanitation"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Chemical control (practical spray guidance)",
+      "Farmer_Tip",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "IFAS/Target Spot factsheet (Corynespora cassiicola) and extension PDF.",
+      "Bayer / extension target spot guidance."
+    ],
+    "yield_impact": {
+      "description": "Estimated yield and fruit quality loss caused by Target Spot in tomato crops.",
+      "untreated_loss_pct": "20–45",
+      "treated_loss_pct": "5–12",
+      "notes": "Yield loss depends on canopy humidity and infection timing. Early infection during flowering and fruit set leads to defoliation and sunscald on fruits."
+    },
+    "yield_recovery_strategies": [
+      "Apply balanced NPK with added potassium and calcium for canopy recovery.",
+      "Use biological control agents like Bacillus subtilis or Trichoderma foliar sprays post disease control.",
+      "Maintain moderate irrigation and pruning to encourage new leaf flush after infection."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use certified disease-free seed and treat with Mancozeb 75% WP.",
+      "Vegetative stage: Apply protectant fungicides under high humidity and rainfall conditions.",
+      "Fruiting stage: Alternate systemic and contact fungicides every 10–12 days.",
+      "Post-harvest: Destroy infected debris and avoid tomato replanting for 2–3 seasons in affected fields."
+    ],
+    "weather_advisory_summary": "Disease thrives under high humidity (>85%) and warm temperatures (25–32°C) with frequent rain or dew. Increase ventilation, reduce canopy density, and schedule fungicide sprays accordingly.",
+    "resistant_varieties": [
+      "Arka Rakshak (tolerant hybrid)",
+      "Pusa Rohini (moderately resistant)",
+      "Arka Abha (BWR-1)"
+    ],
+    "environmental_risk_notes": "High canopy humidity, dense foliage, and nitrogen overuse increase risk. Overhead irrigation and prolonged leaf wetness accelerate lesion formation and spread.",
+    "realtime_inputs_required": [
+      "temperature_C",
+      "relative_humidity_pct",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "NDVI_index",
+      "canopy_density_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified natural-language decision support for managing Target Spot in tomato fields.",
+      "example_output": "Current humidity 90% and temperature 29°C indicate HIGH risk. Spray Mancozeb (0.25%) and ensure field ventilation through pruning."
+    },
+    "monitoring_schedule": {
+      "description": "Guidelines for scouting and inspection frequency to detect Target Spot early.",
+      "rules": [
+        "IF RH >= 85% AND rainfall_mm_48h > 10 THEN inspect_every = '3 days'",
+        "IF symptoms_detected == TRUE THEN monitor_daily = TRUE",
+        "IF dry_weather == TRUE THEN inspect_weekly = TRUE"
+      ],
+      "notes": "Focus on lower canopy leaves; early lesions are small brown spots with concentric rings."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation best practices to limit disease spread.",
+      "recommendations": [
+        "Prefer drip irrigation to keep leaves dry.",
+        "Avoid evening irrigation to minimize overnight humidity.",
+        "Ensure proper drainage and avoid standing water in furrows."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Economic estimation for Target Spot control measures in tomato.",
+      "parameters": {
+        "cost_per_acre_inr": 950,
+        "yield_loss_without_control_pct": 40,
+        "yield_loss_with_control_pct": 12,
+        "expected_roi_factor": 2.9
+      },
+      "summary": "Timely fungicide use, pruning, and canopy management can prevent up to 28% yield loss, achieving approximately 2.9× ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic management plan based on short-term weather forecasts.",
+      "rules": [
+        "IF RH > 85 AND rainfall_forecast_next3d > 10 THEN apply_preventive_spray = TRUE",
+        "IF temperature > 32°C AND RH < 70 THEN disease_risk = 'LOW'; skip_spray",
+        "IF persistent_cloudy_days >= 3 THEN increase_monitoring_frequency = TRUE"
+      ],
+      "tips": [
+        "Check 3-day IMD forecast before fungicide spray planning.",
+        "Avoid back-to-back sprays during heavy rainfall; wait 24 hours post rain for reapplication."
+      ]
+    }
+  }
+}

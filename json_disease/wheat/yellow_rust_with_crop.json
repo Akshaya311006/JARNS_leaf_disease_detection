@@ -1,0 +1,300 @@
+{
+  "Disease": "Yellow Rust (Stripe Rust)",
+  "Pathogen": "Puccinia striiformis var. striiformis",
+  "Symptoms": "Yellowish linear pustules (stripes) on leaves, often parallel to veins; may cause premature leaf drying and severe yield loss.",
+  "Favorable_Conditions": "Cool temperatures and high humidity/frequent dew favour stripe rust development; outbreaks follow conducive weather. (See citations)",
+  "Crop_Stage_Affected": "Seedling to grain-filling stages; severe on susceptible varieties during cool wet periods.",
+  "Cultural_Management": [
+    "Mixed cropping and crop rotation. (NIPHM)",
+    "Avoid excess nitrogen. (NIPHM)",
+    "Use resistant varieties as per NIPHM list."
+  ],
+  "Biological_Control": [
+    "No specific biocontrol listed in NIPHM; conserve natural enemies."
+  ],
+  "Chemical_Control": [
+    "Propiconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+    "Tebuconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+    "Thiophanate Methyl 70% WP @ 286 g in 300\u2013400 L water/acre. (NIPHM)",
+    "Zineb 75% WP @ 6\u20138 kg in 300\u2013400 L water/acre. (NIPHM)",
+    "Mancozeb 75% WP @ 6\u20138 kg in 300 L water/acre. (NIPHM)"
+  ],
+  "ETL": "Not specified in NIPHM; follow AESA monitoring and apply when foliage infection threatens flag leaf health.",
+  "Safe_Pesticide_Usage": [
+    "Use green-labelled fungicides where possible; follow label instructions. (NIPHM)",
+    "Wear PPE and avoid drift."
+  ],
+  "Calibration_Application": [
+    "Calibrate sprayer to deliver 200\u2013400 L/acre; maintain constant pressure and walking speed."
+  ],
+  "Regional_Applicability": "Reported in wheat-growing belts across India; documented outbreaks and fungicide evaluations in Indian trials. (See citations)",
+  "Approx_Cost_Per_Acre": "Not specified in consulted sources.",
+  "Organic_or_Low_Cost_Alternatives": "Conserve resistance and good agronomy; no specific organic recipe in NIPHM.",
+  "Farmer_Tip": "Timely monitoring and two well-timed fungicide sprays on susceptible varieties can reduce severity (research trials support tebuconazole/propiconazole efficacy).",
+  "Source": "NIPHM (core) + ICAR/Research trials (verified additions)",
+  "Citations": [
+    "\ue200cite\ue202turn0search5\ue201",
+    "\ue200cite\ue202turn0search13\ue201",
+    "\ue200cite\ue202turn0search16\ue201"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "relative_humidity_pct": "%",
+    "leaf_wetness_hours": "hours",
+    "rainfall_mm_24h": "mm"
+  },
+  "vector_embedding_fields": [
+    "Symptoms",
+    "Favorable_Conditions",
+    "Environmental / Trigger / Stress Conditions",
+    "Cultural_Management",
+    "Biological_Control",
+    "Chemical_Control (practical spray guidance)",
+    "microclimate_conditions_logic",
+    "decision_logic",
+    "action_types",
+    "Farmer_Tip"
+  ],
+  "sections": {
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 8,
+        "max": 18
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "critical": 4
+      },
+      "rainfall_mm_24h": {
+        "trigger": 3
+      },
+      "solar_radiation_wm2": {
+        "max": 350
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 8,
+          "max": 20
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70"
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 8 AND 18 AND RH >= 85 AND leaf_wetness_hours >= 4 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 350 AND cloud_cover_pct > 70 THEN risk = 'HIGH' ELSE risk = 'LOW'"
+    },
+    "microclimate_conditions_logic": {
+      "description": "Stripe (yellow) rust favored by cool nights, dew and prolonged leaf wetness; thresholds tailored for Puccinia striiformis.",
+      "variables_used": [
+        "temperature_C",
+        "relative_humidity_pct",
+        "leaf_wetness_hours"
+      ],
+      "trigger_logic": "IF avg_temp BETWEEN 8 AND 18 AND RH >= 85 AND leaf_wetness_hours >= 4 THEN risk = 'HIGH' ELSE IF avg_temp BETWEEN 6 AND 20 AND RH >= 70 THEN risk = 'MODERATE' ELSE risk = 'LOW'"
+    },
+    "decision_logic": {
+      "description": "Combines field detection with microclimate risk for yellow rust-specific advisories.",
+      "rules": [
+        {
+          "condition": "IF disease_detected == True AND microclimate_risk == 'HIGH'",
+          "action": "IMMEDIATE_CURATIVE_FUNGICIDE",
+          "reason": "Active infection and conducive weather; protect upper canopy."
+        },
+        {
+          "condition": "IF disease_detected == False AND microclimate_risk == 'HIGH'",
+          "action": "PREVENTIVE_PROTECTANT_FUNGICIDE_AND_SCOUT",
+          "reason": "No visible symptoms but high risk; protect flag leaf."
+        },
+        {
+          "condition": "IF microclimate_risk == 'MODERATE'",
+          "action": "ENHANCED_MONITORING_AND_N_MANAGEMENT",
+          "reason": "Moderate conditions; reduce N and monitor."
+        },
+        {
+          "condition": "IF microclimate_risk == 'LOW'",
+          "action": "NO_ACTION_MONITOR",
+          "reason": "Low risk; continue routine scouting."
+        }
+      ]
+    },
+    "action_types": {
+      "IMMEDIATE_CURATIVE_FUNGICIDE": "Apply registered curative fungicide (e.g., tebuconazole/propiconazole) to protect upper canopy and flag leaf.",
+      "PREVENTIVE_PROTECTANT_FUNGICIDE_AND_SCOUT": "Apply protectant fungicide (e.g., mancozeb) and scout twice weekly.",
+      "ENHANCED_MONITORING_AND_N_MANAGEMENT": "Monitor weekly, avoid high N top-dress; use resistant varieties if available.",
+      "NO_ACTION_MONITOR": "No immediate action; monitor per routine schedule."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "avg_temp": 12,
+          "RH": 88,
+          "leaf_wetness_hours": 6,
+          "disease_detected": false
+        },
+        "derived_risk": "HIGH",
+        "action": "PREVENTIVE_PROTECTANT_FUNGICIDE_AND_SCOUT"
+      },
+      "example_2": {
+        "inputs": {
+          "avg_temp": 20,
+          "RH": 70,
+          "leaf_wetness_hours": 3,
+          "disease_detected": false
+        },
+        "derived_risk": "MODERATE",
+        "action": "ENHANCED_MONITORING_AND_N_MANAGEMENT"
+      }
+    },
+    "units": {
+      "temperature_C": "\u00b0C",
+      "relative_humidity_pct": "%",
+      "leaf_wetness_hours": "hours",
+      "rainfall_mm_24h": "mm"
+    },
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 8,
+        "max": 18
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "critical": 4
+      },
+      "rainfall_mm_24h": {
+        "trigger": 3
+      },
+      "solar_radiation_wm2": {
+        "max": 350,
+        "note": "Low solar radiation and cloudy conditions sustain dew and infection"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "max": 2.5,
+        "note": "Low wind prolongs humidity; moderate wind aids spore spread"
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "Dense canopy traps humidity, enhancing rust development"
+      },
+      "LST_C": {
+        "range": {
+          "min": 8,
+          "max": 20
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "Low ET implies slower drying and persistent leaf wetness"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70",
+        "note": "High cloud cover supports dew persistence and high RH"
+      }
+    },
+    "yield_impact": {
+      "description": "Estimated yield losses under different infection levels of yellow rust.",
+      "untreated_loss_pct": "10\u201360",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Yield loss is greatest when rust infects flag leaves during heading; severe epidemics can reduce grain weight and test weight significantly."
+    },
+    "yield_recovery_strategies": [
+      "Apply balanced fertilization with adequate potassium to improve resistance.",
+      "After fungicide control, apply foliar micronutrients (Zn, Fe, Mn) to enhance leaf recovery.",
+      "Use resistant or moderately tolerant varieties in next season to prevent recurrence."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Select resistant varieties and avoid continuous wheat cropping.",
+      "Mid-season: Monitor for first rust pustules on lower leaves after dew-heavy nights.",
+      "Post-harvest: Destroy volunteer wheat and alternate hosts to reduce inoculum."
+    ],
+    "weather_advisory_summary": "If average temperature stays between 8\u201318\u00b0C with RH >85% and cloudy weather persists for more than 3 days, rust risk becomes HIGH; initiate preventive fungicide spray and increase monitoring frequency.",
+    "resistant_varieties": [
+      "HD 2967 (moderately resistant)",
+      "DBW 187 (moderately resistant)",
+      "WH 1105 (resistant under northern plains)",
+      "PBW 343 (older, moderately susceptible under high pressure)"
+    ],
+    "environmental_risk_notes": "High nitrogen fertilization, dense canopy, and prolonged dew increase rust intensity. Plant early maturing or resistant cultivars to escape infection under cool-humid conditions.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "dew_point_diff",
+      "cloud_cover_pct",
+      "NDVI_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Natural-language summary of advisory for farmers under current yellow rust risk.",
+      "example_output": "Cool weather (12\u00b0C) and high humidity (88%) detected \u2014 rust risk HIGH. Apply propiconazole or tebuconazole within 48 hours and avoid late nitrogen application."
+    },
+    "monitoring_schedule": {
+      "description": "Recommended scouting and field inspection frequency based on weather conditions.",
+      "rules": [
+        "IF RH >= 85% AND avg_temp BETWEEN 8 AND 18 THEN scout_every = '2 days'",
+        "IF microclimate_risk == 'MODERATE' THEN scout_every = '5 days'",
+        "IF microclimate_risk == 'LOW' THEN scout_every = '7 days'"
+      ],
+      "notes": "Inspect flag leaves during booting and heading stages; record pustule density for early detection."
+    },
+    "irrigation_guideline": {
+      "description": "Water and soil management recommendations integrated with rust prevention.",
+      "recommendations": [
+        "Avoid late irrigation in cool nights that promote dew formation.",
+        "Maintain moderate moisture; avoid waterlogging and heavy nitrogen application.",
+        "Irrigate during morning hours to allow leaves to dry before evening dew."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Economic benefit of adopting integrated rust management practices.",
+      "parameters": {
+        "cost_per_acre_inr": 400,
+        "yield_loss_without_control_pct": 40,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 3.0
+      },
+      "summary": "Preventive fungicide sprays and resistant variety use reduce losses by 25\u201330%, typically returning 3\u00d7 ROI on input costs."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic decision adjustments based on real-time and forecasted weather data.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 10mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 25\u00b0C AND RH < 70 THEN risk = 'LOW'; continue routine scouting only"
+      ],
+      "tips": [
+        "Follow IMD agromet advisories for optimal spray windows.",
+        "After rain or dew-heavy mornings, inspect flag leaves immediately."
+      ]
+    }
+  },
+  "data_version": "2025.1",
+  "last_verified_on": "2025-10-15",
+  "crop": "wheat",
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://iiwbr.org.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "disease_name": "Brown Spot",
+  "causal_agent": "Helminthosporium oryzae (Bipolaris oryzae / Cochliobolus miyabeanus)",
+  "crop": "rice",
+  "severity": "moderate",
+  "sections": {
+    "ETL / trigger for action": "Early\u2013late tillering: 2\u20133 spots per leaf and 2\u20133 infected plants per m\u00b2 \u2192 consider intervention.",
+    "Cultural management": "Use disease-free seed and balanced fertilization (avoid excess nitrogen). Maintain proper spacing to reduce humidity around leaves. Remove and destroy crop residues that can carry inoculum between seasons. Deep ploughing and summer exposure reduce carryover inoculum.",
+    "Biological control": "Seed or soil treatments with Trichoderma spp. or Pseudomonas spp. are recommended for suppression of seed- and soil-borne disease inoculum and to improve plant vigor.",
+    "Chemical control": "Use protectant and systemic fungicides alternately, following label doses. Mancozeb 75% WP, Carbendazim 50% WP, or similar fungicides may be used at label rates. Avoid overuse and rotate modes of action.",
+    "Added Biological Control / Biocontrol Data": "A 2025 study isolated endophytic bacteria from rice cultivar SR4 and tested them against brown spot and sheath blight. Some isolates (e.g., Ureibacillus massiliensis, Brucella rhizosphaerae) showed about 75% inhibition in vitro.",
+    "Environmental / Trigger / Stress Conditions": "Brown spot is linked with low soil fertility, micronutrient deficiency (Zn), and fluctuating moisture. High planting density and excess nitrogen increase risk.",
+    "Symptoms": "Small circular to oval brown spots with yellow halos on leaves; coalescing lesions cause drying. Seed discoloration and seedling blight occur under severe infection.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_pattern": "fluctuating dry and wet periods",
+      "soil_fertility": "low nitrogen and zinc deficiency increase susceptibility",
+      "solar_radiation_wm2": {
+        "max": 300
+      }
+    },
+    "Crop_Stage_Affected": "Late tillering to booting under stress conditions.",
+    "Regional_Applicability": "Common in Eastern India and humid subtropical Asia.",
+    "Approx_Cost_Per_Acre": "\u20b9300\u2013\u20b9450 per acre for two fungicide sprays and labor.",
+    "Organic_or_Low_Cost_Alternatives": "Use Trichoderma seed treatment, compost, and Zn correction.",
+    "Farmer_Tip": "Maintain soil fertility and correct Zn deficiency early.",
+    "weather_advisory_summary": "If humidity >85% and cloudy 3+ days, scout every 2 days.",
+    "farmer_decision_summary": {
+      "description": "Natural-language summary of decision logic for farmers.",
+      "example_output": "High humidity (88%) and 29\u00b0C detected \u2014 brown spot risk HIGH. Apply Mancozeb spray within 3 days and correct zinc deficiency."
+    },
+    "monitoring_schedule": {
+      "description": "Defines scouting intervals based on risk and weather.",
+      "rules": [
+        "IF RH >= 85% AND cloudy_days >= 3 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = '7 days'"
+      ],
+      "notes": "Check lower leaves during tillering and flag leaves after booting."
+    },
+    "irrigation_guideline": {
+      "description": "Integrates irrigation and soil management.",
+      "recommendations": [
+        "Maintain steady moisture \u2014 avoid dry-wet cycles.",
+        "Ensure drainage; prevent water stagnation.",
+        "Apply ZnSO\u2084 @ 25 kg/ha every 2\u20133 years.",
+        "Use organic manures to improve microbial balance."
+      ]
+    },
+    "roi_estimate": {
+      "description": "ROI and cost\u2013benefit estimation for control.",
+      "parameters": {
+        "cost_per_acre_inr": 450,
+        "yield_loss_without_control_pct": 25,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 2.5
+      },
+      "summary": "Timely management provides ~2.5\u00d7 ROI, preventing 15\u201320% yield loss."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic response rules for forecast-linked management.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 20mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 32\u00b0C AND RH < 70 THEN disease_risk = 'LOW'; focus on irrigation"
+      ],
+      "tips": [
+        "Refer to agromet advisories for spray timing.",
+        "Scout immediately after rainfall or overcast weather."
+      ]
+    },
+    "sources": [
+      "Rice IPM (uploaded PDF)",
+      "IRRI Rice Knowledge Bank",
+      "ICAR-NRRI bulletins",
+      "TNAU Brown Spot management resources"
+    ]
+  },
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://icar-crri.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

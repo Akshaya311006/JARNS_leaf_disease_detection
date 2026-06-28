@@ -1,0 +1,132 @@
+{
+  "disease_name": "Septoria leaf spot",
+  "causal_agent": "Septoria lycopersici",
+  "crop": "Tomato",
+  "severity": "common foliar disease that can cause defoliation and impact yields under humid conditions",
+  "sections": {
+    "ETL / trigger for action": "Small grey-centred spots with dark margins starting on lower leaves \u2192 remove affected leaves, improve airflow, consider fungicide if progressive.",
+    "Cultural management": "Remove and destroy infected leaves/debris; avoid overhead irrigation; proper spacing; improve plant vigor with balanced nutrition.",
+    "Biological control / non-chemical": "Sanitation, crop rotation, and seedling health are primary non-chemical strategies.",
+    "Chemical control (practical spray guidance)": "Mancozeb 75% WP @ 600\u2013800 g/300 L/acre recommended in PDF; follow label for timing and rotation.",
+    "Added Biological Control / Biocontrol Data": "Trichoderma seed/nursery treatments improve vigor; limited direct biocontrol for Septoria but integrated sanitation helps.",
+    "Environmental / Trigger / Stress Conditions": "High humidity/persistent dew (around 25\u00b0C in PDF) and poor vigor predispose plants.",
+    "spray_timing": "Begin when lesions first observed on lower leaves or when weather favors disease progression.",
+    "spray_frequency": "Protectant fungicides typically repeated 7\u201314 days or per label under conducive weather.",
+    "application_method": "Ensure coverage of lower leaf surfaces where spots initiate.",
+    "mixing_compatibility": "Follow product labels and avoid incompatible mixes.",
+    "safety_and_waiting_period": "Observe label PPE and PHI.",
+    "regulatory_status": "Use registered fungicides as per label and state guidance.",
+    "Symptoms": "Small round to irregular spots with grey center and dark margin on leaves; spots coalesce, leaves blight and defoliate; stems/flowers sometimes attacked.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "qualitative": "high"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "persistent dew or moisture"
+      },
+      "agronomic_drivers": "poor vigor, dense canopy"
+    },
+    "Crop_Stage_Affected": "Lower foliage early on; can progress upward to affect overall canopy.",
+    "Regional_Applicability": "Reported across regions; often later season or when plants are stressed/nutrient-deficient.",
+    "Approx_Cost_Per_Acre": "Estimated \u20b9300\u2013\u20b9700/acre for fungicide program and sanitation labour.",
+    "Organic_or_Low_Cost_Alternatives": "Sanitation, crop rotation, removal of infected leaves, copper fungicides (where permitted).",
+    "Farmer_Tip": "Inspect lower leaves weekly; remove infected lower foliage to reduce inoculum; avoid working when foliage is wet.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged dew"
+      },
+      "soil_drainage": "well-drained reduces ambient moisture",
+      "trigger_logic": "IF RH >= 85% AND lower_leaf_spots_present == true THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "If RH \u226585% and lower leaf spots present \u2192 HIGH risk; otherwise monitor.",
+    "decision_logic": {
+      "IF": [
+        "visual_lower_leaf_spots == true AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Remove affected foliage, improve ventilation/spacing, apply protectant fungicide.",
+      "ELSE_IF": [
+        "microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Monitor and implement cultural measures.",
+      "ELSE": "Routine scouting."
+    },
+    "action_types": {
+      "preventive": "Sanitation, proper nutrition, spacing.",
+      "curative": "Protectant fungicide sprays and removal of affected foliage.",
+      "biological": "Strengthen nursery/seedling health with Trichoderma etc.",
+      "regulatory": "Follow label instructions for fungicides."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "RH": 88,
+        "lower_leaf_spots": true,
+        "canopy_density": "high"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Remove lower infected leaves + fungicide + reduce humidity"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Chemical control (practical spray guidance)",
+      "Farmer_Tip",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "TNAU Agritech: Septoria leaf spot description and management.",
+      "Missouri Botanical Garden / extension guidance on Septoria management."
+    ],
+    "yield_impact": {
+      "untreated_loss_pct": "15\u201340",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Loss depends on canopy coverage and defoliation timing; earlier infections lead to greater yield and fruit quality loss."
+    },
+    "yield_recovery_strategies": [
+      "Remove lower infected foliage early and maintain balanced nutrition (Ca, Mg).",
+      "Apply foliar micronutrients post-fungicide to encourage canopy regrowth.",
+      "Improve air movement to reduce reinfection and assist recovery."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-season: Use certified, disease-free seed; avoid fields with past tomato debris.",
+      "Mid-season: Weekly scouting and immediate removal of symptomatic leaves.",
+      "Post-harvest: Destroy debris, rotate with non-host crops for 1\u20132 years."
+    ],
+    "weather_advisory_summary": "During high humidity (>85%) and moderate temperatures (20\u201327\u00b0C), inspect crops every 3 days for early lesions and maintain preventive fungicide coverage.",
+    "resistant_varieties": [
+      "Few commercial cultivars have high resistance; some hybrid lines show tolerance (check regional seed advisories)."
+    ],
+    "environmental_risk_notes": "Prolonged dew and poor airflow are major risks. Avoid dense canopies and excessive nitrogen use.",
+    "realtime_inputs_required": [
+      "RH",
+      "temperature_C",
+      "leaf_wetness_hours",
+      "canopy_density"
+    ],
+    "Farmer Decision Summary": {
+      "Natural-Language Rule Output": "If persistent humidity (>85%) and lower leaf lesions are visible, remove infected foliage and apply protectant fungicide.",
+      "Monitoring & Scouting Frequency": "Scout twice weekly under humid weather, once weekly under dry conditions.",
+      "Irrigation & Soil Management Integration": "Avoid overhead irrigation; prefer drip systems to reduce leaf wetness duration.",
+      "ROI and Economic Advice": "Preventive fungicide and sanitation costs (~\u20b9400\u2013\u20b9700/acre) are far lower than yield losses under unmanaged outbreaks.",
+      "Dynamic Weather Response Tips": "Increase scouting after consecutive cloudy or rainy days and ensure canopy drying between irrigations."
+    }
+  }
+}

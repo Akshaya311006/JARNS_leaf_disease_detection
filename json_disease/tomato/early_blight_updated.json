@@ -1,0 +1,203 @@
+{
+  "disease_name": "Early blight",
+  "causal_agent": "Alternaria solani (Ell. & Mart.)",
+  "crop": "Tomato",
+  "severity": "common; can cause significant defoliation and yield loss under warm, humid conditions",
+  "sections": {
+    "ETL / trigger for action": "Appearance of small, black/brown lesions with concentric rings on older foliage (bull's-eye pattern) → begin monitoring and consider protectant fungicide/cultural measures.",
+    "Cultural management": "Use resistant/tolerant cultivars where available; change nursery bed location each season; eradicate volunteer tomato plants and weeds; proper fertilization to avoid lush growth; avoid overlapping of successive tomato crops; remove and destroy infected crop debris.",
+    "Biological control / non-chemical": "Use Trichoderma seedling treatments, adopt good sanitation (destroy crop residue), maintain proper spacing for airflow, and reduce nitrogen excess to limit susceptibility.",
+    "Chemical control (practical spray guidance)": "Protectant and systemic fungicides recommended in the PDF: mancozeb (35% SC) 200 g/200 L/acre or captan 50% WP 1000 g/300–400 L/acre; azoxystrobin 23% SC @ 200 ml/200 L/acre; iprodione 50% WP @ 600 g/200 L/acre; rotate MoAs to avoid resistance.",
+    "Added Biological Control / Biocontrol Data": "Seedling/nursery treatment with Trichoderma spp. and Pseudomonas can improve seedling health and reduce seedling-stage disease incidence (recommended as general biocontrol measures).",
+    "Environmental / Trigger / Stress Conditions": "Warm temperatures and high humidity; rainy periods; prolonged leaf wetness favor disease and sporulation.",
+    "spray_timing": "Begin protective sprays at early disease appearance or when weather forecast indicates repeated wetting/rain; repeat per label/risk (protectants at 7–14 day intervals depending on product and weather).",
+    "spray_frequency": "Follow label; typical protectant schedule every 7–14 days under conducive weather or after heavy rains.",
+    "application_method": "Knapsack sprayer or motorized sprayer; full coverage of foliage and lower stems; hollow cone nozzles recommended for good coverage.",
+    "mixing_compatibility": "Check label; avoid incompatible tank mixes; rotate fungicide modes-of-action.",
+    "safety_and_waiting_period": "Follow label PPE and pre-harvest intervals (PHI) on the product label; avoid spraying during high winds or pollinator activity.",
+    "regulatory_status": "Fungicides listed in the PDF are standard/registered options; follow local registration and label instructions.",
+    "Symptoms": "Black/brown leaf lesions with concentric rings (bull's-eye), yellowing surrounding lesion; lesions on stems and fruits (through calyx/stem attachment) with concentric rings; defoliation under severe infection.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 18,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "qualitative": "high"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged or frequent wetting"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "agronomic_drivers": "dense canopy, excess nitrogen"
+    },
+    "Crop_Stage_Affected": "Foliar disease at any growth stage (commonly older leaves); fruit infections occur via calyx/stem attachment.",
+    "Regional_Applicability": "Reported across Indian states (Madhya Pradesh, Bihar, Orissa, Haryana, Himachal Pradesh, Rajasthan, Punjab, Uttar Pradesh, Gujarat, Maharashtra, Andhra Pradesh, Karnataka, Tamil Nadu).",
+    "Approx_Cost_Per_Acre": "Estimate: ₹400–₹900/acre for routine fungicide sprays and labour (varies with product and application frequency).",
+    "Organic_or_Low_Cost_Alternatives": "Crop sanitation, crop rotation, Trichoderma seed/nursery treatment, copper-based fungicides (allowed in organic systems where registered), avoid excess N.",
+    "Farmer_Tip": "Clip lower foliage to improve airflow; avoid overhead irrigation; rotate fungicide MoA and follow label PHI.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 18,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "critical": 80
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "well-drained beds reduce prolonged leaf wetness",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 18 AND 30 AND RH >= 80 AND recent_rain_mm_48h >= 10 THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "If average temperature 18–30°C, humidity ≥80% and ≥10 mm rain in 48h then HIGH risk; if two factors hold then MODERATE; else LOW.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'early_blight' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Use cultural sanitation + protective/systemic fungicides (rotate MoA).",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'early_blight' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Cultural control + biological control; monitor closely.",
+      "ELSE": "Monitor; no spray unless disease increases."
+    },
+    "action_types": {
+      "preventive": "Sanitation, rotation, resistant varieties, proper spacing.",
+      "curative": "Appropriate fungicide sprays (see chemical control) and remove infected residues.",
+      "biological": "Trichoderma & beneficial microbial seed treatments.",
+      "regulatory": "Follow label/regulatory guidelines for fungicide application."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 25,
+        "RH": 88,
+        "rain_mm_last48h": 20,
+        "drainage": "poor",
+        "model_detected": "early_blight"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Begin protective fungicide program + sanitation + reduce N"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "TNAU Agritech: Early Blight (Alternaria solani)."
+    ],
+    "yield_impact": {
+      "description": "Estimated yield and quality reduction due to early blight infection.",
+      "untreated_loss_pct": "20–50",
+      "treated_loss_pct": "5–12",
+      "notes": "Yield losses depend on infection onset and weather. Early-season infection can reduce yield up to 50% due to defoliation and fruit damage."
+    },
+    "yield_recovery_strategies": [
+      "Use balanced fertilization with micronutrient support (Ca, Zn, B).",
+      "After fungicide application, apply foliar nutrients to boost photosynthetic recovery.",
+      "Irrigate moderately to prevent drought stress following disease control."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use pathogen-free seed and rotate with non-solanaceous crops.",
+      "Vegetative stage: Monitor for initial lesions; apply Trichoderma drench in nursery.",
+      "Flowering to fruit set: Maintain canopy dryness and begin protectant fungicide rotation.",
+      "Post-harvest: Destroy crop residues and solarize soil if possible."
+    ],
+    "weather_advisory_summary": "High humidity (>80%) with moderate temperature (18–30°C) for 48+ hours favors early blight. Monitor after heavy rains or irrigation during humid conditions.",
+    "resistant_varieties": [
+      "Arka Abha (BWR-1)",
+      "Arka Meghali",
+      "Pusa Rohini",
+      "Pusa Ruby (moderate tolerance)"
+    ],
+    "environmental_risk_notes": "Dense canopy, excess nitrogen, and prolonged leaf wetness increase susceptibility. Avoid planting in poorly drained soils.",
+    "realtime_inputs_required": [
+      "temperature_C",
+      "relative_humidity_pct",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "NDVI_index",
+      "soil_drainage_status"
+    ],
+    "farmer_decision_summary": {
+      "description": "Farmer-level summary of actionable decisions based on early blight detection and weather conditions.",
+      "example_output": "Detected high humidity (88%) and 20 mm rainfall. Risk HIGH. Start protective fungicide spray and ensure canopy ventilation."
+    },
+    "monitoring_schedule": {
+      "description": "Recommended scouting frequency and field inspection protocol.",
+      "rules": [
+        "IF humidity >= 80 AND rainfall_mm_48h >= 10 THEN inspect_every = '3 days'",
+        "IF first_symptoms_detected == TRUE THEN monitor_daily = TRUE",
+        "IF dry_weather == TRUE THEN reduce_monitoring_frequency = 'weekly'"
+      ],
+      "notes": "Inspect lower leaves first; mark infection patches for targeted management."
+    },
+    "irrigation_guideline": {
+      "description": "Water management practices to reduce conducive microclimates.",
+      "recommendations": [
+        "Avoid overhead irrigation, especially during late afternoon or night.",
+        "Use drip irrigation to minimize leaf wetness.",
+        "Ensure proper drainage to avoid prolonged moisture accumulation."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Estimated return on investment (ROI) for early blight management strategies.",
+      "parameters": {
+        "cost_per_acre_inr": 1000,
+        "yield_loss_without_control_pct": 35,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 2.9
+      },
+      "summary": "Integrated early blight management (resistant varieties, fungicide rotation, sanitation) offers 2.5–3× ROI over control costs."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic management rules for varying weather patterns.",
+      "rules": [
+        "IF RH > 85 AND temp BETWEEN 20 AND 28 THEN initiate_preventive_spray = TRUE",
+        "IF RH < 70 THEN skip_spray_and_monitor = TRUE",
+        "IF heavy_rainfall_predicted == TRUE THEN reschedule_spray_after_rain = TRUE"
+      ],
+      "tips": [
+        "Prefer early morning or evening spraying for better efficacy.",
+        "Avoid repeated use of same MoA fungicides to prevent resistance."
+      ]
+    }
+  }
+}

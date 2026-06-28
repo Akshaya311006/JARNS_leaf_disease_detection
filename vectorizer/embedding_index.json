@@ -1,0 +1,313 @@
+{
+  "./json_disease\\pepper\\bacterial_spot_updated.json": {
+    "hash": "a06cfa32a95b6db2ce3a5a3752fe713412248d36e807a8f3a6aab7dfa849529c",
+    "doc_ids": [
+      "cd::bacterial_spot_updated.json::chunk-0",
+      "cd::bacterial_spot_updated.json::chunk-1",
+      "cd::bacterial_spot_updated.json::chunk-2",
+      "cd::bacterial_spot_updated.json::chunk-3",
+      "cd::bacterial_spot_updated.json::chunk-4",
+      "cd::bacterial_spot_updated.json::chunk-5",
+      "cd::bacterial_spot_updated.json::chunk-6",
+      "cd::bacterial_spot_updated.json::chunk-7",
+      "cd::bacterial_spot_updated.json::chunk-8",
+      "cd::bacterial_spot_updated.json::chunk-9",
+      "cd::bacterial_spot_updated.json::chunk-10",
+      "cd::bacterial_spot_updated.json::chunk-11",
+      "cd::bacterial_spot_updated.json::chunk-12",
+      "cd::bacterial_spot_updated.json::chunk-13"
+    ],
+    "last_upserted": "2025-11-21T06:15:15.159603Z"
+  },
+  "./json_disease\\pepper\\leaf_spot_blackpepper_updated.json": {
+    "hash": "3fd979a6aa4246803e3374a07f6e3059be1fb27826a1c40f968cc96ca0ef14d4",
+    "doc_ids": [
+      "cd::leaf_spot_blackpepper_updated.json::chunk-0",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-1",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-2",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-3",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-4",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-5",
+      "cd::leaf_spot_blackpepper_updated.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:16.069660Z"
+  },
+  "./json_disease\\potato\\early_blight_updated.json": {
+    "hash": "518be6706e56d043034ba75acdb02bbbb601403af3e5c44d048cfffe096e43d9",
+    "doc_ids": [
+      "cd::early_blight_updated.json::chunk-0",
+      "cd::early_blight_updated.json::chunk-1",
+      "cd::early_blight_updated.json::chunk-2",
+      "cd::early_blight_updated.json::chunk-3",
+      "cd::early_blight_updated.json::chunk-4",
+      "cd::early_blight_updated.json::chunk-5",
+      "cd::early_blight_updated.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:16.965425Z"
+  },
+  "./json_disease\\potato\\late_blight_updated.json": {
+    "hash": "2362004423b58a657e864e6a336cf5347659a2c824f48c26e7aac98dbc0f8cec",
+    "doc_ids": [
+      "cd::late_blight_updated.json::chunk-0",
+      "cd::late_blight_updated.json::chunk-1",
+      "cd::late_blight_updated.json::chunk-2",
+      "cd::late_blight_updated.json::chunk-3",
+      "cd::late_blight_updated.json::chunk-4",
+      "cd::late_blight_updated.json::chunk-5",
+      "cd::late_blight_updated.json::chunk-6",
+      "cd::late_blight_updated.json::chunk-7",
+      "cd::late_blight_updated.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:18.168002Z"
+  },
+  "./json_disease\\rice\\brown_spot_updated.json": {
+    "hash": "0b80201bf2a68063101d2fdb19425e05383f6c5554eb5cf2c9b98f8efffc3c00",
+    "doc_ids": [
+      "cd::brown_spot_updated.json::chunk-0",
+      "cd::brown_spot_updated.json::chunk-1"
+    ],
+    "last_upserted": "2025-11-21T06:15:18.481768Z"
+  },
+  "./json_disease\\rice\\leaf_blast_updated.json": {
+    "hash": "956759dc02795ad5c11451063b08dfda308205edae2f6f393c1632cce390658b",
+    "doc_ids": [
+      "cd::leaf_blast_updated.json::chunk-0",
+      "cd::leaf_blast_updated.json::chunk-1",
+      "cd::leaf_blast_updated.json::chunk-2",
+      "cd::leaf_blast_updated.json::chunk-3",
+      "cd::leaf_blast_updated.json::chunk-4",
+      "cd::leaf_blast_updated.json::chunk-5",
+      "cd::leaf_blast_updated.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:19.350004Z"
+  },
+  "./json_disease\\rice\\leaf_scald_updated.json": {
+    "hash": "4f28434c47fb36b5f92cb8d532aad55ffa0776d5c43796420a354ac60f9d5b44",
+    "doc_ids": [
+      "cd::leaf_scald_updated.json::chunk-0",
+      "cd::leaf_scald_updated.json::chunk-1",
+      "cd::leaf_scald_updated.json::chunk-2",
+      "cd::leaf_scald_updated.json::chunk-3",
+      "cd::leaf_scald_updated.json::chunk-4",
+      "cd::leaf_scald_updated.json::chunk-5",
+      "cd::leaf_scald_updated.json::chunk-6",
+      "cd::leaf_scald_updated.json::chunk-7",
+      "cd::leaf_scald_updated.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:20.583119Z"
+  },
+  "./json_disease\\rice\\sheath_blight_updated.json": {
+    "hash": "134b8c195d5cd579f8d23ffb0c64ff00956b295907c4380c18e2c93fb9a78b28",
+    "doc_ids": [
+      "cd::sheath_blight_updated.json::chunk-0",
+      "cd::sheath_blight_updated.json::chunk-1",
+      "cd::sheath_blight_updated.json::chunk-2",
+      "cd::sheath_blight_updated.json::chunk-3",
+      "cd::sheath_blight_updated.json::chunk-4",
+      "cd::sheath_blight_updated.json::chunk-5",
+      "cd::sheath_blight_updated.json::chunk-6",
+      "cd::sheath_blight_updated.json::chunk-7"
+    ],
+    "last_upserted": "2025-11-21T06:15:21.635540Z"
+  },
+  "./json_disease\\tomato\\early_blight_updated.json": {
+    "hash": "140888028dce6977b3583842afa3cd34754a02c8c773168f5b8ea349cc826eed",
+    "doc_ids": [
+      "cd::early_blight_updated.json::chunk-0",
+      "cd::early_blight_updated.json::chunk-1",
+      "cd::early_blight_updated.json::chunk-2",
+      "cd::early_blight_updated.json::chunk-3",
+      "cd::early_blight_updated.json::chunk-4",
+      "cd::early_blight_updated.json::chunk-5",
+      "cd::early_blight_updated.json::chunk-6",
+      "cd::early_blight_updated.json::chunk-7",
+      "cd::early_blight_updated.json::chunk-8",
+      "cd::early_blight_updated.json::chunk-9",
+      "cd::early_blight_updated.json::chunk-10"
+    ],
+    "last_upserted": "2025-11-21T06:15:23.178537Z"
+  },
+  "./json_disease\\tomato\\late_blight_updated.json": {
+    "hash": "37f90095b7d9b58b99adfa7ddf837ce5f13ae1d38ed9df1d9095bc0842cc8b09",
+    "doc_ids": [
+      "cd::late_blight_updated.json::chunk-0",
+      "cd::late_blight_updated.json::chunk-1",
+      "cd::late_blight_updated.json::chunk-2",
+      "cd::late_blight_updated.json::chunk-3",
+      "cd::late_blight_updated.json::chunk-4",
+      "cd::late_blight_updated.json::chunk-5",
+      "cd::late_blight_updated.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:24.143738Z"
+  },
+  "./json_disease\\tomato\\septoria_leaf_spot_updated.json": {
+    "hash": "85ef00866c1d70654be61fa697cc20f9502ac55f0ac8e3dc026e33ab9defe577",
+    "doc_ids": [
+      "cd::septoria_leaf_spot_updated.json::chunk-0",
+      "cd::septoria_leaf_spot_updated.json::chunk-1",
+      "cd::septoria_leaf_spot_updated.json::chunk-2",
+      "cd::septoria_leaf_spot_updated.json::chunk-3",
+      "cd::septoria_leaf_spot_updated.json::chunk-4"
+    ],
+    "last_upserted": "2025-11-21T06:15:24.897318Z"
+  },
+  "./json_disease\\tomato\\tomato_bacterial_spot.json": {
+    "hash": "f558fb42b526beeec9289de4fd4b7fb14703eb733cb263117af56e67a2b862f2",
+    "doc_ids": [
+      "cd::tomato_bacterial_spot.json::chunk-0",
+      "cd::tomato_bacterial_spot.json::chunk-1",
+      "cd::tomato_bacterial_spot.json::chunk-2",
+      "cd::tomato_bacterial_spot.json::chunk-3",
+      "cd::tomato_bacterial_spot.json::chunk-4",
+      "cd::tomato_bacterial_spot.json::chunk-5"
+    ],
+    "last_upserted": "2025-11-21T06:15:25.830951Z"
+  },
+  "./json_disease\\tomato\\tomato_bacterial_spot_updated.json": {
+    "hash": "219ff9dbce3dd372120d9addcce990f686d19bf6b17508ce9caaf6882b1556f4",
+    "doc_ids": [
+      "cd::tomato_bacterial_spot_updated.json::chunk-0",
+      "cd::tomato_bacterial_spot_updated.json::chunk-1",
+      "cd::tomato_bacterial_spot_updated.json::chunk-2",
+      "cd::tomato_bacterial_spot_updated.json::chunk-3",
+      "cd::tomato_bacterial_spot_updated.json::chunk-4",
+      "cd::tomato_bacterial_spot_updated.json::chunk-5",
+      "cd::tomato_bacterial_spot_updated.json::chunk-6",
+      "cd::tomato_bacterial_spot_updated.json::chunk-7"
+    ],
+    "last_upserted": "2025-11-21T06:15:27.039151Z"
+  },
+  "./json_disease\\tomato\\tomato_leaf_curl_updated.json": {
+    "hash": "29f19f61ac2cf21bba6fb50de3649e976e45f0dcb09852308310b39bf85e9652",
+    "doc_ids": [
+      "cd::tomato_leaf_curl_updated.json::chunk-0",
+      "cd::tomato_leaf_curl_updated.json::chunk-1",
+      "cd::tomato_leaf_curl_updated.json::chunk-2",
+      "cd::tomato_leaf_curl_updated.json::chunk-3",
+      "cd::tomato_leaf_curl_updated.json::chunk-4",
+      "cd::tomato_leaf_curl_updated.json::chunk-5",
+      "cd::tomato_leaf_curl_updated.json::chunk-6",
+      "cd::tomato_leaf_curl_updated.json::chunk-7",
+      "cd::tomato_leaf_curl_updated.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:28.330422Z"
+  },
+  "./json_disease\\tomato\\tomato_leaf_mold_updated.json": {
+    "hash": "d15d5032a3d34e17ef35930ae85b2e403be1418964f384429bed899e4fdb87f2",
+    "doc_ids": [
+      "cd::tomato_leaf_mold_updated.json::chunk-0",
+      "cd::tomato_leaf_mold_updated.json::chunk-1",
+      "cd::tomato_leaf_mold_updated.json::chunk-2",
+      "cd::tomato_leaf_mold_updated.json::chunk-3",
+      "cd::tomato_leaf_mold_updated.json::chunk-4",
+      "cd::tomato_leaf_mold_updated.json::chunk-5",
+      "cd::tomato_leaf_mold_updated.json::chunk-6",
+      "cd::tomato_leaf_mold_updated.json::chunk-7",
+      "cd::tomato_leaf_mold_updated.json::chunk-8",
+      "cd::tomato_leaf_mold_updated.json::chunk-9"
+    ],
+    "last_upserted": "2025-11-21T06:15:29.788592Z"
+  },
+  "./json_disease\\tomato\\tomato_leaf_spot.json": {
+    "hash": "170428101f96be7906efe364677ea8dc092916ae2c9827da7f4b0a7ce0dbab7f",
+    "doc_ids": [
+      "cd::tomato_leaf_spot.json::chunk-0",
+      "cd::tomato_leaf_spot.json::chunk-1",
+      "cd::tomato_leaf_spot.json::chunk-2",
+      "cd::tomato_leaf_spot.json::chunk-3",
+      "cd::tomato_leaf_spot.json::chunk-4",
+      "cd::tomato_leaf_spot.json::chunk-5",
+      "cd::tomato_leaf_spot.json::chunk-6",
+      "cd::tomato_leaf_spot.json::chunk-7",
+      "cd::tomato_leaf_spot.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:31.059543Z"
+  },
+  "./json_disease\\tomato\\tomato_mosaic_updated.json": {
+    "hash": "5769d3a0f9e46d7808242455ab7aaec9781006448ae76f8248dadac3cc4753e6",
+    "doc_ids": [
+      "cd::tomato_mosaic_updated.json::chunk-0",
+      "cd::tomato_mosaic_updated.json::chunk-1",
+      "cd::tomato_mosaic_updated.json::chunk-2",
+      "cd::tomato_mosaic_updated.json::chunk-3",
+      "cd::tomato_mosaic_updated.json::chunk-4",
+      "cd::tomato_mosaic_updated.json::chunk-5",
+      "cd::tomato_mosaic_updated.json::chunk-6",
+      "cd::tomato_mosaic_updated.json::chunk-7"
+    ],
+    "last_upserted": "2025-11-21T06:15:32.221250Z"
+  },
+  "./json_disease\\tomato\\tomato_target_spot_updated.json": {
+    "hash": "6358ca3fa01d9d173f0db1939e7d1606653c1bc0409a19e2c40816b2b8725e7d",
+    "doc_ids": [
+      "cd::tomato_target_spot_updated.json::chunk-0",
+      "cd::tomato_target_spot_updated.json::chunk-1",
+      "cd::tomato_target_spot_updated.json::chunk-2",
+      "cd::tomato_target_spot_updated.json::chunk-3",
+      "cd::tomato_target_spot_updated.json::chunk-4",
+      "cd::tomato_target_spot_updated.json::chunk-5",
+      "cd::tomato_target_spot_updated.json::chunk-6",
+      "cd::tomato_target_spot_updated.json::chunk-7",
+      "cd::tomato_target_spot_updated.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:33.503358Z"
+  },
+  "./json_disease\\wheat\\brown_rust_updated.json": {
+    "hash": "269a84f19bdf779c8a67e6fc594c3862aa08914a7925c8af3b9ee49d67017a54",
+    "doc_ids": [
+      "cd::brown_rust_updated.json::chunk-0",
+      "cd::brown_rust_updated.json::chunk-1",
+      "cd::brown_rust_updated.json::chunk-2",
+      "cd::brown_rust_updated.json::chunk-3",
+      "cd::brown_rust_updated.json::chunk-4",
+      "cd::brown_rust_updated.json::chunk-5",
+      "cd::brown_rust_updated.json::chunk-6",
+      "cd::brown_rust_updated.json::chunk-7",
+      "cd::brown_rust_updated.json::chunk-8"
+    ],
+    "last_upserted": "2025-11-21T06:15:34.763669Z"
+  },
+  "./json_disease\\wheat\\loose_smut_with_crop.json": {
+    "hash": "04801575cc6044b5c8a74bb9f82fc9b5e60c7f8469f9f3b5f3e513f35bdae13d",
+    "doc_ids": [
+      "cd::loose_smut_with_crop.json::chunk-0",
+      "cd::loose_smut_with_crop.json::chunk-1",
+      "cd::loose_smut_with_crop.json::chunk-2",
+      "cd::loose_smut_with_crop.json::chunk-3",
+      "cd::loose_smut_with_crop.json::chunk-4",
+      "cd::loose_smut_with_crop.json::chunk-5",
+      "cd::loose_smut_with_crop.json::chunk-6",
+      "cd::loose_smut_with_crop.json::chunk-7",
+      "cd::loose_smut_with_crop.json::chunk-8",
+      "cd::loose_smut_with_crop.json::chunk-9",
+      "cd::loose_smut_with_crop.json::chunk-10"
+    ],
+    "last_upserted": "2025-11-21T06:15:36.382085Z"
+  },
+  "./json_disease\\wheat\\septoria_leaf_blotch_with_crop.json": {
+    "hash": "5ef46ff2e116723ce394c675483bb237c039a5bfc20045785cbe90a963aca769",
+    "doc_ids": [
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-0",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-1",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-2",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-3",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-4",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-5",
+      "cd::septoria_leaf_blotch_with_crop.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:37.440197Z"
+  },
+  "./json_disease\\wheat\\yellow_rust_with_crop.json": {
+    "hash": "069d245d0d9b2c42d63f594229acda279ac112e35c2b5f62e8af68d18f5b5aec",
+    "doc_ids": [
+      "cd::yellow_rust_with_crop.json::chunk-0",
+      "cd::yellow_rust_with_crop.json::chunk-1",
+      "cd::yellow_rust_with_crop.json::chunk-2",
+      "cd::yellow_rust_with_crop.json::chunk-3",
+      "cd::yellow_rust_with_crop.json::chunk-4",
+      "cd::yellow_rust_with_crop.json::chunk-5",
+      "cd::yellow_rust_with_crop.json::chunk-6"
+    ],
+    "last_upserted": "2025-11-21T06:15:38.444062Z"
+  }
+}

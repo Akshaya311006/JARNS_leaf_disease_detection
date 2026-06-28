@@ -1,0 +1,204 @@
+{
+  "disease_name": "Bacterial Spot",
+  "causal_agent": "Xanthomonas campestris pv. vesicatoria (Doidge) Dye",
+  "crop": "Tomato",
+  "severity": "common and economically important in humid tropical regions",
+  "sections": {
+    "ETL / trigger for action": "Initial infection observed as small, water-soaked leaf spots or fruit lesions following heavy rainstorms → initiate monitoring and preventive spray.",
+    "Cultural management": "Avoid overhead irrigation and splashing water. Use certified disease-free seed and healthy transplants. Rotate with non-solanaceous crops for at least 2 years. Remove and destroy infected debris after harvest. Avoid working in fields when foliage is wet to minimize bacterial spread.",
+    "Biological control / non-chemical": "Use seed treatment with Trichoderma viride 1% WP @ 9 g/kg seed and Pseudomonas fluorescens for biocontrol of seed-borne inoculum. Apply neem cake @ 100 kg/acre for soil health improvement. Maintain ecological engineering by intercropping with marigold or mustard to reduce bacterial inoculum.",
+    "Chemical control (practical spray guidance)": "Spray streptomycin sulphate 9% + tetracycline hydrochloride 1% SP (Streptocycline) 40–100 ppm in fields after the appearance of first true leaves. Two sprays: one before transplanting in seedbeds and another after transplanting in the main field. Copper oxychloride 50% WP @ 1000 g in 300–400 L of water/acre can be alternated with Streptocycline to prevent resistance buildup.",
+    "Added Biological Control / Biocontrol Data": "Seed treatment with Trichoderma viride or Pseudomonas fluorescens significantly reduces bacterial load on tomato seeds and seedlings. Neem-based formulations (Azadirachtin 1%) at 400–600 ml/acre have shown suppressive effects on bacterial leaf spot when used preventively.",
+    "Environmental / Trigger / Stress Conditions": "Moist weather with splattering rains, high humidity, and persistent dew favor the disease. Disease outbreaks typically follow heavy rainstorms or overhead irrigation that causes leaf wetness.",
+    "spray_timing": "Apply Streptocycline at 40–100 ppm immediately after first true leaves appear or at first detection of bacterial spots.",
+    "spray_frequency": "Two sprays per crop cycle — one in nursery (before transplanting) and one 10–15 days after transplanting.",
+    "application_method": "Use a knapsack or lever-operated sprayer with hollow cone nozzle ensuring fine mist coverage on both leaf surfaces. Avoid spraying during windy or high-temperature periods.",
+    "mixing_compatibility": "Do not mix Streptocycline with copper fungicides or alkaline fertilizers. Apply separately with a 7-day gap if copper-based products are used.",
+    "safety_and_waiting_period": "Wear protective gloves and mask during spray. Avoid harvest within 7 days of last application. Do not spray during pollinator activity or high wind.",
+    "regulatory_status": "Permitted under CIBRC for tomato bacterial diseases at 40–100 ppm concentration; antibiotic use monitored under antimicrobial stewardship.",
+    "Symptoms": "Small, brown, water-soaked circular spots on leaves surrounded by yellow halos. Older leaves show larger lesions causing severe defoliation. On green fruits, small water-soaked spots appear that become raised, rough, and scabby (1/8–1/4 inch). Ripe fruits are not affected. Seed surfaces may carry bacteria. Severe cases lead to defoliation and yield loss.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "approx": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "extended dew or splashing rain"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "agronomic_drivers": "frequent rainstorms, overhead irrigation, poor drainage"
+    },
+    "Crop_Stage_Affected": "All stages; most severe in nursery and early vegetative stages; fruit lesions appear during fruit development under humid conditions.",
+    "Regional_Applicability": "Common in humid tomato-growing regions of India — Andhra Pradesh, Tamil Nadu, Karnataka, and other southern states.",
+    "Approx_Cost_Per_Acre": "₹350–₹600 per acre for two antibiotic + copper sprays and labor.",
+    "Organic_or_Low_Cost_Alternatives": "Seed treatment with Trichoderma or Pseudomonas; spray neem leaf extract or turmeric + cow urine mixture as preventive; ensure proper drainage and spacing.",
+    "Farmer_Tip": "Avoid working in wet fields; disinfect tools; do not mix copper fungicides and antibiotics; destroy infected debris; rotate with non-solanaceous crops.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "avoid stagnation; maintain raised beds",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 25 AND 32 AND RH >= 85 AND rainfall_mm_48h >= 10 THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "If temperature is 25–32°C, humidity ≥85%, and rainfall in last 48 hours ≥10 mm, risk is HIGH. If two of these conditions hold, risk = MODERATE. Otherwise, risk = LOW.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'bacterial_spot' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Recommend Streptocycline spray (40–100 ppm) + sanitation + drainage correction.",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'bacterial_spot' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Apply cultural + biological control; avoid antibiotics unless spread persists.",
+      "ELSE": "Monitor crop; maintain field hygiene."
+    },
+    "action_types": {
+      "preventive": "Seed treatment with Trichoderma or Pseudomonas; crop rotation; avoid splashing irrigation.",
+      "curative": "Two sprays of Streptocycline (40–100 ppm) or Copper oxychloride (0.25%) alternated at 7-day interval.",
+      "biological": "Neem cake application and neem-based sprays to reduce pathogen load.",
+      "regulatory": "Follow ICAR and CIBRC antibiotic use guidelines under antimicrobial stewardship."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 28,
+        "RH": 90,
+        "rain_mm_last48h": 20,
+        "drainage": "poor",
+        "model_detected": "bacterial_spot"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Immediate Streptocycline spray (40–100 ppm) + improve drainage + sanitation"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "UC IPM: Bacterial Spot (management summary).",
+      "UF/IFAS Integrated Management of Bacterial Spot."
+    ],
+    "yield_impact": {
+      "description": "Estimated yield and fruit quality losses caused by Bacterial Spot in tomato crops.",
+      "untreated_loss_pct": "15–40",
+      "treated_loss_pct": "5–12",
+      "notes": "Yield loss depends on infection timing and weather. Early infections cause defoliation and fruit blemishes that reduce marketability."
+    },
+    "yield_recovery_strategies": [
+      "Apply balanced nutrition with calcium and potassium to restore canopy strength after bacterial suppression.",
+      "Introduce biocontrol sprays (Pseudomonas fluorescens or Bacillus subtilis) post disease management to promote recovery.",
+      "Improve airflow by pruning and removing infected leaves to reduce secondary infection risk."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use certified pathogen-free seeds or seed treatment with Streptocycline + Copper oxychloride.",
+      "Vegetative stage: Ensure good plant spacing and maintain leaf dryness; apply preventive copper sprays during humid spells.",
+      "Fruiting stage: Alternate copper and biological sprays; avoid frequent foliar feeding under high humidity.",
+      "Post-harvest: Destroy debris and avoid tomato replanting for 1–2 seasons to break bacterial cycle."
+    ],
+    "weather_advisory_summary": "Bacterial Spot intensifies under warm (25–35°C), humid (>85% RH) conditions, and frequent rainfall. Avoid overhead irrigation during these periods and apply copper-based protectants before rain events.",
+    "resistant_varieties": [
+      "Arka Rakshak (moderately resistant)",
+      "Pusa Rohini",
+      "US 440 (resistant hybrid)",
+      "Arka Saurabh (tolerant under open field conditions)"
+    ],
+    "environmental_risk_notes": "Warm, humid climates with frequent rainfall promote bacterial spread through splash dispersal. Continuous tomato or pepper cropping in the same field increases inoculum pressure.",
+    "realtime_inputs_required": [
+      "temperature_C",
+      "relative_humidity_pct",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "NDVI_index",
+      "canopy_density_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Summarized decision logic and natural-language rule output for tomato bacterial spot management.",
+      "example_output": "Detected RH 88% and temperature 31°C with 15mm rainfall — HIGH bacterial risk. Apply copper oxychloride spray (0.3%) and remove infected leaves."
+    },
+    "monitoring_schedule": {
+      "description": "Guidelines for field scouting and monitoring frequency for bacterial spot.",
+      "rules": [
+        "IF RH >= 85% AND rainfall_mm_48h > 10 THEN inspect_every = '2 days'",
+        "IF first_symptoms_detected == TRUE THEN monitor_daily = TRUE",
+        "IF dry_weather == TRUE THEN monitor_every = '5 days'"
+      ],
+      "notes": "Inspect lower and middle leaves for angular, water-soaked lesions that turn necrotic."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation management guidelines to reduce bacterial spread.",
+      "recommendations": [
+        "Avoid overhead irrigation to prevent splash dispersal.",
+        "Irrigate early morning using drip systems to reduce leaf wetness duration.",
+        "Ensure good field drainage to avoid standing water around plants."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Estimated cost-benefit analysis for integrated bacterial spot management.",
+      "parameters": {
+        "cost_per_acre_inr": 900,
+        "yield_loss_without_control_pct": 35,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 2.8
+      },
+      "summary": "Adopting copper spray rotation with biological treatments and good field hygiene provides ~2.8× ROI with 25% yield loss reduction."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic response plan for bacterial spot under varying weather forecasts.",
+      "rules": [
+        "IF RH > 85 AND rainfall_forecast_next3d > 10 THEN apply_preventive_copper_spray = TRUE",
+        "IF temperature > 34°C AND RH < 70 THEN risk = 'LOW'; delay chemical sprays",
+        "IF multiple_rain_events == TRUE THEN repeat_bactericide_after_7_days = TRUE"
+      ],
+      "tips": [
+        "Check 3-day weather forecast before spraying copper products.",
+        "Avoid repeated Streptocycline use to prevent bacterial resistance."
+      ]
+    }
+  }
+}

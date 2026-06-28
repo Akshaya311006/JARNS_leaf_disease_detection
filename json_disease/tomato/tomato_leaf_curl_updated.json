@@ -1,0 +1,135 @@
+{
+  "disease_name": "Tomato leaf curl (Yellow leaf curl) virus",
+  "causal_agent": "Tomato leaf curl virus (ToLCV) / Begomovirus group (whitefly-transmitted)",
+  "crop": "Tomato",
+  "severity": "high economic impact where whitefly vectors are abundant; causes stunting, leaf curling, yield loss",
+  "sections": {
+    "ETL / trigger for action": "Severe leaf rolling, stunting and yellowing, especially in younger plants or new flushes → suspect ToLCV; act quickly on vector control and remove heavily infected plants.",
+    "Cultural management": "Raise nursery under protected conditions (nets) to exclude whitefly; use disease-free seeds/seedlings; remove and destroy infected plants; barrier crops (maize/sorghum) around field; maintain field sanitation.",
+    "Biological control / non-chemical": "Conserve natural enemies (Encarsia, Eretmocerus parasitoids; predators such as Dicyphus sp.); yellow sticky traps to reduce whitefly; use ecological engineering/border crops and reflective mulches to deter whitefly.",
+    "Chemical control (practical spray guidance)": "In nursery dip seedlings' roots in imidacloprid 17.8% SL @ 60–70 ml/200 L/acre before transplanting; insecticide sprays (imidacloprid, thiamethoxam) for vector management per label; alternate insecticide classes and follow IRM.",
+    "Added Biological Control / Biocontrol Data": "Conservation of parasitoids (Encarsia/Eretmocerus) helps long-term vector suppression; neem seed kernel extract (NSKE) and azadirachtin may reduce vector populations.",
+    "Environmental / Trigger / Stress Conditions": "Whitefly abundance and warm conditions favor spread; cropping near infested fields increases risk.",
+    "spray_timing": "Vector control in nursery and early field stages is critical. Apply systemic insecticide at transplanting and monitor whitefly thresholds.",
+    "spray_frequency": "Follow label and integrated pest management (monitor and spray when thresholds exceeded). Rotate modes-of-action.",
+    "application_method": "Foliar and soil-dip/systemic as per product label; use proper sprayer calibration for systemic uptake and foliar coverage.",
+    "mixing_compatibility": "Follow labels; avoid tank mixes that reduce insecticidal efficacy or harm natural enemies.",
+    "safety_and_waiting_period": "Follow label PPE and PHI. Observe pollinator safety and environmental precautions.",
+    "regulatory_status": "Use only registered insecticides per label and local regulations.",
+    "Symptoms": "Severe leaf rolling and curling, yellowing, pronounced stunting, bushy growth due to increased lateral branching; immature plants especially affected with major yield loss.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "qualitative": "warm climates favor vector activity"
+      },
+      "relative_humidity_pct": {
+        "qualitative": "varies"
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "not primary"
+      },
+      "agronomic_drivers": "presence of whitefly reservoirs (nearby infested crops), lack of vector control"
+    },
+    "Crop_Stage_Affected": "Young/vegetative stages — infection causes greatest damage; later infections reduce fruit quality/number.",
+    "Regional_Applicability": "Widespread across India (Madhya Pradesh, Bihar, Assam, Orissa, West Bengal, Delhi, Haryana, Himachal Pradesh, Jammu & Kashmir, Rajasthan, Punjab, Uttar Pradesh, Gujarat, Maharashtra, Andhra Pradesh, Karnataka, Tamil Nadu).",
+    "Approx_Cost_Per_Acre": "Variable: costs include systemic insecticide at transplanting, additional foliar sprays, nets/protected nursery costs — approx ₹700–₹2000/acre depending on measures.",
+    "Organic_or_Low_Cost_Alternatives": "Use nets for nurseries, sticky traps, intercropping/barriers, neem-based products for vector suppression, conservation biological control.",
+    "Farmer_Tip": "Protect nursery (nets), avoid transplanting during high whitefly pressure, inspect nearby crops for whitefly reservoirs, use barrier crops.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "qualitative": "warm; promotes whitefly reproduction"
+      },
+      "relative_humidity_pct": {
+        "qualitative": "moderate to low favors whitefly"
+      },
+      "soil_drainage": "not primary",
+      "trigger_logic": "IF whitefly_trap_counts >= threshold OR nearby_infested_fields == true THEN implement vector control and nursery protection"
+    },
+    "microclimate_conditions_logic": "Decisions based on whitefly counts and presence of infected sources; high trap counts -> HIGH risk.",
+    "decision_logic": {
+      "IF": [
+        "whitefly_trap_counts >= threshold AND model_detected == 'ToLCV'"
+      ],
+      "THEN": "Implement nursery protection, immediate vector control and remove heavily infected plants.",
+      "ELSE_IF": [
+        "whitefly_trap_counts >= threshold"
+      ],
+      "THEN2": "Initiate vector monitoring + cultural measures.",
+      "ELSE": "Monitor."
+    },
+    "action_types": {
+      "preventive": "Protected nursery, barrier crops, certified seedlings.",
+      "curative": "No cure for virus; remove infected plants and manage vector.",
+      "biological": "Conserve parasitoids (Encarsia/Eretmocerus); use neem-based sprays to reduce vector.",
+      "regulatory": "Follow local quarantine and certified seed rules if outbreaks occur."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "whitefly_trap_count": 15,
+        "nearby_infested": true,
+        "model_detected": "ToLCV"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Protect nursery + systemic insecticide dip at transplanting + remove infected plants"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "microclimate_conditions.trigger_logic",
+      "decision_logic.IF",
+      "action_types.preventive",
+      "action_types.curative",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "TNAU Agritech: Tomato leaf curl (ToLCV) guidance.",
+      "Phytopathology Research: review of TYLCV/ToLCV occurrence & management."
+    ],
+    "yield_impact": {
+      "untreated_loss_pct": "30–80",
+      "treated_loss_pct": "10–25",
+      "notes": "Severe infections at seedling or early vegetative stages cause stunted growth, leaf curling, and significant yield reduction. Fruit size and number decline sharply under heavy vector pressure."
+    },
+    "yield_recovery_strategies": [
+      "Remove and destroy infected plants early to prevent whitefly transmission to healthy ones.",
+      "Use balanced NPK and micronutrient management to support remaining healthy plants.",
+      "Apply neem oil or botanical sprays to suppress vector activity post-control actions."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use virus-free seedlings and cover nurseries with insect-proof nets.",
+      "Vegetative stage: Install yellow sticky traps (12–15/acre) and apply neem-based repellents.",
+      "Flowering stage: Use systemic insecticides (e.g., Imidacloprid) judiciously in rotation with biocontrols.",
+      "Post-harvest: Remove plant residues and weeds that host whiteflies and the virus."
+    ],
+    "weather_advisory_summary": "Hot and dry conditions favor whitefly multiplication and virus spread. Monitor vector density weekly when temperature is 25–35°C with low rainfall. Apply control measures before visible curling or mosaic symptoms appear.",
+    "resistant_varieties": [
+      "Arka Rakshak",
+      "Arka Samrat",
+      "Pusa Rohini",
+      "US-440 (resistant hybrid)"
+    ],
+    "environmental_risk_notes": "Whiteflies thrive in warm, dry weather with low rainfall and dense plant canopies. Overuse of nitrogen fertilizers enhances vector attraction. Intercropping with marigold reduces vector population.",
+    "realtime_inputs_required": [
+      "temperature_C",
+      "relative_humidity_pct",
+      "whitefly_count_per_plant",
+      "wind_speed_mps",
+      "NDVI_index",
+      "rainfall_mm_last7d"
+    ],
+    "Farmer Decision Summary": {
+      "Natural-Language Rule Output": "If whitefly count > 8 per plant and curling symptoms detected, remove infected plants and apply neem oil (3%) or imidacloprid spray within 48 hours.",
+      "Monitoring & Scouting Frequency": "Inspect fields every 3–4 days during vegetative growth; daily checks under hot, dry conditions.",
+      "Irrigation & Soil Management Integration": "Avoid water stress but ensure proper drainage; excess nitrogen increases vector attraction.",
+      "ROI and Economic Advice": "Early detection and vector management can reduce yield loss by 50–60% with ROI up to 2.5×; preventive nets cost ~₹800–₹1000 per acre but pay back within one season.",
+      "Dynamic Weather Response Tips": "Increase monitoring during hot, dry weeks; use reflective mulches to deter whiteflies and reduce leaf temperature."
+    }
+  }
+}

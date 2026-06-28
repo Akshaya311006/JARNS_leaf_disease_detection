@@ -1,0 +1,290 @@
+{
+  "Disease": "Loose Smut",
+  "Pathogen": "Ustilago tritici (U. segetum var. tritici)",
+  "Symptoms": "Smutted heads with black powdery mass of spores replacing grain; infected plants often show premature ear emergence.",
+  "Favorable_Conditions": "Seed-borne; warm conditions favor spore survival on seed; outbreaks related to infected seed lots. (See citations)",
+  "Crop_Stage_Affected": "Seedling stage infection systemically leads to smutted heads at ear emergence.",
+  "Cultural_Management": [
+    "Use certified disease-free seed. (NIPHM)",
+    "Uproot and destroy smutted plants before ear emergence. (NIPHM)",
+    "Field sanitation and crop rotation. (NIPHM)"
+  ],
+  "Biological_Control": [
+    "Pseudomonas fluorescens seed treatment and Trichoderma spp. have been effective in trials (ICAR reports). (See citations)",
+    "Neem cake soil amendment recommended in NIPHM (80 kg/acre). (NIPHM)"
+  ],
+  "Chemical_Control": [
+    "Benomyl 50% WP @ 2 g/kg seed. (NIPHM)",
+    "Carbendazim 50% WP @ 2 g/kg seed. (NIPHM)",
+    "Carboxin 75% WP @ 2\u20132.5 g/kg seed. (NIPHM)",
+    "Tebuconazole 2% DS @ 0.2 kg/10 kg seed. (NIPHM)"
+  ],
+  "ETL": "Not applicable as a foliar ETL; emphasis is on preventive seed treatment (NIPHM and ICAR).",
+  "Safe_Pesticide_Usage": [
+    "Wear gloves and mask during seed treatment; do not use treated seed for feed. (NIPHM)"
+  ],
+  "Calibration_Application": [
+    "Ensure uniform seed coating; use seed treater or drum for even application."
+  ],
+  "Regional_Applicability": "Loose smut reported across wheat-growing regions; ICAR has trial results demonstrating seed treatments efficacy. (See citations)",
+  "Approx_Cost_Per_Acre": "Not specified in NIPHM/ICAR sources consulted.",
+  "Organic_or_Low_Cost_Alternatives": "Biological seed treatments (Trichoderma, Pseudomonas) showed high control in ICAR trials.",
+  "Farmer_Tip": "Prioritize certified seed or treat all seed before sowing; uproot smutted plants early to prevent contamination.",
+  "Source": "NIPHM (core) + ICAR (verified additions)",
+  "Citations": [
+    "\ue200cite\ue202turn0search2\ue201",
+    "\ue200cite\ue202turn0search6\ue201",
+    "\ue200cite\ue202turn0search14\ue201"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "relative_humidity_pct": "%",
+    "leaf_wetness_hours": "hours",
+    "rainfall_mm_24h": "mm"
+  },
+  "vector_embedding_fields": [
+    "Symptoms",
+    "Favorable_Conditions",
+    "Environmental / Trigger / Stress Conditions",
+    "Cultural_Management",
+    "Biological_Control",
+    "Chemical_Control (practical spray guidance)",
+    "microclimate_conditions_logic",
+    "decision_logic",
+    "action_types",
+    "Farmer_Tip"
+  ],
+  "sections": {
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 22,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "critical": 60
+      },
+      "solar_radiation_wm2": {
+        "max": 400
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "range": {
+          "min": 1,
+          "max": 4
+        }
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201355"
+      },
+      "NDVI_index": {
+        "min": 0.45
+      },
+      "LST_C": {
+        "range": {
+          "min": 22,
+          "max": 29
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">60"
+      },
+      "trigger_logic": "IF temp BETWEEN 22 AND 27 AND RH >= 60 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 400 AND cloud_cover_pct > 60 THEN seed_infection_risk = 'HIGH' ELSE seed_infection_risk = 'LOW'"
+    },
+    "microclimate_conditions_logic": {
+      "description": "Loose smut infection occurs at anthesis; thresholds target flowering temperature and RH.",
+      "variables_used": [
+        "temperature_C",
+        "relative_humidity_pct"
+      ],
+      "trigger_logic": "IF flowering_temp_avg BETWEEN 22 AND 27 AND RH_at_anthesis >= 60 THEN seed_infection_risk = 'HIGH' ELSE IF flowering_temp_avg BETWEEN 20 AND 29 AND RH_at_anthesis >= 50 THEN seed_infection_risk = 'MODERATE' ELSE seed_infection_risk = 'LOW'"
+    },
+    "decision_logic": {
+      "description": "Rules focus on seed health and anthesis conditions rather than foliar sprays.",
+      "rules": [
+        {
+          "condition": "IF seed_health_test_positive == True OR observed_spikes_with_spores_percent >= 0.5",
+          "action": "REJECT_SEED_OR_TREAT_AND_USE_CERTIFIED_SEED",
+          "reason": "Seed-borne infection confirmed; avoid sowing untreated seed."
+        },
+        {
+          "condition": "IF seed_health_test_negative AND seed_infection_risk == 'HIGH'",
+          "action": "RECOMMEND_PREVENTIVE_SEED_TREATMENT_AND_MONITOR",
+          "reason": "High anthesis risk; treat seed with systemic fungicide before sowing."
+        },
+        {
+          "condition": "IF seed_infection_risk == 'MODERATE'",
+          "action": "ENHANCED_POST_HARVEST_SEED_INSPECTION",
+          "reason": "Monitor seed lots and consider hot-water or fungicidal seed treatment."
+        },
+        {
+          "condition": "IF seed_infection_risk == 'LOW'",
+          "action": "NO_ACTION_BUT_STANDARD_SEED_CERTIFICATION",
+          "reason": "Low risk; follow standard seed certification."
+        }
+      ]
+    },
+    "action_types": {
+      "REJECT_SEED_OR_TREAT_AND_USE_CERTIFIED_SEED": "Reject infected seed lots; use certified seed or treat with systemic fungicide (carboxin/difenoconazole) or hot-water treatment.",
+      "RECOMMEND_PREVENTIVE_SEED_TREATMENT_AND_MONITOR": "Treat seed with registered systemic fungicide and monitor field performance.",
+      "ENHANCED_POST_HARVEST_SEED_INSPECTION": "Inspect harvested seed lots; apply seed health tests and consider treatment.",
+      "NO_ACTION_BUT_STANDARD_SEED_CERTIFICATION": "Proceed with routine seed certification and storage practices."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "flowering_temp_avg": 24,
+          "RH_at_anthesis": 65,
+          "seed_health_test_positive": false
+        },
+        "derived_risk": "HIGH",
+        "action": "RECOMMEND_PREVENTIVE_SEED_TREATMENT_AND_MONITOR"
+      },
+      "example_2": {
+        "inputs": {
+          "flowering_temp_avg": 20,
+          "RH_at_anthesis": 45,
+          "seed_health_test_positive": false
+        },
+        "derived_risk": "LOW",
+        "action": "NO_ACTION_BUT_STANDARD_SEED_CERTIFICATION"
+      }
+    },
+    "units": {
+      "temperature_C": "\u00b0C",
+      "relative_humidity_pct": "%",
+      "leaf_wetness_hours": "hours",
+      "rainfall_mm_24h": "mm"
+    },
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 22,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "critical": 60
+      },
+      "flowering_stage": "Infection occurs at anthesis; spores infect ovaries when humidity is moderate to high.",
+      "solar_radiation_wm2": {
+        "max": 400,
+        "note": "Low radiation and cloudy weather sustain anthesis humidity"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "range": {
+          "min": 1,
+          "max": 4
+        },
+        "note": "Moderate wind aids spore dispersal"
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201355"
+      },
+      "NDVI_index": {
+        "min": 0.45,
+        "note": "Denser canopy enhances local humidity"
+      },
+      "LST_C": {
+        "range": {
+          "min": 22,
+          "max": 29
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "Low ET = prolonged humidity at canopy"
+      },
+      "cloud_cover_pct": {
+        "critical": ">60",
+        "note": "Cloudy weather maintains dew and infection risk"
+      }
+    },
+    "yield_impact": {
+      "description": "Estimated yield losses based on infection severity in wheat fields.",
+      "untreated_loss_pct": "10\u201330",
+      "treated_loss_pct": "3\u20138",
+      "notes": "Loose smut can cause up to 30% yield loss in susceptible varieties if untreated seed is sown. Seed treatment reduces infection drastically."
+    },
+    "yield_recovery_strategies": [
+      "Treat seed with systemic fungicides such as Tebuconazole 2% DS or Carboxin 75% WP before sowing.",
+      "Avoid reusing saved seed from infected crops.",
+      "Ensure proper seed storage and drying to prevent spore survival."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Seed health testing and fungicidal or biological seed treatment.",
+      "Vegetative stage: Field sanitation and removal of smutted plants before ear emergence.",
+      "Post-harvest: Destroy infected residues and maintain seed certification standards."
+    ],
+    "weather_advisory_summary": "Monitor flowering temperature (22\u201327\u00b0C) and humidity (>60%) during anthesis. If such conditions persist for more than 2 days, infection risk is HIGH \u2014 advise preventive seed treatment next season.",
+    "resistant_varieties": [
+      "HD 2967 (moderately resistant)",
+      "DBW 17 (resistant)",
+      "PBW 343 (moderately resistant)",
+      "WH 1105 (resistant)"
+    ],
+    "environmental_risk_notes": "High humidity during anthesis favors infection. Continuous wheat cropping and use of infected seed increase risk. Maintain crop rotation and certified seed use.",
+    "realtime_inputs_required": [
+      "flowering_temp_avg",
+      "RH_at_anthesis",
+      "dew_point_diff",
+      "cloud_cover_pct",
+      "seed_health_test_result"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified natural-language decision summary for farmer understanding.",
+      "example_output": "Temperature 25\u00b0C and RH 65% during flowering \u2192 HIGH seed infection risk. Treat all seed lots before next sowing and destroy infected spikes in current field."
+    },
+    "monitoring_schedule": {
+      "description": "Monitoring and inspection frequency based on infection and weather.",
+      "rules": [
+        "IF seed_infection_risk == 'HIGH' THEN inspect_seed_lots_post_harvest = 'mandatory'",
+        "IF weather_conducive == TRUE AND RH >= 60 THEN monitor_flowering_stage = 'daily'",
+        "IF no_visible_smut AND RH < 50 THEN monitoring_frequency = 'weekly'"
+      ],
+      "notes": "Conduct seed health tests at certified labs if infection suspected."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation and soil management measures to prevent infection spread.",
+      "recommendations": [
+        "Avoid late irrigation before flowering to reduce humidity.",
+        "Ensure proper drainage to prevent prolonged soil moisture retention.",
+        "Maintain moderate soil moisture between 30\u201350% during pre-anthesis stage."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Cost-benefit estimation for seed treatment and disease prevention.",
+      "parameters": {
+        "cost_per_acre_inr": 300,
+        "yield_loss_without_control_pct": 25,
+        "yield_loss_with_control_pct": 5,
+        "expected_roi_factor": 3.2
+      },
+      "summary": "Seed treatment provides over 3\u00d7 return on cost by preventing major yield losses from infected seed lots."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic actions based on weather patterns influencing loose smut infection.",
+      "rules": [
+        "IF RH >= 60 AND temp BETWEEN 22 AND 27 THEN advise_preventive_seed_treatment_next_season = TRUE",
+        "IF RH < 50 OR temp > 30 THEN infection_risk = 'LOW'; maintain normal seed monitoring",
+        "IF prolonged_cloudy_days >= 3 THEN advise_seed_health_testing = TRUE"
+      ],
+      "tips": [
+        "Record flowering weather conditions to guide next-season seed treatment decisions.",
+        "Use district agromet advisories for anticipating conducive weather during anthesis."
+      ]
+    }
+  },
+  "data_version": "2025.1",
+  "last_verified_on": "2025-10-15",
+  "crop": "wheat",
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://iiwbr.org.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

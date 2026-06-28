@@ -1,0 +1,261 @@
+{
+  "disease_name": "Leaf Scald",
+  "causal_agent": "Monographella albescens / Microdochium oryzae",
+  "crop": "rice",
+  "severity": "variable (regionally important)",
+  "sections": {
+    "ETL / trigger for action": "The IPM file does not provide a specific ETL for leaf scald. General advice: monitor early lesions and act at first consistent spread or when severity threatens yield. ETLs are not standardized in the current package.",
+    "Cultural management": "Avoid excessive nitrogen and dense planting, as both increase disease incidence. Grow healthy seedlings, remove and destroy infected stubble and residues, and maintain good field sanitation to minimize inoculum carryover.",
+    "Biological control / non-chemical": "Studies report that Pseudomonas fluorescens, Trichoderma species, and neem or other botanical extracts reduce leaf scald incidence. These may be used as seed or foliar biocontrols as part of an integrated management system.",
+    "Chemical control": "Field trials show that Copper oxychloride 50% WP @ 0.25% (two sprays) or Carbendazim + Mancozeb mixtures (e.g., 12% + 63% WP @ 0.1%) applied twice (at initiation and 15 days later) provide significant disease reduction. Propiconazole and other systemic fungicides have also shown efficacy in field trials. Use registered label rates and observe pre-harvest intervals. Because the pathogen name varies (Microdochium/Monographella), confirm local identity before final fungicide selection. Where unsure, combine sanitation with broad-spectrum protectants (copper) or systemic fungicides proven locally.",
+    "Added Biological Control / Biocontrol Data": "Reports indicate Pseudomonas fluorescens, Trichoderma species, and neem-based botanicals can reduce leaf scald under field and greenhouse trials, though quantitative inhibition data from Indian field studies remain limited.",
+    "Environmental / Trigger / Stress Conditions": "Leaf scald is favored by high relative humidity, heavy rains, prolonged leaf wetness, and dense plant canopies. Excessive nitrogen and shade or low light intensity can worsen severity. The shift to high fertilizer inputs and dense planting systems has been associated with increased leaf scald occurrence in modern rice ecosystems.",
+    "spray_timing": "Begin sprays at first appearance of elongated, water-soaked lesions with wavy margins, usually at mid-tillering stage.",
+    "spray_frequency": "Two sprays at 10-day intervals.",
+    "application_method": "Spray Propiconazole 25% EC @ 500\u2013750 ml/ha or Hexaconazole 5% EC @ 1000 ml/ha using a lever-operated knapsack sprayer with a hollow cone nozzle at 35\u201340 psi.",
+    "mixing_compatibility": "Compatible with most insecticides but avoid tank-mixing with copper fungicides or alkaline fertilizers.",
+    "safety_and_waiting_period": "Wear gloves and avoid direct inhalation. Do not enter field for 24 hours after spraying. Observe 7\u201310 day PHI.",
+    "environmental_condition": "Favoured by high humidity, intermittent rains, and high nitrogen application.",
+    "Symptoms": "Initial lesions are narrow, water-soaked streaks near leaf tips or margins that expand into elongated or irregular, wavy lesions with yellow to light brown centers and dark reddish-brown borders. Under high humidity, lesions may coalesce, giving a scalded or burned appearance to leaves. Severely affected leaves dry prematurely and die from the tip downward.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "leaf_wetness_hours": {
+        "critical": 10
+      },
+      "rainfall_mm_24h": {
+        "trigger": 8
+      },
+      "light_intensity": "low or shaded conditions favor infection",
+      "nitrogen_level": "excessive nitrogen increases susceptibility",
+      "solar_radiation_wm2": {
+        "max": 300,
+        "note": "low solar radiation and cloudy weather sustain wetness"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "max": 2.5,
+        "note": "low wind speed prolongs humidity retention"
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201355"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "dense canopy increases risk"
+      },
+      "LST_C": {
+        "range": {
+          "min": 25,
+          "max": 34
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "low ET means longer wetness persistence"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70",
+        "note": "high cloud cover limits drying and sustains leaf wetness"
+      }
+    },
+    "Crop_Stage_Affected": "Usually appears from mid-tillering to late vegetative stage, and can extend into booting under humid conditions. Severe infection during panicle development can reduce photosynthesis and grain filling.",
+    "Regional_Applicability": "Prevalent in humid tropical rice-growing regions, including southern and eastern India, Southeast Asia, and Latin America. Particularly severe in shaded lowland fields and high-input irrigated systems.",
+    "Approx_Cost_Per_Acre": "Estimated \u20b9300\u2013\u20b9450 per acre for two fungicide sprays (Propiconazole or Carbendazim + Mancozeb) and labor costs.",
+    "Organic_or_Low_Cost_Alternatives": "Apply Trichoderma or Pseudomonas-based seed treatments and foliar sprays; maintain balanced NPK and avoid dense canopy. Neem oil or garlic-chili botanical extracts can be applied early as preventive foliar sprays. Improve light penetration through proper spacing and water management.",
+    "Farmer_Tip": "If the crop looks lush and shaded with elongated leaves under humid weather, scout frequently for early water-soaked streaks. Avoid late top-dressing of nitrogen and ensure good field drainage. Use preventive spray at mid-tillering if cloudy weather persists.",
+    "microclimate_conditions_logic": {
+      "logic_description": "Defines thresholds for classifying leaf scald risk based on weather and crop microclimate.",
+      "conditions": [
+        "IF average_temp BETWEEN 25 AND 32\u00b0C AND RH >= 90% AND leaf_wetness_hours >= 10 AND rainfall_mm_24h >= 8 THEN risk_level = 'HIGH'",
+        "IF (average_temp BETWEEN 25 AND 32\u00b0C AND RH >= 80% AND leaf_wetness_hours BETWEEN 6 AND 10) THEN risk_level = 'MODERATE'",
+        "IF (RH < 80% OR leaf_wetness_hours < 6 OR rainfall_mm_24h < 4) THEN risk_level = 'LOW'"
+      ]
+    },
+    "decision_logic": {
+      "logic_description": "Combines transformer model disease probability with microclimate risk to trigger appropriate advisory.",
+      "rules": [
+        "IF model_confidence >= 0.85 AND risk_level == 'HIGH' THEN action = 'IMMEDIATE_CHEMICAL_CONTROL'",
+        "IF model_confidence BETWEEN 0.6 AND 0.85 AND risk_level == 'HIGH' THEN action = 'MONITOR_AND_PREVENTIVE_SPRAY'",
+        "IF model_confidence >= 0.6 AND risk_level == 'MODERATE' THEN action = 'ENHANCED_SCOUTING_AND_SANITATION'",
+        "IF model_confidence < 0.6 AND risk_level == 'LOW' THEN action = 'NO_ACTION_BUT_CONTINUE_MONITORING'"
+      ]
+    },
+    "action_types": {
+      "IMMEDIATE_CHEMICAL_CONTROL": "Apply recommended fungicide (Propiconazole or Carbendazim + Mancozeb) within 48 hours. Maintain PHI and protective measures.",
+      "MONITOR_AND_PREVENTIVE_SPRAY": "Apply bio-control or botanical spray as precaution; avoid excess nitrogen and dense canopy.",
+      "ENHANCED_SCOUTING_AND_SANITATION": "Increase field inspection frequency, remove infected residues, ensure good light penetration and drainage.",
+      "NO_ACTION_BUT_CONTINUE_MONITORING": "Conditions are not conducive; re-evaluate after 3\u20135 days or following rainfall events."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "average_temp": 29,
+          "RH": 92,
+          "leaf_wetness_hours": 12,
+          "rainfall_mm_24h": 9,
+          "model_confidence": 0.88
+        },
+        "derived_risk_level": "HIGH",
+        "output_action": "IMMEDIATE_CHEMICAL_CONTROL"
+      },
+      "example_2": {
+        "inputs": {
+          "average_temp": 28,
+          "RH": 85,
+          "leaf_wetness_hours": 8,
+          "rainfall_mm_24h": 5,
+          "model_confidence": 0.7
+        },
+        "derived_risk_level": "MODERATE",
+        "output_action": "ENHANCED_SCOUTING_AND_SANITATION"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Chemical control (practical spray guidance)",
+      "microclimate_conditions_logic",
+      "decision_logic",
+      "action_types",
+      "example_output_logic",
+      "Farmer_Tip"
+    ],
+    "sources": [
+      "Rice IPM (uploaded PDF)",
+      "ICAR-NRRI Rice Pathology Bulletins",
+      "IRRI Rice Knowledge Bank \u2013 Leaf Scald Disease Factsheet",
+      "NIPHM and TNAU disease management guides",
+      "Peer-reviewed literature on Pseudomonas and Trichoderma biocontrol (Indian field studies)"
+    ],
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "leaf_wetness_hours": {
+        "critical": 10
+      },
+      "rainfall_mm_24h": {
+        "trigger": 8
+      },
+      "solar_radiation_wm2": {
+        "max": 300
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201355"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 25,
+          "max": 34
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70"
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 25 AND 32 AND RH >= 90 AND leaf_wetness_hours >= 10 AND rainfall_mm_24h >= 8 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 300 AND cloud_cover_pct > 70 THEN risk = 'HIGH'"
+    },
+    "yield_impact": {
+      "description": "Impact of leaf scald on rice yield under various conditions.",
+      "untreated_loss_pct": "10\u201325",
+      "treated_loss_pct": "5\u20138",
+      "notes": "Yield loss depends on timing and severity. Early infection during tillering can cause up to 25% loss, while late-season infection is less damaging."
+    },
+    "yield_recovery_strategies": [
+      "Ensure balanced fertilization and avoid late nitrogen applications.",
+      "Improve air circulation and sunlight penetration by proper spacing.",
+      "Apply foliar micronutrient sprays (Zn, Fe) after control spray for recovery."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Treat seed with Pseudomonas or Trichoderma formulation.",
+      "Mid-season: Maintain canopy openness and balanced fertilization.",
+      "Post-harvest: Destroy residues and avoid ratooning infected fields."
+    ],
+    "weather_advisory_summary": "If humidity exceeds 85% with cloudy weather for 3+ days, monitor every 2 days and prepare fungicide spray in advance.",
+    "resistant_varieties": [
+      "IR64 (moderately resistant)",
+      "Swarna Sub1 (partially resistant)",
+      "BPT 5204 (shows moderate field tolerance)"
+    ],
+    "environmental_risk_notes": "Avoid consecutive use of single fungicide type to reduce resistance risk. Maintain field sanitation to minimize inoculum buildup.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "rainfall_mm_24h"
+    ],
+    "farmer_decision_summary": {
+      "description": "Natural-language summary of the decision logic for farmers.",
+      "example_output": "High humidity and cloudy weather detected \u2014 risk of leaf scald is HIGH. Apply Propiconazole spray within 48 hours and ensure field drainage."
+    },
+    "monitoring_schedule": {
+      "description": "Defines scouting frequency based on environmental risk.",
+      "rules": [
+        "IF RH >= 85% AND cloudy_days >= 3 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = '7 days'"
+      ],
+      "notes": "Inspect lower leaves during tillering and flag leaves during booting."
+    },
+    "irrigation_guideline": {
+      "description": "Guidance for irrigation and soil management to prevent disease.",
+      "recommendations": [
+        "Avoid prolonged water stagnation; maintain intermittent irrigation.",
+        "Ensure proper drainage during heavy rainfall periods.",
+        "Avoid excessive nitrogen fertilizer applications."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Return on investment and economic justification for disease control.",
+      "parameters": {
+        "cost_per_acre_inr": 450,
+        "yield_loss_without_control_pct": 20,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 2.8
+      },
+      "summary": "Two timely sprays can prevent 10\u201315% yield loss, offering about 2.8\u00d7 return on cost."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic response tips based on changing weather patterns.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 20mm THEN delay_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 33\u00b0C AND RH < 75 THEN risk = 'LOW'; focus on canopy and nutrition management"
+      ],
+      "tips": [
+        "Use local agromet advisory updates for spray decisions.",
+        "Increase monitoring immediately after extended cloudy or rainy periods."
+      ]
+    }
+  },
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://icar-crri.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

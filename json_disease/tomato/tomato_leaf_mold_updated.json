@@ -1,0 +1,181 @@
+{
+  "disease_name": "Leaf mold (Tomato leaf mold)",
+  "causal_agent": "Passalora fulva (syn. Cladosporium fulvum / Fulvia fulva)",
+  "crop": "Tomato",
+  "severity": "can be serious in greenhouse/high-tunnel and humid conditions; causes defoliation and yield reduction",
+  "sections": {
+    "ETL / trigger for action": "Olive/greenish fuzzy patches (conidia) on lower leaf surfaces and/or yellowing and wilting of lower leaves under high RH (>85%) → act to reduce humidity and apply control.",
+    "Cultural management": "Reduce humidity and leaf wetness (ventilation in protected cultivation, avoid overhead irrigation, space plants to increase airflow), discard infected leaves and plant residue; avoid planting susceptible cultivars in high-humidity houses.",
+    "Biological control / non-chemical": "Improve ventilation/airflow, lower greenhouse humidity, use resistant cultivars (if available), and sanitation (remove infected leaves and debris).",
+    "Chemical control (practical spray guidance)": "Copper-based fungicides and appropriate labeled fungicides for Passalora fulva in greenhouse use; follow local registration and label instructions for application rates and intervals.",
+    "Added Biological Control / Biocontrol Data": "Limited curative biocontrols in literature — prevention (environmental control) and sanitation are primary non-chemical tools; maintaining good plant health via biofertilizers helps resilience.",
+    "Environmental / Trigger / Stress Conditions": "High relative humidity (>85%), poor ventilation (greenhouses/high tunnels), prolonged leaf wetness; occurs primarily in protected environments but may occur in field under extended high humidity.",
+    "spray_timing": "Begin preventive measures when RH forecast or conditions indicate sustained high humidity; apply protective sprays before heavy humidity spells or after symptoms appear following label guidance.",
+    "spray_frequency": "Follow label; under conducive conditions repeat applications as recommended (e.g., 7–14 day intervals depending on product).",
+    "application_method": "Ensure sprays reach lower leaf surfaces where pathogen sporulates (dense canopy requires good spray penetration).",
+    "mixing_compatibility": "Follow label for tank mixes. Avoid incompatible combinations in greenhouse environment.",
+    "safety_and_waiting_period": "Follow label instructions for PPE and PHI; greenhouse applicator safety protocols.",
+    "regulatory_status": "Products must be used according to local registration and label recommendations.",
+    "Symptoms": "Olive-green velvety/sooty sporulation on lower leaf surfaces, chlorosis/yellowing on upper surfaces, leaf curling, defoliation; usually restricted to leaves but severe infections reduce yield via defoliation.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "approx": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged dew or persistent wetting"
+      },
+      "agronomic_drivers": "poor greenhouse ventilation, dense canopy, overhead watering"
+    },
+    "Crop_Stage_Affected": "Primarily foliage at all stages; severe defoliation affects fruiting and yield.",
+    "Regional_Applicability": "Especially important in greenhouse/high-tunnel tomato production; can occur in field under prolonged high humidity.",
+    "Approx_Cost_Per_Acre": "Greenhouse/hightunnel disease management cost variable — includes ventilation improvements, fungicide program; approximate ₹1000–₹3000/acre (infrastructure amortized separately).",
+    "Organic_or_Low_Cost_Alternatives": "Improve ventilation and spacing, remove infected leaves, use resistant varieties, copper fungicides permitted in some organic systems (where registered).",
+    "Farmer_Tip": "Prioritize ventilation and lower RH below 85%; prune lower leaves to reduce humidity near canopy; monitor lower leaf surfaces for early olive-colored sporulation.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 27
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged"
+      },
+      "soil_drainage": "well-drained beds reduce ambient moisture",
+      "trigger_logic": "IF RH >= 85% AND canopy_dense == true AND ventilation == poor THEN risk = HIGH"
+    },
+    "microclimate_conditions_logic": "High risk when RH ≥85% with poor ventilation and dense canopy; moderate risk if one or two factors present.",
+    "decision_logic": {
+      "IF": [
+        "visual_sporulation_on_lower_leaves == true AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Immediate sanitation + reduce RH (ventilation) + apply labeled fungicide for greenhouse leaf mold.",
+      "ELSE_IF": [
+        "microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Implement cultural measures (ventilation, pruning), monitor closely.",
+      "ELSE": "Monitor lower leaf surfaces weekly."
+    },
+    "action_types": {
+      "preventive": "Ventilation, spacing, avoid overhead irrigation, resistant cultivars for protected culture.",
+      "curative": "Targeted fungicide applications for Passalora fulva per label plus sanitation.",
+      "biological": "Cultural/biological enhancement of plant vigour; limited direct biocontrols available.",
+      "regulatory": "Use only registered fungicides and greenhouse management practices per local guidelines."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "RH": 90,
+        "canopy_density": "high",
+        "ventilation": "poor",
+        "visual_sporulation": true
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Ventilate/space plants, prune lower leaves, apply labeled fungicide to lower surfaces"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "action_types.preventive",
+      "action_types.curative",
+      "sources"
+    ],
+    "sources": [
+      "Tomato IPM (uploaded PDF)",
+      "UMN Extension: Tomato leaf mold (Passalora fulva / Cladosporium fulvum).",
+      "Cornell Vegetable MD: Tomato leaf mold details."
+    ],
+    "yield_impact": {
+      "description": "Expected yield and quality loss from tomato leaf mold infection.",
+      "untreated_loss_pct": "10–40",
+      "treated_loss_pct": "5–10",
+      "notes": "Yield loss mainly due to defoliation reducing fruit size and ripening quality; high humidity accelerates canopy decline."
+    },
+    "yield_recovery_strategies": [
+      "Remove infected leaves early to improve air circulation.",
+      "Apply silicon or seaweed-based foliar sprays after control to promote recovery.",
+      "Enhance potassium and calcium nutrition to strengthen foliage regrowth."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-transplant: Use pathogen-free seedlings and disinfect greenhouse structures.",
+      "Vegetative stage: Maintain RH <85% and prune lower leaves regularly.",
+      "Fruiting stage: Apply protective fungicides if humidity >85% for 3+ days.",
+      "Post-harvest: Deep clean greenhouse, remove residues, and sterilize trays and supports."
+    ],
+    "weather_advisory_summary": "If relative humidity stays above 85% for three or more consecutive days, ventilation and fungicide coverage must be prioritized. Avoid misting or overhead irrigation during such periods.",
+    "resistant_varieties": [
+      "Arka Rakshak (moderately resistant hybrid)",
+      "Pusa Ruby (partially resistant)",
+      "CLN1621L (resistant under tropical humidity)"
+    ],
+    "environmental_risk_notes": "Main risk factors: poor ventilation, dense canopy, persistent humidity, and lack of pruning. Greenhouse environments with RH >85% and minimal airflow are most vulnerable.",
+    "realtime_inputs_required": [
+      "relative_humidity_pct",
+      "temperature_C",
+      "canopy_density_index",
+      "ventilation_status",
+      "leaf_wetness_hours",
+      "NDVI_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Farmer-friendly interpretation of rule-based decision logic for tomato leaf mold.",
+      "example_output": "Detected RH 90% and poor ventilation — risk HIGH. Increase ventilation, prune lower leaves, and apply copper fungicide to lower canopy."
+    },
+    "monitoring_schedule": {
+      "description": "Monitoring and scouting schedule for early detection of tomato leaf mold.",
+      "rules": [
+        "IF RH >= 85% THEN inspect_every = '3 days'",
+        "IF symptoms_detected == TRUE THEN monitor_daily = TRUE",
+        "IF canopy_density == 'high' THEN enforce_pruning_schedule = TRUE"
+      ],
+      "notes": "Monitor lower leaf surfaces and greenhouse corners for early olive sporulation signs."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation best practices to reduce humidity and leaf wetness.",
+      "recommendations": [
+        "Use drip irrigation instead of overhead watering.",
+        "Avoid irrigation during late evening or night to reduce prolonged leaf wetness.",
+        "Maintain soil moisture without creating standing humidity in canopy."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Economic impact and benefit of tomato leaf mold prevention measures.",
+      "parameters": {
+        "cost_per_acre_inr": 1200,
+        "yield_loss_without_control_pct": 35,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 3.1
+      },
+      "summary": "Effective humidity management and resistant varieties can offer a 3.1× ROI by preventing up to 25–30% yield loss."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic control responses for tomato leaf mold under variable humidity and temperature.",
+      "rules": [
+        "IF RH > 85 AND canopy_density == 'high' THEN increase_ventilation = TRUE",
+        "IF RH > 90 AND symptoms_present == TRUE THEN apply_fungicide_immediately = TRUE",
+        "IF RH < 70 THEN monitoring_frequency = 'weekly'"
+      ],
+      "tips": [
+        "Operate greenhouse ventilation early in morning to remove humidity buildup.",
+        "Avoid dense planting; maintain 45–60 cm spacing to improve air flow."
+      ]
+    }
+  }
+}

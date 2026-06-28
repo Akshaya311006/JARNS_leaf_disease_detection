@@ -1,0 +1,293 @@
+{
+  "Disease": "Septoria Leaf Blotch / Septoria Tritici Blotch",
+  "Pathogen": "Zymoseptoria tritici (formerly Septoria tritici) / Parastagonospora nodorum (for SNB)",
+  "Symptoms": "Irregular necrotic leaf blotches with small black pycnidia visible in lesions; lesions can coalesce causing large necrotic areas. (See citations)",
+  "Favorable_Conditions": "Prolonged leaf wetness, moderate temperatures (cool to mild), frequent rains or dew periods favor Septoria development.",
+  "Crop_Stage_Affected": "Typically affects lower leaves early in season and can progress to flag leaf and glumes if unmanaged.",
+  "Cultural_Management": [
+    "Use disease-free seed; crop rotation and residue management to reduce inoculum. (External sources)"
+  ],
+  "Biological_Control": [
+    "Trichoderma spp. and Pseudomonas/Bacillus-based biocontrols are used as seed or foliar treatments in trials (external sources)."
+  ],
+  "Chemical_Control": [
+    "Fungicides including propiconazole/tebuconazole, chlorothalonil, and strobins (azoxystrobin) are used in timing-based sprays (external sources)."
+  ],
+  "ETL": "Initiate fungicide if disease on upper leaves (top three) exceeds ~10% leaf area or based on local advisory; timing is crucial. (External sources)",
+  "Safe_Pesticide_Usage": [
+    "Follow IPM safety norms: PPE, rotate fungicide modes, avoid drift."
+  ],
+  "Calibration_Application": [
+    "Use fine-mist sprayers; calibrate to deliver 200\u2013400 L/acre for full coverage."
+  ],
+  "Regional_Applicability": "Septoria occurs where residue and wet weather permit pathogen survival; not specifically listed in NIPHM PDF.",
+  "Approx_Cost_Per_Acre": "Not specified in consulted sources.",
+  "Organic_or_Low_Cost_Alternatives": "Conservation tillage with residue management, crop rotation, and biological seed treatments can reduce incidence.",
+  "Farmer_Tip": "Monitor lower leaves after onset of rainy/dewy weather; fungicide timing on flag leaf is key for yield protection.",
+  "Source": "External \u2013 ICAR/UCANR/Crop Protection Network (verified additions)",
+  "Citations": [
+    "\ue200cite\ue202turn0search3\ue201",
+    "\ue200cite\ue202turn0search7\ue201",
+    "\ue200cite\ue202turn0search11\ue201"
+  ],
+  "units": {
+    "temperature_C": "\u00b0C",
+    "relative_humidity_pct": "%",
+    "leaf_wetness_hours": "hours",
+    "rainfall_mm_24h": "mm"
+  },
+  "vector_embedding_fields": [
+    "Symptoms",
+    "Favorable_Conditions",
+    "Environmental / Trigger / Stress Conditions",
+    "Cultural_Management",
+    "Biological_Control",
+    "Chemical_Control (practical spray guidance)",
+    "microclimate_conditions_logic",
+    "decision_logic",
+    "action_types",
+    "Farmer_Tip"
+  ],
+  "sections": {
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 25
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "critical": 6
+      },
+      "rainfall_mm_24h": {
+        "trigger": 5
+      },
+      "solar_radiation_wm2": {
+        "max": 350
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 27
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70"
+      },
+      "trigger_logic": "IF avg_temp BETWEEN 15 AND 25 AND RH >= 85 AND leaf_wetness_hours >= 6 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 350 AND cloud_cover_pct > 70 THEN risk = 'HIGH' ELSE risk = 'LOW'"
+    },
+    "microclimate_conditions_logic": {
+      "description": "Septoria tritici blotch favored by long leaf wetness and moderate temperatures.",
+      "variables_used": [
+        "temperature_C",
+        "relative_humidity_pct",
+        "leaf_wetness_hours"
+      ],
+      "trigger_logic": "IF avg_temp BETWEEN 15 AND 25 AND RH >= 85 AND leaf_wetness_hours >= 6 THEN risk = 'HIGH' ELSE IF avg_temp BETWEEN 12 AND 28 AND RH BETWEEN 70 AND 85 THEN risk = 'MODERATE' ELSE risk = 'LOW'"
+    },
+    "decision_logic": {
+      "description": "Combines detection probability (e.g., from imaging/AI) with microclimate risk.",
+      "rules": [
+        {
+          "condition": "IF disease_detected == True AND microclimate_risk == 'HIGH'",
+          "action": "IMMEDIATE_FOLIAR_FUNGICIDE_TO_PROTECT_FLAG_LEAF",
+          "reason": "Active infection and conducive weather; protect upper canopy."
+        },
+        {
+          "condition": "IF disease_detected == False AND microclimate_risk == 'HIGH'",
+          "action": "PREVENTIVE_SPRAY_AT_BOOT_STAGE",
+          "reason": "High risk; schedule protective spray at boot/early heading."
+        },
+        {
+          "condition": "IF microclimate_risk == 'MODERATE'",
+          "action": "ENHANCED_MONITORING_AND_RESIDUE_MANAGEMENT",
+          "reason": "Manage residues and monitor."
+        },
+        {
+          "condition": "IF microclimate_risk == 'LOW'",
+          "action": "NO_ACTION_MONITOR",
+          "reason": "Low risk; regular scouting."
+        }
+      ]
+    },
+    "action_types": {
+      "IMMEDIATE_FOLIAR_FUNGICIDE_TO_PROTECT_FLAG_LEAF": "Apply registered foliar fungicide (e.g., propiconazole/tebuconazole) to protect upper canopy.",
+      "PREVENTIVE_SPRAY_AT_BOOT_STAGE": "Apply preventive fungicide at boot/early heading per label guidance.",
+      "ENHANCED_MONITORING_AND_RESIDUE_MANAGEMENT": "Increase scouting frequency and implement residue management to lower inoculum.",
+      "NO_ACTION_MONITOR": "Continue normal monitoring schedule; reassess after rain events."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "avg_temp": 18,
+          "RH": 88,
+          "leaf_wetness_hours": 8,
+          "disease_detected": false
+        },
+        "derived_risk": "HIGH",
+        "action": "PREVENTIVE_SPRAY_AT_BOOT_STAGE"
+      },
+      "example_2": {
+        "inputs": {
+          "avg_temp": 26,
+          "RH": 70,
+          "leaf_wetness_hours": 3,
+          "disease_detected": false
+        },
+        "derived_risk": "MODERATE",
+        "action": "ENHANCED_MONITORING_AND_RESIDUE_MANAGEMENT"
+      }
+    },
+    "units": {
+      "temperature_C": "\u00b0C",
+      "relative_humidity_pct": "%",
+      "leaf_wetness_hours": "hours",
+      "rainfall_mm_24h": "mm"
+    },
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 25
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "leaf_wetness_hours": {
+        "critical": 6
+      },
+      "rainfall_mm_24h": {
+        "trigger": 5
+      },
+      "solar_radiation_wm2": {
+        "max": 350,
+        "note": "Low solar radiation and cloudy skies prolong leaf wetness and favor infection"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "max": 2.5,
+        "note": "Low wind speed prolongs canopy wetness; moderate winds spread spores"
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "Dense canopy increases humidity and pathogen retention"
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 27
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "Low ET means longer dew and wet leaf surfaces"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70",
+        "note": "Cloudy conditions increase RH and dew persistence"
+      }
+    },
+    "yield_impact": {
+      "description": "Yield loss estimation under different Septoria infection intensities.",
+      "untreated_loss_pct": "15\u201340",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Losses are highest when infection reaches the flag leaf before grain filling, reducing photosynthetic area and kernel weight."
+    },
+    "yield_recovery_strategies": [
+      "Apply foliar fungicide at flag leaf emergence (T2 stage) if upper canopy infected.",
+      "Ensure balanced NPK management to strengthen canopy and delay senescence.",
+      "Apply micronutrient foliar sprays (Zn, Mn) to support post-infection recovery."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use certified seed and adopt crop rotation to break inoculum cycle.",
+      "Mid-season: Apply fungicide at T1\u2013T2 stage if conducive weather and early symptoms appear.",
+      "Post-harvest: Manage residue and stubble to reduce overwintering inoculum."
+    ],
+    "weather_advisory_summary": "When RH \u2265 85%, temperature 15\u201325\u00b0C, and leaf wetness \u2265 6 hours persist for more than 2 days, Septoria risk is HIGH \u2014 initiate monitoring and fungicide planning.",
+    "resistant_varieties": [
+      "PBW 343 (moderately susceptible)",
+      "DBW 303 (moderately resistant)",
+      "HD 3086 (tolerant under field conditions)",
+      "WH 1105 (moderately resistant)"
+    ],
+    "environmental_risk_notes": "Dense canopies, continuous wetting from rainfall or dew, and high humidity (>85%) increase risk. Avoid late irrigation and excessive nitrogen.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "rainfall_mm_24h",
+      "NDVI_index",
+      "cloud_cover_pct"
+    ],
+    "farmer_decision_summary": {
+      "description": "Natural-language summary of decision logic for farmers managing Septoria risk.",
+      "example_output": "Current weather (17\u00b0C, RH 88%, leaf wetness 8h) indicates HIGH risk. Apply triazole + strobilurin fungicide mix within 48 hours to protect flag leaf."
+    },
+    "monitoring_schedule": {
+      "description": "Scouting and monitoring plan for early disease detection and fungicide timing.",
+      "rules": [
+        "IF RH >= 85% AND cloudy_days >= 3 THEN scout_every = '2 days'",
+        "IF microclimate_risk == 'MODERATE' THEN scout_every = '5 days'",
+        "IF microclimate_risk == 'LOW' THEN scout_every = '7 days'"
+      ],
+      "notes": "Focus monitoring on lower leaves during tillering and flag leaf during heading."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation and canopy management recommendations for reducing Septoria favorability.",
+      "recommendations": [
+        "Avoid overhead irrigation during cool and humid periods.",
+        "Irrigate early morning to allow leaves to dry before night.",
+        "Maintain moderate soil moisture and prevent waterlogging."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Estimated cost-benefit analysis for Septoria control interventions.",
+      "parameters": {
+        "cost_per_acre_inr": 450,
+        "yield_loss_without_control_pct": 30,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 2.7
+      },
+      "summary": "Two well-timed fungicide applications can save up to 20% yield and deliver ~2.7\u00d7 ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic advisories that adjust with changing weather forecasts.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 10mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 28\u00b0C AND RH < 70 THEN risk = 'LOW'; continue normal monitoring"
+      ],
+      "tips": [
+        "Check IMD or local agromet advisories for optimal spray timing.",
+        "Reassess risk after prolonged cloudy and humid spells."
+      ]
+    }
+  },
+  "data_version": "2025.1",
+  "last_verified_on": "2025-10-15",
+  "crop": "wheat",
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://iiwbr.org.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

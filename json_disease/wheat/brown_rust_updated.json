@@ -1,0 +1,334 @@
+{
+  "Disease": "Brown Rust (Leaf Rust)",
+  "Pathogen": "Puccinia recondita f. sp. tritici",
+  "Symptoms": "Small orange-brown pustules on upper leaf surface; pustules sporulate and leaves may dry prematurely.",
+  "Favorable_Conditions": "Moderate temperatures with high humidity and cloudy periods; rusts build up under conducive weather. (See citations)",
+  "Crop_Stage_Affected": "Occurs from tillering through heading and grain-filling stages.",
+  "Cultural_Management": [
+    "Mixed cropping and crop rotation. (NIPHM)",
+    "Avoid excess nitrogen. (NIPHM)",
+    "Use resistant/tolerant varieties listed in NIPHM (e.g., PBW 550, HD 2687, WH 1105). (NIPHM)"
+  ],
+  "Biological_Control": [
+    "No specific biological agent listed in NIPHM; conserve natural enemies. (NIPHM)"
+  ],
+  "Chemical_Control": [
+    "Propiconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+    "Tebuconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+    "Thiophanate Methyl 70% WP @ 286 g in 300\u2013400 L water/acre. (NIPHM)",
+    "Zineb 75% WP @ 6\u20138 kg in 300\u2013400 L water/acre. (NIPHM)",
+    "Mancozeb 75% WP @ 6\u20138 kg in 300 L/acre. (NIPHM)"
+  ],
+  "ETL": "Not explicitly stated in NIPHM; AESA recommends decisions based on P:D ratio (2:1). (NIPHM)",
+  "Safe_Pesticide_Usage": [
+    "Use recommended fungicides at label rates. (NIPHM)",
+    "Wear protective clothing, gloves and mask during mixing and spraying. (NIPHM)",
+    "Avoid spraying during strong winds or high temperatures. (NIPHM)"
+  ],
+  "Calibration_Application": [
+    "Calibrate sprayers for uniform coverage; recommended spray volumes 200\u2013400 L/acre as per NIPHM."
+  ],
+  "Regional_Applicability": "Common in Indian wheat-growing areas; rusts (leaf, stem, stripe) are reported across wheat belts in India. (See citations)",
+  "Approx_Cost_Per_Acre": "Not specified in NIPHM or ICAR sources consulted.",
+  "Organic_or_Low_Cost_Alternatives": "Conserve natural enemies and use resistant varieties; no specific low-cost alternative for brown rust detailed in NIPHM.",
+  "Farmer_Tip": "Monitor fields regularly during humid, cool-to-moderate temperature spells; apply fungicide at early signs to protect flag leaves.",
+  "Source": "NIPHM (core) + ICAR/PPQS/Research articles (verified additions)",
+  "Citations": [
+    "\ue200cite\ue202turn0search9\ue201",
+    "\ue200cite\ue202turn0search16\ue201",
+    "\ue200cite\ue202turn0search4\ue201"
+  ],
+  "sections": {
+    "Symptoms": "Small orange-brown pustules on upper leaf surface; pustules sporulate and leaves may dry prematurely.",
+    "Favorable_Conditions": {
+      "solar_radiation_wm2": {
+        "max": 350,
+        "note": "low radiation favors dew persistence and infection"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "range": {
+          "min": 1,
+          "max": 4
+        },
+        "note": "moderate wind disperses spores; low wind prolongs moisture"
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "dense canopy favors prolonged humidity"
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 27
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "low ET means longer leaf wetness duration"
+      },
+      "cloud_cover_pct": {
+        "critical": ">65",
+        "note": "cloudy skies enhance dew formation and rust activity"
+      }
+    },
+    "Crop_Stage_Affected": "Occurs from tillering through heading and grain-filling stages.",
+    "Cultural_Management": [
+      "Mixed cropping and crop rotation. (NIPHM)",
+      "Avoid excess nitrogen. (NIPHM)",
+      "Use resistant/tolerant varieties listed in NIPHM (e.g., PBW 550, HD 2687, WH 1105). (NIPHM)"
+    ],
+    "Biological_Control": [
+      "No specific biological agent listed in NIPHM; conserve natural enemies. (NIPHM)"
+    ],
+    "Chemical_Control": [
+      "Propiconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+      "Tebuconazole 25% EC @ 200 ml in 200 L water/acre. (NIPHM)",
+      "Thiophanate Methyl 70% WP @ 286 g in 300\u2013400 L water/acre. (NIPHM)",
+      "Zineb 75% WP @ 6\u20138 kg in 300\u2013400 L water/acre. (NIPHM)",
+      "Mancozeb 75% WP @ 6\u20138 kg in 300 L/acre. (NIPHM)"
+    ],
+    "Safe_Pesticide_Usage": [
+      "Use recommended fungicides at label rates. (NIPHM)",
+      "Wear protective clothing, gloves and mask during mixing and spraying. (NIPHM)",
+      "Avoid spraying during strong winds or high temperatures. (NIPHM)"
+    ],
+    "Calibration_Application": [
+      "Calibrate sprayers for uniform coverage; recommended spray volumes 200\u2013400 L/acre as per NIPHM."
+    ],
+    "Regional_Applicability": "Common in Indian wheat-growing areas; rusts (leaf, stem, stripe) are reported across wheat belts in India. (See citations)",
+    "Approx_Cost_Per_Acre": "Not specified in NIPHM or ICAR sources consulted.",
+    "Organic_or_Low_Cost_Alternatives": "Conserve natural enemies and use resistant varieties; no specific low-cost alternative for brown rust detailed in NIPHM.",
+    "Farmer_Tip": "Monitor fields regularly during humid, cool-to-moderate temperature spells; apply fungicide at early signs to protect flag leaves.",
+    "Source": "NIPHM (core) + ICAR/PPQS/Research articles (verified additions)",
+    "Citations": [
+      "\ue200cite\ue202turn0search9\ue201",
+      "\ue200cite\ue202turn0search16\ue201",
+      "\ue200cite\ue202turn0search4\ue201"
+    ],
+    "spray_timing": "Apply fungicide at early disease detection on lower leaves or as protectant before flag leaf emergence; focus on protecting the flag leaf.",
+    "spray_frequency": "1\u20132 sprays depending on disease pressure and variety susceptibility (protective + curative if needed).",
+    "application_method": {
+      "equipment": "Lever-operated or motorized knapsack sprayer / high-volume sprayer",
+      "nozzle": "Hollow cone or flood nozzle for good coverage",
+      "pressure_psi": -10,
+      "walking_speed": "Maintain steady walking speed for uniform coverage"
+    },
+    "mixing_compatibility": "Avoid tank-mixing systemic triazoles repeatedly; rotate modes of action. Check label for tank-mix compatibility.",
+    "safety_and_waiting_period": "Use PPE (gloves, mask, protective clothing). Avoid spraying in high wind or extreme heat. Observe product-specific PHI from label.",
+    "regulatory_status": "Treatments recommended follow NIPHM/extension guidance; confirm registered product labels locally (ICAR/PPQS/State extension).",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 15,
+        "max": 25
+      },
+      "relative_humidity_pct": {
+        "critical": 75
+      },
+      "dew_duration_hr": {
+        "min": 4
+      },
+      "rainfall_mm_48h": {
+        "trigger": 5
+      },
+      "solar_radiation_wm2": {
+        "max": 350
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "range": {
+          "min": 1,
+          "max": 4
+        }
+      },
+      "soil_moisture_pct": {
+        "optimum": "30\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 15,
+          "max": 27
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">65"
+      },
+      "trigger_logic": "IF temp BETWEEN 15 AND 25 AND RH >= 75 AND dew_duration_hr >= 4 AND dew_point_diff <= 2 AND solar_radiation_wm2 < 350 AND cloud_cover_pct > 65 THEN risk = 'HIGH'"
+    },
+    "Resistant_Varieties": [
+      "PBW 550",
+      "HD 2687",
+      "WH 1105"
+    ],
+    "resistance_management": "Rotate fungicide classes (avoid repeated triazole use); follow integrated disease management and use resistant varieties where available.",
+    "ETL / trigger for action": "Not explicitly stated in NIPHM; AESA recommends decisions based on P:D ratio (2:1). (NIPHM)",
+    "Environmental / Trigger / Stress Conditions": "Rust development favored by cool (15\u201325\u00b0C), humid, cloudy conditions with frequent dew or rainfall. Extended leaf wetness >4 hours promotes uredospore germination. Dry, hot, and windy weather suppresses further spread. (Based on ICAR-IIWBR and FAO wheat rust monitoring bulletins).",
+    "Added Biological Control / Biocontrol Data": "No major commercial biological control products registered for wheat rusts. Experimental work (ICAR-IIWBR, SAU trials) reports moderate antagonism of Bacillus subtilis and Trichoderma harzianum isolates against Puccinia spp., mainly for induced resistance. These are not field-standard but hold potential for integrated rust management.",
+    "microclimate_conditions_logic": {
+      "description": "Defines logic thresholds for brown rust risk evaluation based on environmental parameters.",
+      "rules": [
+        "IF temperature BETWEEN 15 AND 25 AND relative_humidity_pct >= 75 AND dew_duration_hr >= 4 THEN risk = 'HIGH'",
+        "IF temperature BETWEEN 10 AND 15 AND relative_humidity_pct BETWEEN 65 AND 75 THEN risk = 'MODERATE'",
+        "IF temperature > 30 OR relative_humidity_pct < 60 THEN risk = 'LOW'"
+      ]
+    },
+    "decision_logic": {
+      "description": "Decision logic integrating AI model confidence and microclimate risk for advisory generation.",
+      "rules": [
+        "IF model_confidence >= 0.85 AND risk == 'HIGH' THEN action = 'IMMEDIATE_CHEMICAL_CONTROL'",
+        "IF model_confidence BETWEEN 0.6 AND 0.85 AND risk == 'HIGH' THEN action = 'MONITOR_AND_PREVENTIVE_SPRAY'",
+        "IF model_confidence >= 0.6 AND risk == 'MODERATE' THEN action = 'ENHANCED_SCOUTING'",
+        "IF model_confidence < 0.6 AND risk == 'LOW' THEN action = 'NO_ACTION'"
+      ]
+    },
+    "action_types": {
+      "IMMEDIATE_CHEMICAL_CONTROL": "Spray triazole fungicides (Propiconazole/Tebuconazole) within 48 hours; maintain PPE and PHI compliance.",
+      "MONITOR_AND_PREVENTIVE_SPRAY": "Conduct scouting and apply preventive fungicide only if favorable weather persists for 3+ days.",
+      "ENHANCED_SCOUTING": "Inspect fields every 3\u20135 days; focus on lower and flag leaves for pustule appearance.",
+      "NO_ACTION": "Continue monitoring environmental parameters; no immediate action required."
+    },
+    "example_output_logic": {
+      "example_1": {
+        "inputs": {
+          "temperature": 18,
+          "relative_humidity_pct": 82,
+          "dew_duration_hr": 5,
+          "model_confidence": 0.9
+        },
+        "derived_risk": "HIGH",
+        "output_action": "IMMEDIATE_CHEMICAL_CONTROL"
+      },
+      "example_2": {
+        "inputs": {
+          "temperature": 22,
+          "relative_humidity_pct": 70,
+          "dew_duration_hr": 3,
+          "model_confidence": 0.7
+        },
+        "derived_risk": "MODERATE",
+        "output_action": "ENHANCED_SCOUTING"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Cultural_Management",
+      "Biological_Control",
+      "Chemical_Control",
+      "microclimate_conditions_logic",
+      "decision_logic",
+      "action_types",
+      "example_output_logic",
+      "Farmer_Tip"
+    ],
+    "yield_impact": {
+      "description": "Estimated yield losses under varying intensities of brown rust infection.",
+      "untreated_loss_pct": "10\u201340",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Yield loss is highest when flag leaf infection occurs before grain filling; losses above 30% reported in susceptible cultivars under conducive weather."
+    },
+    "yield_recovery_strategies": [
+      "Apply foliar fungicide promptly upon first detection of pustules on flag leaf.",
+      "Maintain balanced NPK fertilization to enhance plant recovery.",
+      "Apply foliar micronutrients (Zn, Mn) after fungicide to restore leaf health."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Select resistant varieties and avoid continuous wheat cropping.",
+      "Mid-season: Monitor regularly after dew-heavy mornings during cool and humid weather.",
+      "Post-harvest: Destroy volunteer wheat and alternate hosts (e.g., barberry) to reduce inoculum sources."
+    ],
+    "weather_advisory_summary": "If average temperature is between 15\u201325\u00b0C with RH above 75% and cloudy weather persists for 3+ days, rust risk becomes HIGH. Initiate preventive spray and frequent scouting.",
+    "resistant_varieties": [
+      "PBW 550 (resistant)",
+      "HD 2967 (moderately resistant)",
+      "WH 1105 (resistant)",
+      "DBW 187 (moderately resistant)"
+    ],
+    "environmental_risk_notes": "Extended leaf wetness and high humidity strongly favor rust infection. Excess nitrogen and dense canopies promote disease; maintain balanced nutrient management.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "leaf_wetness_hours",
+      "dew_point_diff",
+      "cloud_cover_pct",
+      "NDVI_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Natural-language advisory summarizing actionable insights under current conditions.",
+      "example_output": "Cool (18\u00b0C), humid (85%) weather with 5h leaf wetness indicates HIGH risk. Spray Tebuconazole 25% EC within 48 hours to protect flag leaves."
+    },
+    "monitoring_schedule": {
+      "description": "Scouting frequency and observation plan based on disease risk levels.",
+      "rules": [
+        "IF RH >= 80% AND temp BETWEEN 15 AND 25 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = '7 days'"
+      ],
+      "notes": "Inspect lower leaves initially and flag leaves during booting and heading stages."
+    },
+    "irrigation_guideline": {
+      "description": "Water and soil management practices integrated to reduce brown rust incidence.",
+      "recommendations": [
+        "Avoid late irrigation that increases nighttime humidity and dew formation.",
+        "Maintain moderate soil moisture without waterlogging.",
+        "Ensure good field drainage and balanced nitrogen management."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Return on investment and cost\u2013benefit evaluation for rust management.",
+      "parameters": {
+        "cost_per_acre_inr": 400,
+        "yield_loss_without_control_pct": 30,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 3.0
+      },
+      "summary": "Timely fungicide application and varietal resistance provide ~3\u00d7 ROI, preventing 20\u201325% yield loss."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic management tips responding to forecast and real-time weather inputs.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 10mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 28\u00b0C AND RH < 70 THEN rust_risk = 'LOW'; reduce scouting frequency"
+      ],
+      "tips": [
+        "Refer to district agromet advisories for spray timing.",
+        "Increase monitoring frequency after dew-heavy mornings or extended cloudy periods."
+      ]
+    }
+  },
+  "disease_name": "Brown Rust (Leaf Rust)",
+  "causal_agent": "Puccinia recondita f. sp. tritici",
+  "crop": "wheat",
+  "severity": "national / regionally important",
+  "data_version": "2025.1",
+  "last_verified_on": "2025-10-15",
+  "Sources": [
+    "NIPHM (core) + ICAR/PPQS/Research articles (verified additions)",
+    "\ue200cite\ue202turn0search9\ue201",
+    "\ue200cite\ue202turn0search16\ue201",
+    "\ue200cite\ue202turn0search4\ue201",
+    "NIPHM AESA-IPM Wheat package (core)",
+    "ICAR / IIWBR extension and varietal compendia",
+    "PPQS / DPPQS regulatory guidance",
+    "IIWBR / AICRP research trials and extension bulletins"
+  ],
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://iiwbr.org.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

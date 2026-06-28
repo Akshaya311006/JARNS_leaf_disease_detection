@@ -1,0 +1,253 @@
+{
+  "disease_name": "Bacterial Spot",
+  "causal_agent": "Xanthomonas spp. (Xanthomonas euvesicatoria / X. perforans / X. gardneri group)",
+  "crop": "Pepper (Piper nigrum / Capsicum spp.)",
+  "severity": "economically important in humid/tropical and subtropical regions; can cause significant yield and marketability losses",
+  "sections": {
+    "ETL / trigger for action": "First appearance of small, water-soaked spots on lower leaf surfaces or on green fruit, often following splashing rains or overhead irrigation → begin scouting and implement sanitation/cultural measures; if lesions increase and microclimate is conducive, initiate chemical/biological control.",
+    "Cultural management": "Use disease-free seed/planting material and certified transplants. Avoid planting pepper/tomato/eggplant in the same field consecutively; practice crop rotation (at least 1–2 seasons). Avoid overhead irrigation and use drip/furrow irrigation where possible. Improve plant spacing and canopy aeration; remove and destroy infected plant debris and volunteer solanaceous weeds. Do not work in fields when foliage is wet.",
+    "Biological control / non-chemical": "Seed treatment and soil applications with beneficial microbes (Pseudomonas spp., Bacillus spp., Trichoderma spp.) can reduce seed- and soil-borne inoculum. Use conservation biological control to preserve natural antagonists. Use neem-based extracts or botanical sprays as low-cost suppressive measures.",
+    "Chemical control (practical spray guidance)": "Under high disease pressure, begin protective sprays with copper-based products (e.g., copper oxychloride or copper hydroxide) at label rates. Mancozeb may be used as protectant alternatives (follow local label). For nursery/transplant stage some programs recommend streptomycin/antibiotics in regions where allowed — but antibiotic use is restricted and should follow regulatory guidance and stewardship principles. Rotate modes of action to delay copper/antibiotic resistance.",
+    "Added Biological Control / Biocontrol Data": "Recent trials show Bacillus velezensis and other Bacillus spp. can significantly suppress Xanthomonas spp. on pepper; field and greenhouse studies report reduced lesion number and severity when combined with lower-intensity copper sprays or as seed/foliar treatments.",
+    "Environmental / Trigger / Stress Conditions": "Disease favored by warm, humid weather with frequent rains, persistent leaf wetness, overhead irrigation, and poor drainage. Splattering rain and wind-driven water spread inoculum between plants.",
+    "spray_timing": "Apply protectant copper sprays preventively when weather forecasts predict repeated wetting events or at first appearance of lesions and repeat according to label/pressure (commonly 7–14 day intervals under conducive weather).",
+    "spray_frequency": "Typical interval under moderate pressure: every 7–14 days. Under epidemic conditions and continuous wet weather, interval may shorten to 7 days. Alternate chemistries to reduce resistance selection.",
+    "application_method": "Use a calibrated knapsack or motorized sprayer with hollow cone/nozzle providing thorough coverage of leaf undersides and fruit surfaces. Avoid high-pressure sprays that may increase spread.",
+    "mixing_compatibility": "Follow label instructions. Avoid tank-mixing copper with alkaline fertilizers or incompatible pesticides. Stagger antibiotic and copper sprays if both used (minimum recommended interval as per label/regulation).",
+    "safety_and_waiting_period": "Follow label PPE, re-entry intervals, and pre-harvest intervals (PHI) for each product. Observe antimicrobial stewardship rules for antibiotic use; avoid spraying during pollinator activity.",
+    "regulatory_status": "Copper fungicides/ bactericides and specified protectants are widely registered; antibiotic use (e.g., streptomycin) is regulated and restricted in many regions — follow local CIBRC/registrations and extension guidance.",
+    "Symptoms": "Small, irregular, water-soaked, greasy-appearing spots on lower leaf surfaces that enlarge to tan/reddish-brown necrotic lesions often surrounded by chlorotic halos; lesions may coalesce causing large necrotic areas and defoliation. Fruit show raised, scabby or sunken lesions reducing marketability. Stems and petioles may show dark streaks.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 32,
+        "optimum_range": [
+          25,
+          30
+        ],
+        "notes": "Favorable for bacterial spot pathogen multiplication and leaf infection."
+      },
+      "relative_humidity_pct": {
+        "approx": 85,
+        "critical_threshold": 80,
+        "notes": "High RH promotes bacterial survival and leaf wetness persistence."
+      },
+      "dew_point_C": {
+        "trigger_difference": 2,
+        "notes": "If dew point within 2°C of air temperature, condensation likely → infection risk rises."
+      },
+      "leaf_wetness_hours": {
+        "threshold_hours": 6,
+        "qualitative": "prolonged or frequent leaf wetness ≥6–10 hours increases infection probability.",
+        "notes": "Leaf wetness >6 hours allows pathogen penetration and spread."
+      },
+      "rainfall_mm_48h": {
+        "trigger": 5,
+        "pattern_notes": "Frequent light rains or splashing storms cause higher spread than single heavy rain."
+      },
+      "solar_radiation_MJ_m2_day": {
+        "min": 4,
+        "notes": "Low solar radiation slows leaf drying; <4 MJ/m²/day increases infection window."
+      },
+      "wind_speed_m_s": {
+        "optimum_drying": 2,
+        "spread_threshold": 5,
+        "notes": "Moderate wind aids drying; gusty wind with rain can spread inoculum."
+      },
+      "soil_moisture_pct": {
+        "optimum": 50,
+        "upper_risk_threshold": 75,
+        "notes": "High soil moisture increases canopy humidity and pathogen spread."
+      },
+      "canopy_temperature_C": {
+        "stress_indicator": {
+          "low": 22,
+          "high": 35
+        },
+        "notes": "Canopy temp >35°C suppresses pathogen activity but may stress plants; <22°C slows disease development."
+      },
+      "irrigation_type": {
+        "allowed": [
+          "drip",
+          "furrow"
+        ],
+        "high_risk": [
+          "overhead",
+          "sprinkler"
+        ],
+        "notes": "Overhead irrigation greatly increases leaf wetness duration."
+      },
+      "agronomic_drivers": "dense canopy, poor drainage, previous solanaceous crop residues, or overhead irrigation increase risk.",
+      "trigger_logic": "IF (temperature between 20–32°C) AND (RH ≥85%) AND (dew_point_diff ≤2) AND (rainfall_mm_48h ≥5 OR leaf_wetness_hours ≥6) THEN risk = 'HIGH'; ELSE IF (two of these conditions true) THEN risk = 'MODERATE'; ELSE risk = 'LOW'."
+    },
+    "Crop_Stage_Affected": "All above-ground stages — nursery/transplants (can reduce establishment), vegetative (defoliation reduces vigor), and fruiting (fruit lesions reduce marketability).",
+    "Regional_Applicability": "Occurs worldwide in warm humid pepper-growing regions, including India, Southeast Asia, Africa, and the Americas; local prevalence depends on climate and cultural practices.",
+    "Approx_Cost_Per_Acre": "Approximate control costs vary by region and program: ₹400–₹1200 per acre per season for copper/protectant spray programs (depends on number of applications, labor, and product prices).",
+    "Organic_or_Low_Cost_Alternatives": "Use certified disease-free transplants, strict sanitation, seed treatments with biologicals (Bacillus spp., Trichoderma), neem-based foliar applications, reflective mulches, and drip irrigation to reduce leaf wetting.",
+    "Farmer_Tip": "Source pathogen-free seed/transplants, avoid working when plants are wet, remove and burn or deeply bury infected debris, and prioritize drip irrigation and good spacing to cut down leaf wetness.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 20,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_mm_48h": {
+        "trigger": 5
+      },
+      "soil_drainage": "ensure good drainage; avoid waterlogging",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 20 AND 32 AND RH >= 85 AND recent_rain_mm_48h >= 5 AND overhead_irrigation == true THEN risk = 'HIGH'"
+    },
+    "microclimate_conditions_logic": "If average temperature 20–32°C, RH ≥85%, and ≥5 mm rain in 48h plus overhead irrigation or dense canopy, risk = HIGH; if two of these conditions hold, risk = MODERATE; otherwise LOW.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'bacterial_spot_pepper' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Recommend immediate sanitation + copper protectant spray (follow label) and consider integrating Bacillus biological treatment; stop overhead irrigation.",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'bacterial_spot_pepper' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Implement cultural + biological controls; monitor closely and apply copper only if lesions increase.",
+      "ELSE": "Monitor; maintain good sanitation and avoid wetting events."
+    },
+    "action_types": {
+      "preventive": "Use disease-free seed/transplants, crop rotation, drip irrigation, adequate spacing, and sanitation.",
+      "curative": "Apply copper-based bactericides at label rates and consider integrated antibiotic use only where legal and necessary; combine with removal of infected material.",
+      "biological": "Seed/foliar applications of Bacillus spp., Pseudomonas spp., or Trichoderma spp. as suppressive measures.",
+      "regulatory": "Follow local pesticide registrations, PHI, and antibiotic stewardship regulations; report outbreaks to extension if required."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 28,
+        "RH": 90,
+        "rain_mm_last48h": 12,
+        "overhead_irrigation": true,
+        "model_detected": "bacterial_spot_pepper"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Stop overhead irrigation, apply copper protectant (per label) + integrate Bacillus foliar treatment; remove heavily infected plants"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Blackpepper IPM (uploaded PDF) — disease context and general favorable conditions",
+      "TNAU Agritech: Bacterial leaf spot / bacterial spot management for chilli and pepper",
+      "UF/IFAS EDIS: Bacterial Spot of Pepper (PP362) — symptoms and management",
+      "UC IPM / UC ANR: Pepper bacterial spot integrated management",
+      "Recent review: 'Bacterial spot of tomato and pepper' (Osdaghi et al., review) and WorldSeed pepper bacterial spot factsheet"
+    ],
+    "yield_impact": {
+      "description": "Estimated yield and marketability losses under varying severity levels of bacterial spot in pepper.",
+      "untreated_loss_pct": "15–50",
+      "treated_loss_pct": "5–10",
+      "notes": "Yield loss depends on timing and severity; severe outbreaks before fruit set can cause defoliation and fruit scarring, reducing both yield and market value."
+    },
+    "yield_recovery_strategies": [
+      "Remove infected plants and debris to reduce inoculum carryover.",
+      "Use foliar micronutrient sprays (Zn, Cu, Mn) to improve recovery after infection control.",
+      "Maintain balanced irrigation and avoid water stress to promote new foliage growth."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-transplant: Use certified, pathogen-free seed and apply hot water or biological seed treatment.",
+      "Vegetative: Avoid overhead irrigation and monitor canopy humidity.",
+      "Fruiting: Apply preventive copper-based sprays during high humidity periods and alternate with biological products.",
+      "Post-harvest: Sanitize tools and destroy residues to prevent spread to next season."
+    ],
+    "weather_advisory_summary": "If average temperature 25–30°C with RH >85% and rainfall >5 mm in 48h is forecasted, bacterial spot risk is HIGH. Avoid overhead irrigation and prepare preventive copper or Bacillus spray.",
+    "resistant_varieties": [
+      "Capsicum hybrid 'Indra' (moderately tolerant)",
+      "Capsicum 'Arka Harita' (tolerant to bacterial spot)",
+      "Pepper cultivar lines with Bs2/Bs3 genes (resistant in breeding programs)"
+    ],
+    "environmental_risk_notes": "Warm humid weather, dense canopy, and frequent rainfall create ideal conditions for disease spread. Overhead irrigation and poor field drainage exacerbate outbreaks.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "dew_point_diff",
+      "NDVI_index",
+      "irrigation_type"
+    ],
+    "farmer_decision_summary": {
+      "description": "Summarized natural-language rule-based decision output for farmer action.",
+      "example_output": "Current weather (28°C, RH 88%, 12 mm rain) indicates HIGH risk. Stop overhead irrigation, apply copper hydroxide spray, and integrate Bacillus biological treatment."
+    },
+    "monitoring_schedule": {
+      "description": "Defines scouting frequency under different weather risk levels.",
+      "rules": [
+        "IF RH >= 85% AND rainfall_mm_48h >= 5 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = '7 days'"
+      ],
+      "notes": "During vegetative and fruiting stages, inspect undersides of leaves and early fruit lesions."
+    },
+    "irrigation_guideline": {
+      "description": "Integrates irrigation management and soil aeration practices for bacterial spot control.",
+      "recommendations": [
+        "Avoid overhead irrigation; prefer drip or furrow systems.",
+        "Irrigate early morning to allow canopy drying during the day.",
+        "Ensure proper drainage and prevent prolonged leaf wetness."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Cost-benefit estimation of bacterial spot management practices.",
+      "parameters": {
+        "cost_per_acre_inr": 800,
+        "yield_loss_without_control_pct": 35,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 2.5
+      },
+      "summary": "Integrated control using copper + biological + cultural measures can save 20–25% yield, offering ~2.5× ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic action triggers based on real-time and forecasted weather conditions.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 10mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_mixture_in_advance = TRUE",
+        "IF temperature > 32°C AND RH < 70 THEN risk = 'LOW'; monitor weekly only"
+      ],
+      "tips": [
+        "Consult IMD/local agromet advisories for optimal spray windows.",
+        "Scout immediately after 2+ consecutive rainy days."
+      ]
+    }
+  }
+}

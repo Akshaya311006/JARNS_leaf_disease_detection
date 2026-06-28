@@ -1,0 +1,293 @@
+{
+  "disease_name": "Sheath Blight",
+  "causal_agent": "Rhizoctonia solani",
+  "crop": "rice",
+  "severity": "high under favorable conditions (dense canopy / high nitrogen)",
+  "sections": {
+    "ETL / trigger for action": "Early\u2013late tillering: Sheath blight ETL = lesions 5\u20136 mm long and 2\u20133 infected plants per m\u00b2 \u2192 control recommended.",
+    "Cultural management": "Maintain wider spacing and create 30 cm alleys every 2.5\u20133 m in sheath-blight-endemic areas to improve air movement. Apply balanced fertilization and avoid excessive nitrogen. Remove infected residues and prevent dense shading to maintain field hygiene.",
+    "Biological control": "Conservation of natural antagonists and use of biocontrol agents such as Trichoderma spp. help reduce sheath blight incidence. Incorporate biocontrols into seed or soil treatments as per product guidance for sustainable suppression.",
+    "Chemical control": "Recommended fungicides and rates: Validamycin 3% L @ 2000 ml/ha, Hexaconazole 5% EC @ 1000 ml/ha, Propiconazole 25% EC @ 750 ml/ha, and Propiconazole 10.7% + Tricyclazole 34.2% SE @ 500 ml/ha. Apply at first disease signs and repeat based on ETL and label recommendations. Always follow registered label rates and safety precautions.",
+    "Added Biological Control / Biocontrol Data": "Recent reviews on biological control in rice mention that endophytic bacteria, PGPR, and antagonists have been tested against sheath blight. The 2025 endophyte study (also cited for brown spot) reported that Brucella rhizosphaerae showed strong inhibition against Rhizoctonia solani, demonstrating its potential as a biocontrol agent.",
+    "Environmental / Trigger / Stress Conditions": "Sheath blight severity is associated with dense canopy, high nitrogen levels, tall plants, and high humidity or leaf wetness near the sheath. Lodging or overlapping plants facilitate spread as the pathogen moves between contacting sheaths. Shading and reduced light intensity create favorable microclimates for disease progression.",
+    "spray_timing": "Start spraying at disease appearance when lesions reach 5\u20136 mm in length and 2\u20133 infected plants per m\u00b2 are observed (ETL). Usually at late tillering to booting stage.",
+    "spray_frequency": "Two sprays at 10\u201312 day intervals depending on humidity and rainfall.",
+    "application_method": "Apply Validamycin 3% L @ 2000 ml/ha or Hexaconazole 5% EC @ 1000 ml/ha or Propiconazole 25% EC @ 750 ml/ha using lever or motorized sprayer with hollow cone nozzle. Maintain pressure at 35\u201340 psi and avoid runoff.",
+    "mixing_compatibility": "Avoid mixing with strong alkaline materials or micronutrient solutions. Maintain a 7-day gap before applying other sprays.",
+    "safety_and_waiting_period": "Use protective gear; do not spray during wind or bright sunlight. Wash hands and equipment immediately. Maintain a minimum 7-day PHI.",
+    "environmental_condition": "Favoured by dense planting, high humidity, cloudy weather, and excessive nitrogen fertilization.",
+    "Symptoms": "Initial symptoms appear on the leaf sheath near the waterline as oval to irregular, greenish-gray, water-soaked lesions. As the disease progresses, lesions enlarge, become grayish-white with brown margins, and may spread to upper leaves. Severely affected tillers lodge and form circular or oval patches in the field known as 'bird\u2019s nests.'",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 28,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 95
+      },
+      "leaf_wetness_hours": {
+        "critical": 8
+      },
+      "rainfall_mm_24h": {
+        "trigger": 10
+      },
+      "soil_moisture": "high or waterlogged",
+      "canopy_density": "dense canopy and tall plants increase risk",
+      "nitrogen_level": "excessive nitrogen increases severity",
+      "solar_radiation_wm2": {
+        "max": 300,
+        "note": "low solar radiation prolongs humidity retention"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2\u00b0C of air temperature"
+      },
+      "wind_speed_mps": {
+        "max": 2.5,
+        "note": "low wind speed favors prolonged wetness"
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "dense canopy increases microclimate humidity"
+      },
+      "LST_C": {
+        "range": {
+          "min": 28,
+          "max": 34
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3",
+        "note": "low ET indicates persistent moisture"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70",
+        "note": "cloudy weather sustains high RH and wetness"
+      }
+    },
+    "Crop_Stage_Affected": "Typically occurs after tillering and is most damaging during booting to heading stages when canopy humidity is high and tillers are in close contact.",
+    "Regional_Applicability": "Occurs in almost all rice-growing regions of India and Southeast Asia, especially in irrigated, high-input systems. Severe in humid subtropical and tropical regions such as Odisha, West Bengal, Andhra Pradesh, and Tamil Nadu.",
+    "Approx_Cost_Per_Acre": "Control typically costs \u20b9400\u2013\u20b9600 per acre for two fungicide sprays (Validamycin or Propiconazole) including labor.",
+    "Organic_or_Low_Cost_Alternatives": "Apply Trichoderma viride or T. harzianum formulations (seed treatment + 2 foliar sprays) to reduce disease by 50\u201370%. Incorporate compost enriched with Trichoderma at transplanting. Avoid late N top-dressing and maintain alternate wetting and drying irrigation.",
+    "Farmer_Tip": "Avoid overcrowding of plants; reduce nitrogen levels by 25% in endemic zones. Scout sheaths near waterline after rains; if 2\u20133 infected plants per m\u00b2 appear, start Validamycin spray immediately. Maintain alleys for air flow and rotate with non-rice crops post-harvest.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 28,
+        "max": 32
+      },
+      "relative_humidity_pct": {
+        "critical": 95
+      },
+      "leaf_wetness_hours": {
+        "critical": 8
+      },
+      "rainfall_mm_24h": {
+        "trigger": 10
+      },
+      "solar_radiation_wm2": {
+        "max": 300
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "35\u201360"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 28,
+          "max": 34
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<3"
+      },
+      "cloud_cover_pct": {
+        "critical": ">70"
+      },
+      "trigger_logic": "IF temp_avg BETWEEN 28 AND 32 AND RH >= 95 AND rainfall_mm_24h >= 10 AND dew_point_diff <= 2 AND wind_speed_mps <= 2.5 AND solar_radiation_wm2 < 300 AND cloud_cover_pct > 70 THEN risk = 'HIGH'"
+    },
+    "microclimate_conditions_logic": {
+      "description": "Determines if real-time microclimate is favorable for sheath blight development.",
+      "variables_used": [
+        "temperature_C",
+        "relative_humidity_pct",
+        "rainfall_mm_24h",
+        "leaf_wetness_hours",
+        "soil_moisture"
+      ],
+      "trigger_logic": "IF RH_24h_avg >= 95 AND temp_avg BETWEEN 28 AND 32 AND soil_moisture == 'high' THEN risk = 'HIGH' ELSE risk = 'LOW'"
+    },
+    "decision_logic": {
+      "description": "Determines whether to suggest preventive actions based on disease detection and microclimate favorability.",
+      "rules": [
+        {
+          "condition": "IF disease_detected == True AND microclimate_risk == 'HIGH'",
+          "action": "skip_prevention",
+          "reason": "Disease already detected; preventive action not needed."
+        },
+        {
+          "condition": "IF disease_detected == False AND microclimate_risk == 'HIGH'",
+          "action": "suggest_prevention",
+          "reason": "Conditions favorable but disease not detected; recommend preventive measures."
+        },
+        {
+          "condition": "IF disease_detected == False AND microclimate_risk == 'LOW'",
+          "action": "no_action",
+          "reason": "Unfavorable conditions and no disease detected."
+        },
+        {
+          "condition": "IF disease_detected == True AND microclimate_risk == 'LOW'",
+          "action": "log_anomaly",
+          "reason": "Disease detected under unfavorable conditions; requires monitoring."
+        }
+      ]
+    },
+    "action_types": {
+      "skip_prevention": "Do not suggest preventive measures; disease already detected.",
+      "suggest_prevention": "Provide farmer advisories on cultural, biological, and chemical prevention methods.",
+      "no_action": "Do nothing; monitor field conditions.",
+      "log_anomaly": "Log and review; possible data or model discrepancy."
+    },
+    "example_output_logic": {
+      "inputs": {
+        "temp_avg": 30,
+        "rh_avg": 97,
+        "soil_moisture": "high",
+        "rainfall_24h": 15,
+        "disease_detected": false
+      },
+      "evaluation": {
+        "microclimate_risk": "HIGH",
+        "action": "suggest_prevention"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Cultural management",
+      "Biological control",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control",
+      "Organic_or_Low_Cost_Alternatives",
+      "ETL / trigger for action",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "Farmer_Tip",
+      "environmental_condition",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic.description",
+      "microclimate_conditions_logic.variables_used",
+      "microclimate_conditions_logic.trigger_logic",
+      "decision_logic.description",
+      "decision_logic.rules.condition",
+      "decision_logic.rules.action",
+      "decision_logic.rules.reason",
+      "action_types.skip_prevention",
+      "action_types.suggest_prevention",
+      "action_types.no_action",
+      "action_types.log_anomaly",
+      "example_output_logic.inputs",
+      "example_output_logic.evaluation",
+      "sources"
+    ],
+    "sources": [
+      "Rice IPM (uploaded PDF)",
+      "ICAR-NRRI and NIPHM rice pathology bulletins",
+      "IRRI Rice Knowledge Bank \u2013 Sheath Blight Factsheet",
+      "LSU AgCenter & UAEX Sheath Blight Management Guides",
+      "ResearchGate (2025 Endophytic biocontrol study, Odisha)"
+    ],
+    "yield_impact": {
+      "description": "Yield losses associated with sheath blight under varying levels of infection.",
+      "untreated_loss_pct": "10\u201350",
+      "treated_loss_pct": "5\u201310",
+      "notes": "Yield loss depends on severity and crop stage; early and severe infections near booting can lead to >40% loss."
+    },
+    "yield_recovery_strategies": [
+      "Maintain balanced fertilization and reduce nitrogen top-dressing by 20\u201325%.",
+      "Apply foliar micronutrients and maintain good soil drainage post-spray.",
+      "Integrate biocontrols like Trichoderma to restore soil microbial balance."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Use treated seeds and apply Trichoderma or Pseudomonas formulations.",
+      "Mid-season: Maintain air flow with wider spacing and avoid water stagnation.",
+      "Post-harvest: Remove infected stubble and avoid continuous rice cropping."
+    ],
+    "weather_advisory_summary": "If RH exceeds 90% and cloudy weather persists for 3+ days, scout every 2 days. Prepare for fungicide spray if canopy humidity remains high.",
+    "resistant_varieties": [
+      "IR72 (moderately resistant)",
+      "Swarna Sub1 (partially tolerant)",
+      "MTU 1010 (moderately resistant under field conditions)"
+    ],
+    "environmental_risk_notes": "Avoid repeated use of single fungicides. Continuous high nitrogen or dense planting enhances risk. Improve air circulation to reduce sheath humidity.",
+    "realtime_inputs_required": [
+      "temp_avg",
+      "rh_avg",
+      "rainfall_24h",
+      "leaf_wetness_hours",
+      "soil_moisture"
+    ],
+    "farmer_decision_summary": {
+      "description": "Natural-language summary of decision logic for field use.",
+      "example_output": "High humidity and canopy wetness detected \u2014 sheath blight risk HIGH. Spray Validamycin or Propiconazole within 48 hours and ensure field drainage."
+    },
+    "monitoring_schedule": {
+      "description": "Defines scouting frequency depending on environmental and disease risk.",
+      "rules": [
+        "IF RH >= 90% AND cloudy_days >= 3 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = '7 days'"
+      ],
+      "notes": "Check lower sheaths near the waterline after rainfall or irrigation events."
+    },
+    "irrigation_guideline": {
+      "description": "Water management practices to minimize sheath blight favorability.",
+      "recommendations": [
+        "Maintain alternate wetting and drying irrigation method.",
+        "Avoid prolonged water stagnation and dense canopy moisture retention.",
+        "Ensure field drainage during heavy rainfall events."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Economic analysis and expected return on investment for management interventions.",
+      "parameters": {
+        "cost_per_acre_inr": 500,
+        "yield_loss_without_control_pct": 30,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 3.2
+      },
+      "summary": "Two timely fungicide sprays and spacing adjustments can save 20\u201325% yield with ~3.2\u00d7 ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic recommendations based on real-time weather conditions.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 20mm THEN delay_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 90 AND cloudy_days >= 3 THEN prepare_spray_in_advance = TRUE",
+        "IF temperature > 33\u00b0C AND RH < 75 THEN risk = 'LOW'; focus on nutrition management instead"
+      ],
+      "tips": [
+        "Check district agromet bulletins for ideal spray windows.",
+        "Increase scouting frequency immediately after cloudy, humid spells."
+      ]
+    }
+  },
+  "rss_feeds": {
+    "weather_pest_advisory_rss": "https://icar-crri.in/feed/",
+    "poll_frequency_minutes": 30
+  }
+}

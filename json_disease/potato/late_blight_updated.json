@@ -1,0 +1,256 @@
+{
+  "disease_name": "Late Blight",
+  "causal_agent": "Phytophthora infestans (Mont.) de Bary",
+  "crop": "Potato",
+  "severity": "epidemic potential; can cause 40–70% yield loss if uncontrolled under favorable weather conditions",
+  "sections": {
+    "ETL / trigger for action": "First appearance of dark, water-soaked lesions on lower leaves during cool and humid conditions → initiate immediate fungicide protection.",
+    "Cultural management": "Use certified, disease-free seed tubers. Practice 3-year crop rotation with non-solanaceous crops. Avoid water stagnation and overcrowded planting. Remove and destroy infected plant debris. Avoid late planting in high-risk regions.",
+    "Biological control / non-chemical": "Soil application of Trichoderma harzianum and Pseudomonas fluorescens can suppress initial inoculum. Neem oil 2% spray reduces sporulation under mild disease pressure. Encourage drainage and air circulation to limit humidity.",
+    "Chemical control (practical spray guidance)": "Start protective spray with Mancozeb 75% WP @ 2.5 g/L water at first disease report or forecast. During disease progression, use systemic fungicides like Metalaxyl 8% + Mancozeb 64% WP @ 2.0 g/L or Cymoxanil 8% + Mancozeb 64% WP @ 2.0 g/L. Alternate with contact fungicides like Chlorothalonil to prevent resistance buildup.",
+    "Added Biological Control / Biocontrol Data": "CPRI trials (Shimla, Kufri) demonstrated that pre-plant soil treatment with Trichoderma harzianum reduced tuber rot incidence by 30%. Neem oil sprays (2%) at 10-day intervals reduced lesion spread in early stages of infection.",
+    "Environmental / Trigger / Stress Conditions": "Cool temperatures (10–20°C), high relative humidity (≥90%), frequent rainfall or fog, and extended leaf wetness periods favor rapid disease development and spore dispersal.",
+    "spray_timing": "Initiate fungicide sprays when forecast indicates continuous cool, humid weather or at the first visible symptoms on lower leaves.",
+    "spray_frequency": "Spray every 7–10 days under favorable conditions; increase frequency to every 5–7 days during epidemic weather or active spread.",
+    "application_method": "Use a high-volume knapsack sprayer with hollow cone nozzle ensuring full coverage on both leaf surfaces and undersides. Maintain 35–40 psi pressure for uniform droplet distribution.",
+    "mixing_compatibility": "Avoid mixing systemic fungicides (Metalaxyl, Cymoxanil) with alkaline materials or copper-based fungicides. Maintain a 7-day interval between incompatible sprays.",
+    "safety_and_waiting_period": "Wear gloves, mask, and protective clothing. Observe minimum pre-harvest interval of 7 days. Avoid spraying during strong wind or when pollinators are active.",
+    "regulatory_status": "Approved by CIBRC for potato disease management at recommended concentrations; follow ICAR-CPRI integrated spray schedule.",
+    "Symptoms": "Water-soaked, irregular brown lesions appear at leaf tips or margins, often with pale green borders. Under humid conditions, white fungal growth (sporangia) appears on the underside of leaves. Stems develop dark lesions, and tubers exhibit firm brown rot beneath the skin.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 10,
+        "max": 20
+      },
+      "relative_humidity_pct": {
+        "approx": 90
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "≥10 hours continuous leaf wetness"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "agronomic_drivers": "prolonged dew, fog, or drizzling rain with low temperature and dense canopy",
+      "solar_radiation_wm2": {
+        "max": 250,
+        "note": "low radiation favors prolonged wetness"
+      },
+      "dew_point_C": {
+        "trigger_diff": "within 2°C of air temp"
+      },
+      "wind_speed_mps": {
+        "max": 2.5,
+        "note": "low wind speed prolongs canopy humidity"
+      },
+      "soil_moisture_pct": {
+        "optimum": "30–45"
+      },
+      "NDVI_index": {
+        "min": 0.5,
+        "note": "dense canopy favors disease persistence"
+      },
+      "LST_C": {
+        "range": {
+          "min": 10,
+          "max": 22
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<2",
+        "note": "low ET increases leaf wetness persistence"
+      }
+    },
+    "Crop_Stage_Affected": "Vegetative to tuber bulking stages; late infections cause tuber rot in storage and field.",
+    "Regional_Applicability": "Endemic in hilly and humid regions of India — Himachal Pradesh, Uttarakhand, West Bengal, Karnataka (hills), and parts of Bihar and Odisha during cool months.",
+    "Approx_Cost_Per_Acre": "₹700–₹1000 per acre for 3–4 fungicide sprays and labor.",
+    "Organic_or_Low_Cost_Alternatives": "Use disease-free seed tubers, soil application of Trichoderma, neem oil spray (2%), and compost tea for preventive protection under low disease pressure.",
+    "Farmer_Tip": "Monitor weather forecasts. Start spray before visible symptoms during cool, wet spells. Ensure proper drainage and destruction of infected residues after harvest.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 10,
+        "max": 20
+      },
+      "relative_humidity_pct": {
+        "critical": 90
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "avoid stagnation; prefer well-drained soils",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 10 AND 20 AND RH >= 90 AND rainfall_mm_48h >= 10 AND dew_point_diff <= 2 AND wind_speed_mps <= 2.5 AND soil_moisture_pct BETWEEN 30 AND 45 AND NDVI_index >= 0.5 AND evapotranspiration_mm < 2 THEN risk = 'HIGH'",
+      "solar_radiation_wm2": {
+        "max": 250
+      },
+      "dew_point_C": {
+        "within_diff_C": 2
+      },
+      "wind_speed_mps": {
+        "max": 2.5
+      },
+      "soil_moisture_pct": {
+        "optimum": "30–45"
+      },
+      "NDVI_index": {
+        "min": 0.5
+      },
+      "LST_C": {
+        "range": {
+          "min": 10,
+          "max": 22
+        }
+      },
+      "evapotranspiration_mm": {
+        "low": "<2"
+      }
+    },
+    "microclimate_conditions_logic": "If temperature between 10–20°C, RH ≥90%, and rainfall in past 48h ≥10 mm, risk is HIGH. If 2 conditions are satisfied, risk = MODERATE. Otherwise, LOW.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'late_blight' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Apply Metalaxyl + Mancozeb @ 2 g/L or Cymoxanil + Mancozeb @ 2 g/L immediately. Follow with contact fungicide after 7 days.",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'late_blight' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Apply preventive Mancozeb 2.5 g/L spray; monitor for disease escalation.",
+      "ELSE": "Maintain field sanitation and continue weather-based surveillance."
+    },
+    "action_types": {
+      "preventive": "Use disease-free seed, crop rotation, and early planting in low-risk periods.",
+      "curative": "Systemic fungicide (Metalaxyl + Mancozeb) followed by contact fungicide spray at 7–10 day interval.",
+      "biological": "Trichoderma harzianum soil inoculation and neem oil spray for suppression.",
+      "regulatory": "Comply with CIBRC- and ICAR-CPRI-approved fungicide use and resistance management strategies."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 15,
+        "RH": 92,
+        "rain_mm_last48h": 12,
+        "drainage": "poor",
+        "model_detected": "late_blight"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Immediate Metalaxyl + Mancozeb spray (2 g/L) + ensure field drainage"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Potato IPM (uploaded PDF)",
+      "ICAR-CPRI: Integrated Management of Late Blight in Potato",
+      "TNAU Agritech Portal: Late Blight of Potato",
+      "Plantwise Knowledge Bank: Phytophthora infestans on Potato"
+    ],
+    "yield_impact": {
+      "description": "Estimated loss range for late blight depending on infection timing and control measures.",
+      "untreated_loss_pct": "40–70",
+      "treated_loss_pct": "5–15",
+      "notes": "Severe outbreaks before tuber bulking can cause complete defoliation within 10–15 days, drastically reducing yield and marketable tuber quality."
+    },
+    "yield_recovery_strategies": [
+      "Implement immediate systemic fungicide spray and follow up with contact fungicide after 7 days.",
+      "Provide foliar micronutrient spray (Zn, Mn, B) to promote canopy recovery post-disease control.",
+      "Ensure good field drainage and avoid mechanical injury to infected tubers during harvest."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Select certified seed tubers and treat with Mancozeb 0.3% for 30 minutes.",
+      "Vegetative stage: Apply preventive Mancozeb spray when RH >85% and temperature 12–20°C.",
+      "Tuberization: Alternate systemic and contact fungicides every 7–10 days.",
+      "Post-harvest: Remove plant debris and avoid replanting potatoes for at least 2 years in infected fields."
+    ],
+    "weather_advisory_summary": "If forecast predicts temperature between 10–20°C and RH >90% for 48h with rainfall >10 mm, initiate fungicide protection within 24h. Delay irrigation and maintain field aeration.",
+    "resistant_varieties": [
+      "Kufri Himalini (moderately resistant)",
+      "Kufri Girdhari (resistant under field conditions)",
+      "Kufri Jyoti (moderately susceptible, requires regular spray schedule)"
+    ],
+    "environmental_risk_notes": "Prolonged fog and dew, cool moist weather, and continuous wet foliage create ideal infection conditions. Avoid late planting and ensure canopy ventilation.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "NDVI_index",
+      "soil_moisture_pct"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified decision rule output for farmers during late blight risk situations.",
+      "example_output": "Current temperature (14°C), RH (93%), and rainfall (12 mm) indicate HIGH risk. Apply Metalaxyl + Mancozeb spray immediately and ensure good field drainage."
+    },
+    "monitoring_schedule": {
+      "description": "Monitoring and scouting guidelines based on microclimate and forecast data.",
+      "rules": [
+        "IF RH >= 90% AND rainfall_mm_48h >= 10 THEN scout_every = '2 days'",
+        "IF RH BETWEEN 75 AND 90 THEN scout_every = '4 days'",
+        "IF RH < 75 THEN scout_every = 'weekly'"
+      ],
+      "notes": "Scout during early morning or after rainfall when lesions are more visible on lower leaves."
+    },
+    "irrigation_guideline": {
+      "description": "Integration of irrigation management with disease prevention.",
+      "recommendations": [
+        "Avoid irrigation when humidity is high or rainfall has occurred in the last 24h.",
+        "Use drip irrigation instead of sprinklers to reduce leaf wetness.",
+        "Ensure surface drainage and prevent water stagnation in low-lying areas."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Economic return estimate for integrated late blight management.",
+      "parameters": {
+        "cost_per_acre_inr": 900,
+        "yield_loss_without_control_pct": 60,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 3.0
+      },
+      "summary": "Timely fungicide use with resistant varieties and drainage management yields up to 50% higher marketable output with ~3× ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic field-level advisories based on forecast data.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 15mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 90 AND cloudy_days >= 2 THEN prepare_spray_mixture_in_advance = TRUE",
+        "IF temperature > 24°C THEN disease_risk = 'LOW'; resume normal irrigation and scouting schedule"
+      ],
+      "tips": [
+        "Check IMD agromet advisories daily during cool and humid periods.",
+        "After two consecutive rainy days, increase field scouting to every 2 days."
+      ]
+    }
+  }
+}

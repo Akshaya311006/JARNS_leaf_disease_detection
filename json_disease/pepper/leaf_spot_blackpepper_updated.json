@@ -1,0 +1,227 @@
+{
+  "disease_name": "Leaf Spot (Leaf Rot and Blight)",
+  "causal_agent": "Rhizoctonia solani Kühn and Colletotrichum sp.",
+  "crop": "black pepper (Piper nigrum)",
+  "severity": "serious in nurseries during warm humid conditions",
+  "sections": {
+    "ETL / trigger for action": "Presence of greyish sunken leaf spots or mycelial threads binding leaves together in 5–10% of plants in nursery indicates need for action.",
+    "Cultural management": "Use disease-free planting material. Ensure well-drained nursery soil. Avoid water stagnation around cuttings. Remove and destroy infected leaves and debris. Avoid dense planting and excessive shade.",
+    "Biological control / non-chemical": "Apply Trichoderma harzianum or Pseudomonas fluorescens as soil treatment in nurseries. Maintain soil microflora through compost and organic amendments.",
+    "Chemical control (practical spray guidance)": "Spray Mancozeb 0.25% or Copper oxychloride 0.3% on appearance of first symptoms; repeat at 10–14 day intervals if conditions persist.",
+    "Added Biological Control / Biocontrol Data": "Trichoderma formulations tested under Kerala conditions reduced Rhizoctonia solani leaf blight severity by up to 40% when integrated with organic mulching and proper drainage.",
+    "Environmental / Trigger / Stress Conditions": "Warm (25–30°C), humid conditions during April–May with prolonged leaf wetness favour infection. Poor drainage and dense canopy increase disease severity.",
+    "spray_timing": "Apply fungicide at first sign of greyish lesions or when nursery humidity remains high for >48 hours.",
+    "spray_frequency": "Two sprays at 10–14 day intervals generally control disease; additional spray if rainy weather persists.",
+    "application_method": "Use hand-held or knapsack sprayer with fine nozzle to ensure thorough leaf coverage (both surfaces). Avoid run-off.",
+    "mixing_compatibility": "Do not mix copper fungicides with alkaline materials or biologicals in the same tank. Maintain 7-day gap between bio-agent and copper applications.",
+    "safety_and_waiting_period": "Wear gloves and mask while spraying. Avoid windy weather. Maintain 7-day harvest interval after last spray.",
+    "regulatory_status": "Copper oxychloride and Mancozeb registered for use in spices as per CIBRC guidelines.",
+    "Symptoms": "Greyish sunken spots and mycelial threads appear on leaves. Infected leaves stick together. Leaf spots with yellow halo around necrotic tissue are characteristic. On stems, dark brown lesions spread up and down, leading to drooping and drying of shoots.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "approx": 85
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "prolonged (>6h)"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "poor drainage favors infection",
+      "agronomic_drivers": "dense nursery canopy and high humidity"
+    },
+    "Crop_Stage_Affected": "Nursery and young vines (April–May) — leaf and stem infection.",
+    "Regional_Applicability": "Reported mainly from nurseries in Kerala, Karnataka, and Tamil Nadu during pre-monsoon and monsoon months.",
+    "Approx_Cost_Per_Acre": "₹400–₹600 per acre (fungicide + labor cost).",
+    "Organic_or_Low_Cost_Alternatives": "Neem cake amendment, cow dung slurry spray, and soil application of Trichoderma-enriched compost help reduce soil inoculum.",
+    "Farmer_Tip": "Avoid stagnant water near pepper vines. Keep nursery ventilated. Remove infected leaves early. Do not over-irrigate.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 25,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "critical": 85
+      },
+      "rainfall_mm_48h": {
+        "trigger": 10
+      },
+      "soil_drainage": "avoid stagnation; maintain raised beds",
+      "trigger_logic": "IF temp BETWEEN 25–30°C AND RH≥85% AND rainfall_last48h≥10mm AND drainage=='poor' THEN risk='HIGH'"
+    },
+    "microclimate_conditions_logic": "When warm (25–30°C), humid (>85% RH), and wet (≥10 mm rainfall in last 48 h) with poor drainage, leaf spot risk is HIGH. Moderate if 2–3 of these conditions hold. Low under dry/cool conditions.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'leaf_spot' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Recommend immediate control: cultural + fungicide spray (Mancozeb or Copper oxychloride).",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'leaf_spot' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Apply only biological and cultural control; monitor spread for 7 days.",
+      "ELSE": "No chemical action required; continue monitoring."
+    },
+    "action_types": {
+      "preventive": "Maintain proper spacing, avoid excess shade and moisture, and ensure good air circulation.",
+      "curative": "Apply Mancozeb 0.25% or Copper oxychloride 0.3%; repeat once if symptoms persist.",
+      "biological": "Soil and foliar application of Trichoderma harzianum or Pseudomonas fluorescens formulations.",
+      "regulatory": "Follow CIBRC-approved dosage limits for fungicides on spices."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 28,
+        "RH": 90,
+        "rain_mm_last48h": 20,
+        "drainage": "poor",
+        "model_detected": "leaf_spot"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Immediate fungicide spray + improve drainage + remove infected leaves"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Blackpepper.pdf (uploaded file)",
+      "ICAR-IISR and Kerala Agricultural University IPM manuals",
+      "Spices Board India — Plant Protection Guidelines for Black Pepper"
+    ],
+    "API_Extractable_Parameters": {
+      "from_ambee": {
+        "air_temperature_C": null,
+        "relative_humidity_pct": null,
+        "rainfall_mm_24h": null,
+        "rainfall_mm_48h": null,
+        "rainfall_intensity_mm_hr": null,
+        "wind_speed_mps": null,
+        "pressure": null,
+        "dew_point": null,
+        "vpd_kPa": "derived_from_temp_and_RH",
+        "dew_duration_hours": "derived_from_dew_point_and_RH"
+      },
+      "from_farmonaut": {
+        "soil_moisture_pct": null,
+        "soil_temperature_C": null,
+        "NDVI": null,
+        "NDVI_change_7d": "derived_from_NDVI_series",
+        "EVI": null,
+        "NDWI": null,
+        "LAI": null,
+        "solar_radiation_Wm2": null
+      }
+    },
+    "yield_impact": {
+      "description": "Estimated yield loss and nursery impact due to leaf spot and blight in black pepper.",
+      "untreated_loss_pct": "10–35",
+      "treated_loss_pct": "5–10",
+      "notes": "Severe infection in nurseries can cause up to 30% mortality of young cuttings and delay vine establishment."
+    },
+    "yield_recovery_strategies": [
+      "Improve drainage and canopy ventilation to promote recovery of affected vines.",
+      "Apply foliar sprays of micronutrients (Zn, Mn) after fungicide control to enhance regrowth.",
+      "Use Trichoderma-enriched compost or Pseudomonas-based biocontrol to restore soil microflora."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-monsoon: Apply biological agents (Trichoderma or Pseudomonas) in nursery soil before rains.",
+      "Monsoon: Monitor humidity and apply copper or Mancozeb sprays at first symptom appearance.",
+      "Post-monsoon: Remove infected debris and recondition soil with compost and lime if necessary."
+    ],
+    "weather_advisory_summary": "When RH >85%, temperature 25–30°C, and rainfall ≥10 mm in 48 h are forecasted, disease risk is HIGH. Prepare preventive copper or Mancozeb spray and ensure drainage.",
+    "resistant_varieties": [
+      "Panniyur-1 (moderately tolerant)",
+      "IISR Shakti (resistant under field conditions)",
+      "Karimunda (moderately susceptible, requires protection under high humidity)"
+    ],
+    "environmental_risk_notes": "Continuous wetness, poor drainage, and excessive shading favor Rhizoctonia and Colletotrichum infections. Ensure soil aeration and avoid over-irrigation.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "soil_drainage_status",
+      "NDVI_index"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simple natural-language advisory for farmers to act on based on weather and visual symptoms.",
+      "example_output": "Current conditions (27°C, RH 90%, 15 mm rain) indicate HIGH risk. Apply copper oxychloride 0.3% spray and improve drainage immediately."
+    },
+    "monitoring_schedule": {
+      "description": "Guidelines for scouting and field monitoring frequency based on humidity and rainfall conditions.",
+      "rules": [
+        "IF RH >= 85% AND rainfall_mm_48h >= 10 THEN scout_every = '2 days'",
+        "IF RH BETWEEN 70 AND 85 THEN scout_every = '5 days'",
+        "IF RH < 70 THEN scout_every = 'weekly'"
+      ],
+      "notes": "Inspect lower canopy leaves and nursery cuttings during early morning hours when humidity peaks."
+    },
+    "irrigation_guideline": {
+      "description": "Integrating irrigation and drainage management to prevent waterlogging and leaf wetness.",
+      "recommendations": [
+        "Avoid overhead irrigation during humid and cloudy conditions.",
+        "Maintain raised nursery beds for good drainage.",
+        "Irrigate early morning and ensure leaves dry before nightfall."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Estimated return on investment for disease control interventions in nurseries and plantations.",
+      "parameters": {
+        "cost_per_acre_inr": 500,
+        "yield_loss_without_control_pct": 25,
+        "yield_loss_with_control_pct": 8,
+        "expected_roi_factor": 2.8
+      },
+      "summary": "Integrated management (fungicide + biological + cultural control) prevents up to 17% additional yield loss and provides ~2.8× ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic management recommendations based on forecasted weather and humidity trends.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 15mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_mixture_in_advance = TRUE",
+        "IF temperature > 32°C AND RH < 70 THEN disease_risk = 'LOW'; normal monitoring sufficient"
+      ],
+      "tips": [
+        "Follow IMD regional advisories for timely disease alerts.",
+        "After 2+ consecutive rainy days, increase scouting frequency to every 2 days."
+      ]
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "disease_name": "Early Blight",
+  "causal_agent": "Alternaria solani (Ellis and Martin)",
+  "crop": "Potato",
+  "severity": "common foliar disease; can cause 20–40% yield loss under favorable conditions",
+  "sections": {
+    "ETL / trigger for action": "Appearance of 2–3 small brown concentric lesions per plant in lower canopy during vegetative stage → initiate monitoring and preventive fungicide spray.",
+    "Cultural management": "Use certified disease-free seed tubers. Avoid continuous potato cultivation in the same field. Destroy volunteer potato plants and solanaceous weeds. Maintain proper spacing for aeration. Avoid excessive irrigation or moisture stress.",
+    "Biological control / non-chemical": "Apply Trichoderma harzianum or Pseudomonas fluorescens formulations in soil before planting to reduce inoculum load. Use neem cake (100 kg/acre) and compost enriched with bioagents to promote soil health.",
+    "Chemical control (practical spray guidance)": "Spray Mancozeb 75% WP @ 2.5 g/L water at first appearance of spots. Repeat every 10–12 days depending on weather. For severe infection, alternate with Chlorothalonil 75% WP @ 2.0 g/L water. Avoid continuous use of a single fungicide.",
+    "Added Biological Control / Biocontrol Data": "Trials at CPRI, Shimla showed Trichoderma harzianum + Pseudomonas fluorescens seed tuber treatment reduced early blight severity by 35–40%. Neem oil (2%) spray reduced lesion spread under mild infection pressure.",
+    "Environmental / Trigger / Stress Conditions": "Disease favored by warm (24–30°C), humid weather with frequent dew or light rainfall. Alternating wet and dry conditions accelerate infection.",
+    "spray_timing": "Begin fungicide spray when initial lesions appear on older leaves or forecast indicates prolonged humid weather.",
+    "spray_frequency": "Every 10–12 days during favorable weather; 2–3 sprays per crop cycle usually sufficient under moderate pressure.",
+    "application_method": "Use a motorized or knapsack sprayer fitted with a hollow cone nozzle for even coverage on both leaf surfaces.",
+    "mixing_compatibility": "Avoid tank-mixing Mancozeb with alkaline fertilizers or copper fungicides. Maintain 7-day gap between incompatible chemicals.",
+    "safety_and_waiting_period": "Use protective clothing and gloves during spray. Avoid harvest within 7 days of last fungicide spray.",
+    "regulatory_status": "Approved by CIBRC for use on potato against Alternaria blight at recommended rates.",
+    "Symptoms": "Small, dark brown to black circular spots with concentric rings on older leaves, giving a ‘target spot’ appearance. Lesions enlarge and cause leaf yellowing and defoliation. Severe infection leads to reduced tuber yield and size.",
+    "Favorable_Conditions": {
+      "temperature_C": {
+        "min": 24,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "approx": 80
+      },
+      "leaf_wetness_hours": {
+        "qualitative": "6–12 hours of leaf wetness"
+      },
+      "rainfall_mm_48h": {
+        "trigger": 5
+      },
+      "agronomic_drivers": "moist, warm conditions with intermittent rainfall favor rapid spread"
+    },
+    "Crop_Stage_Affected": "Most severe during vegetative to early bulking stage; early infection can significantly reduce yield.",
+    "Regional_Applicability": "Occurs in all potato-growing regions of India, particularly in Karnataka, West Bengal, Punjab, Himachal Pradesh, and Bihar.",
+    "Approx_Cost_Per_Acre": "₹400–₹700 per acre for fungicide sprays and labor (2–3 rounds).",
+    "Organic_or_Low_Cost_Alternatives": "Use neem leaf extract (5%) spray or compost tea as preventive measures; apply Trichoderma-enriched compost; avoid excessive nitrogen application.",
+    "Farmer_Tip": "Ensure good crop rotation, proper drainage, and timely fungicide spray initiation at first symptom appearance.",
+    "microclimate_conditions": {
+      "temperature_C": {
+        "min": 24,
+        "max": 30
+      },
+      "relative_humidity_pct": {
+        "critical": 80
+      },
+      "rainfall_mm_48h": {
+        "trigger": 5
+      },
+      "soil_drainage": "avoid waterlogging; maintain moderate moisture",
+      "trigger_logic": "IF temp_24h_avg BETWEEN 24 AND 30 AND RH >= 80 AND rainfall_mm_48h >= 5 THEN risk = 'HIGH'"
+    },
+    "microclimate_conditions_logic": "If temperature is between 24–30°C, humidity ≥80%, and there is ≥5 mm rainfall or prolonged dew in 48 hours, early blight risk is HIGH. If 2 of these conditions are met, risk = MODERATE; otherwise, LOW.",
+    "decision_logic": {
+      "IF": [
+        "Transformer_model_detection == 'early_blight' AND microclimate_risk == 'HIGH'"
+      ],
+      "THEN": "Apply Mancozeb 75% WP @ 2.5 g/L or Chlorothalonil 75% WP @ 2.0 g/L immediately; repeat in 10–12 days.",
+      "ELSE_IF": [
+        "Transformer_model_detection == 'early_blight' AND microclimate_risk == 'MODERATE'"
+      ],
+      "THEN2": "Apply Trichoderma or neem-based spray; monitor field twice weekly.",
+      "ELSE": "No chemical intervention needed; continue monitoring."
+    },
+    "action_types": {
+      "preventive": "Use disease-free seed, crop rotation, and bioagent-enriched soil amendments.",
+      "curative": "Apply Mancozeb or Chlorothalonil sprays alternately at 10-day intervals upon symptom detection.",
+      "biological": "Use Trichoderma harzianum + Pseudomonas fluorescens seed treatment and neem oil sprays.",
+      "regulatory": "Follow CIBRC-approved fungicide schedules and label rates."
+    },
+    "example_output_logic": {
+      "Input_Example": {
+        "avg_temp": 27,
+        "RH": 85,
+        "rain_mm_last48h": 8,
+        "drainage": "moderate",
+        "model_detected": "early_blight"
+      },
+      "Output": {
+        "microclimate_risk": "HIGH",
+        "recommendation": "Apply Mancozeb 2.5 g/L + ensure good drainage and crop rotation"
+      }
+    },
+    "vector_embedding_fields": [
+      "Symptoms",
+      "Favorable_Conditions",
+      "Environmental / Trigger / Stress Conditions",
+      "Crop_Stage_Affected",
+      "Regional_Applicability",
+      "ETL / trigger for action",
+      "Cultural management",
+      "Biological control / non-chemical",
+      "Added Biological Control / Biocontrol Data",
+      "Chemical control (practical spray guidance)",
+      "Organic_or_Low_Cost_Alternatives",
+      "Farmer_Tip",
+      "spray_timing",
+      "spray_frequency",
+      "application_method",
+      "mixing_compatibility",
+      "safety_and_waiting_period",
+      "regulatory_status",
+      "Approx_Cost_Per_Acre",
+      "microclimate_conditions.soil_drainage",
+      "microclimate_conditions.trigger_logic",
+      "microclimate_conditions_logic",
+      "decision_logic.IF",
+      "decision_logic.THEN",
+      "decision_logic.ELSE_IF",
+      "decision_logic.THEN2",
+      "decision_logic.ELSE",
+      "action_types.preventive",
+      "action_types.curative",
+      "action_types.biological",
+      "action_types.regulatory",
+      "example_output_logic.Input_Example",
+      "example_output_logic.Output",
+      "sources"
+    ],
+    "sources": [
+      "Potato IPM (uploaded PDF)",
+      "ICAR-CPRI: Integrated Disease Management in Potato",
+      "TNAU Agritech Portal: Early Blight of Potato",
+      "Plantwise Knowledge Bank: Alternaria solani on Potato"
+    ],
+    "API_Extractable_Parameters": {
+      "from_ambee": {
+        "air_temperature_C": null,
+        "dew_point_C": null,
+        "vpd_kPa": "derived_from_temp_and_RH",
+        "rainfall_intensity_mm_hr": null,
+        "wind_speed_mps": null
+      },
+      "from_farmonaut": {
+        "solar_radiation_Wm2": null,
+        "soil_moisture_pct": null,
+        "soil_temperature_C": null,
+        "NDVI": null,
+        "NDVI_change_7d": "derived_from_NDVI_series",
+        "EVI": null,
+        "LAI": null
+      }
+    },
+    "yield_impact": {
+      "description": "Estimated yield loss and tuber quality reduction due to Alternaria solani infection.",
+      "untreated_loss_pct": "20–40",
+      "treated_loss_pct": "5–10",
+      "notes": "Yield loss is most severe when infection starts before tuber bulking. Defoliation reduces photosynthesis, leading to smaller tubers and poor skin finish."
+    },
+    "yield_recovery_strategies": [
+      "Apply a balanced NPK fertilizer program with micronutrients (Zn, Mn) to enhance post-infection recovery.",
+      "Ensure good irrigation scheduling to prevent drought stress after fungicide sprays.",
+      "Promote new leaf growth using foliar nutrition after control spray under low disease pressure."
+    ],
+    "seasonal_prevention_plan": [
+      "Pre-sowing: Select certified seed tubers and apply Trichoderma-based soil treatment.",
+      "Vegetative: Apply first fungicide (Mancozeb) spray upon initial symptoms or favorable weather.",
+      "Tuberization: Continue preventive fungicide rotation to protect canopy integrity.",
+      "Post-harvest: Remove crop residues and rotate with non-solanaceous crops for at least one year."
+    ],
+    "weather_advisory_summary": "When temperature is between 24–30°C, RH >80%, and rainfall exceeds 5 mm within 48 hours, risk is HIGH. Apply preventive fungicide and ensure field drainage.",
+    "resistant_varieties": [
+      "Kufri Jyoti (moderately resistant)",
+      "Kufri Bahar (moderately susceptible, requires regular monitoring)",
+      "Kufri Himalini (resistant under moderate pressure)"
+    ],
+    "environmental_risk_notes": "Alternating dry and humid periods with frequent dew promote spore germination. Excess nitrogen and prolonged canopy wetness intensify disease development.",
+    "realtime_inputs_required": [
+      "avg_temp",
+      "RH",
+      "rainfall_mm_48h",
+      "leaf_wetness_hours",
+      "NDVI_index",
+      "soil_moisture_pct"
+    ],
+    "farmer_decision_summary": {
+      "description": "Simplified decision output for farmers under varying risk and detection levels.",
+      "example_output": "Current temperature (27°C) and humidity (85%) indicate HIGH risk. Apply Mancozeb 2.5 g/L spray immediately and maintain field drainage to avoid moisture stress."
+    },
+    "monitoring_schedule": {
+      "description": "Defines field scouting and disease observation frequency.",
+      "rules": [
+        "IF RH >= 80% AND rainfall_mm_48h >= 5 THEN scout_every = '2 days'",
+        "IF moderate_risk == TRUE THEN scout_every = '5 days'",
+        "IF low_risk == TRUE THEN scout_every = 'weekly'"
+      ],
+      "notes": "Inspect lower leaves first, as initial lesions commonly appear in the lower canopy during early vegetative growth."
+    },
+    "irrigation_guideline": {
+      "description": "Irrigation and soil management strategies to minimize Alternaria pressure.",
+      "recommendations": [
+        "Avoid overhead irrigation late in the evening to minimize leaf wetness duration.",
+        "Maintain consistent soil moisture through drip or furrow irrigation.",
+        "Ensure good field drainage to prevent water stagnation."
+      ]
+    },
+    "roi_estimate": {
+      "description": "Cost-benefit estimation for integrated early blight management.",
+      "parameters": {
+        "cost_per_acre_inr": 600,
+        "yield_loss_without_control_pct": 35,
+        "yield_loss_with_control_pct": 10,
+        "expected_roi_factor": 2.9
+      },
+      "summary": "Timely fungicide applications combined with crop rotation and balanced fertilization can save 25–30% yield, providing ~2.9× ROI."
+    },
+    "weather_response_actions": {
+      "description": "Dynamic response plan based on short-term weather forecasts.",
+      "rules": [
+        "IF rainfall_forecast_next3d > 10mm THEN delay_fungicide_spray_until_after_rain = TRUE",
+        "IF RH_forecast_avg > 85 AND cloudy_days >= 3 THEN prepare_spray_mixture_in_advance = TRUE",
+        "IF temperature > 32°C AND RH < 70 THEN risk = 'LOW'; reduce scouting frequency"
+      ],
+      "tips": [
+        "Use local agromet advisories for spray timing alignment.",
+        "Scout every 2 days after consecutive humid or rainy periods."
+      ]
+    }
+  }
+}
